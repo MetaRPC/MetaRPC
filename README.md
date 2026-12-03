@@ -17,16 +17,16 @@ This is the official MetaRPC developer account. We provide APIs, SDKs and softwa
 
 Choose your language and product. Each documentation site links to its source repository and setup instructions. API transports, supported methods and prerequisites differ by SDK.
 
-| Language | MT4 API | MT5 API | Trade copier |
-| --- | --- | --- | --- |
-| C# | [MT4](https://metarpc.github.io/CSharpMT4/) | [MT5](https://metarpc.github.io/CSharpMT5/) | [Copier](https://metarpc.github.io/CSharpCopier/) |
-| Python | [MT4](https://metarpc.github.io/PyMT4/) | [MT5](https://metarpc.github.io/PyMT5/) | [Copier](https://metarpc.github.io/PyCopier/) |
-| Go | [MT4](https://metarpc.github.io/GoMT4/) | [MT5](https://metarpc.github.io/GoMT5/) | [Copier](https://metarpc.github.io/GoCopier/) |
-| Java | [MT4](https://metarpc.github.io/JavaMT4/) | [MT5](https://metarpc.github.io/JavaMT5/) | [Copier](https://metarpc.github.io/JavaCopier/) |
-| JavaScript / Node.js | [MT4](https://metarpc.github.io/NodeMT4/) | [MT5](https://metarpc.github.io/NodeMT5/) | [Copier](https://metarpc.github.io/NodeCopier/) |
-| C++ | [MT4 · preview](https://metarpc.github.io/CppMT4/) | [MT5 · preview](https://metarpc.github.io/CppMT5/) | [Copier](https://metarpc.github.io/CppCopier/) |
-| Rust | [MT4 · preview](https://metarpc.github.io/RustMT4/) | [MT5 · preview](https://metarpc.github.io/RustMT5/) | [Copier](https://metarpc.github.io/RustCopier/) |
-| Ruby | [MT4 · preview](https://metarpc.github.io/RubyMT4/) | [MT5 · preview](https://metarpc.github.io/RubyMT5/) | [Copier](https://metarpc.github.io/RubyCopier/) |
+| Language | MT4 API | MT5 API | cTrader API | TradeLocker API | Trade copier |
+| --- | --- | --- | --- | --- | --- |
+| C# | [MT4](https://metarpc.github.io/CSharpMT4/) | [MT5](https://metarpc.github.io/CSharpMT5/) | [cTrader](https://metarpc.github.io/CSharpCTrader/) | [TradeLocker](https://metarpc.github.io/CSharpTradeLocker/) | [Copier](https://metarpc.github.io/CSharpCopier/) |
+| Python | [MT4](https://metarpc.github.io/PyMT4/) | [MT5](https://metarpc.github.io/PyMT5/) | [cTrader](https://metarpc.github.io/PyCTrader/) | [TradeLocker](https://metarpc.github.io/PyTradeLocker/) | [Copier](https://metarpc.github.io/PyCopier/) |
+| Go | [MT4](https://metarpc.github.io/GoMT4/) | [MT5](https://metarpc.github.io/GoMT5/) | [cTrader](https://metarpc.github.io/GoCTrader/) | [TradeLocker](https://metarpc.github.io/GoTradeLocker/) | [Copier](https://metarpc.github.io/GoCopier/) |
+| Java | [MT4](https://metarpc.github.io/JavaMT4/) | [MT5](https://metarpc.github.io/JavaMT5/) | [cTrader](https://metarpc.github.io/JavaCTrader/) | [TradeLocker](https://metarpc.github.io/JavaTradeLocker/) | [Copier](https://metarpc.github.io/JavaCopier/) |
+| JavaScript / Node.js | [MT4](https://metarpc.github.io/NodeMT4/) | [MT5](https://metarpc.github.io/NodeMT5/) | [cTrader](https://metarpc.github.io/NodeCTrader/) | [TradeLocker](https://metarpc.github.io/NodeTradeLocker/) | [Copier](https://metarpc.github.io/NodeCopier/) |
+| C++ | [MT4 · preview](https://metarpc.github.io/CppMT4/) | [MT5 · preview](https://metarpc.github.io/CppMT5/) | [cTrader](https://metarpc.github.io/CppCTrader/) | [TradeLocker](https://metarpc.github.io/CppTradeLocker/) | [Copier](https://metarpc.github.io/CppCopier/) |
+| Rust | [MT4 · preview](https://metarpc.github.io/RustMT4/) | [MT5 · preview](https://metarpc.github.io/RustMT5/) | [cTrader](https://metarpc.github.io/RustCTrader/) | [TradeLocker](https://metarpc.github.io/RustTradeLocker/) | [Copier](https://metarpc.github.io/RustCopier/) |
+| Ruby | [MT4 · preview](https://metarpc.github.io/RubyMT4/) | [MT5 · preview](https://metarpc.github.io/RubyMT5/) | [cTrader](https://metarpc.github.io/RubyCTrader/) | [TradeLocker](https://metarpc.github.io/RubyTradeLocker/) | [Copier](https://metarpc.github.io/RubyCopier/) |
 
 Prefer direct HTTP examples? [cURL / PowerShell copier reference](https://metarpc.github.io/CurlCopier/) is available alongside the eight language SDKs.
 
