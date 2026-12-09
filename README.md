@@ -43,6 +43,18 @@ For REST tooling, the [public API catalog](https://mrpc.pro/apis.json) links sep
 
 Keep API keys and broker credentials out of repositories, issue reports and screenshots. Use the relevant SDK’s issue tracker for reproducible bugs, with secrets removed.
 
+## Worked examples from our developer publications
+
+Practical checks you can reproduce before using a live account. These articles are written by MetaRPC and link to the matching tools and implementation guides.
+
+| Language | Worked examples |
+| --- | --- |
+| English | [API acceptance, copier sizing and Go response checks](https://dev.to/timur_khamatov_0d0427f649/series/48070) |
+| Español | [Comprueba los símbolos antes de configurar un copiador](https://dev.to/timur_khamatov_0d0427f649/mt4-y-mt5-comprueba-los-simbolos-antes-de-configurar-un-copiador-55i3) |
+| Português | [Confira os símbolos antes de configurar um copiador](https://dev.to/timur_khamatov_0d0427f649/mt4-e-mt5-confira-os-simbolos-antes-de-configurar-um-copiador-cco) |
+| 日本語 | [Java・BigDecimalでコピー取引のロット数を検証](https://dev.to/timur_khamatov_0d0427f649/javademt4mt5kopiqu-yin-norotutoshu-wojian-zheng-surubigdecimalto23ge-noohuraintesuto-2e38) |
+| Français | [Vérifier les volumes du copieur en Java avec BigDecimal](https://metarpc.hashnode.dev/java-verifier-volumes-copieur-mt4-mt5-bigdecimal) |
+
 ## Guides in your language
 
 The product setup pages and video tutorials are localized. SDK code and documentation language varies by repository. Open a tutorial in your language, or copy its RSS link into your feed reader to follow new walkthroughs. Reading the feeds requires no account; hosted terminal use is paid separately.
