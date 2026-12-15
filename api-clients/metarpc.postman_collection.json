@@ -1,0 +1,195 @@
+{
+  "info": {
+    "name": "MetaRPC | Six public API checks",
+    "description": "Read the published contracts for MT4, MT5, cTrader, TradeLocker, Trade Copier and Cloud EA. No account or credentials are required. No broker connection is opened. The tests verify a documented GET operation in each API. They do not execute that operation. Connected services are paid.\n\n[Setup and localized guides](https://github.com/MetaRPC/MetaRPC/tree/main/api-clients)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "MT4 | /AccountSummary",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://mrpc.pro/openapi/mt4.json",
+        "description": "Search the paths object for GET /AccountSummary. This request downloads only the public definition.\n\n[Explore MT4 SDKs](https://mrpc.pro/api?lang=en&utm_source=postman&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt4_en#sdks-mt4)"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const spec = pm.response.json();",
+              "pm.test(\"Expected API\", function () { pm.expect(spec.info.title).to.eql(\"MetaRPC MT4 Client API\"); });",
+              "pm.test(\"GET /AccountSummary is documented\", function () { pm.expect(spec.paths[\"/AccountSummary\"].get).to.be.an(\"object\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "MT5 | /AccountSummary",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://mrpc.pro/openapi/mt5.json",
+        "description": "Search the paths object for GET /AccountSummary. This request downloads only the public definition.\n\n[Explore MT5 SDKs](https://mrpc.pro/api?lang=en&utm_source=postman&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt5_en#sdks-mt5)"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const spec = pm.response.json();",
+              "pm.test(\"Expected API\", function () { pm.expect(spec.info.title).to.eql(\"MetaRPC MT5 Client API\"); });",
+              "pm.test(\"GET /AccountSummary is documented\", function () { pm.expect(spec.paths[\"/AccountSummary\"].get).to.be.an(\"object\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Trade Copier | /GetCopier",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://mrpc.pro/openapi/copy.json",
+        "description": "Search the paths object for GET /GetCopier. This request downloads only the public definition.\n\n[Check copier lot sizing](https://mrpc.pro/tools/copier-sizing?lang=en&utm_source=postman&utm_medium=referral&utm_campaign=api_client_kit&utm_content=copy_en)"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const spec = pm.response.json();",
+              "pm.test(\"Expected API\", function () { pm.expect(spec.info.title).to.eql(\"TradeCopy\"); });",
+              "pm.test(\"GET /GetCopier is documented\", function () { pm.expect(spec.paths[\"/GetCopier\"].get).to.be.an(\"object\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "cTrader | /AccountSummary",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://mrpc.pro/openapi/ct.json",
+        "description": "Search the paths object for GET /AccountSummary. This request downloads only the public definition. Select cTrader / TradeLocker and set copiers to zero for a standalone estimate.\n\n[Estimate cTrader costs](https://mrpc.pro/tools/terminal-cost?lang=en&utm_source=postman&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ct_en)"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const spec = pm.response.json();",
+              "pm.test(\"Expected API\", function () { pm.expect(spec.info.title).to.eql(\"MetaRPC cTrader Client API\"); });",
+              "pm.test(\"GET /AccountSummary is documented\", function () { pm.expect(spec.paths[\"/AccountSummary\"].get).to.be.an(\"object\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TradeLocker | /AccountSummary",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://mrpc.pro/openapi/tl.json",
+        "description": "Search the paths object for GET /AccountSummary. This request downloads only the public definition. Select cTrader / TradeLocker and set copiers to zero for a standalone estimate.\n\n[Estimate TradeLocker costs](https://mrpc.pro/tools/terminal-cost?lang=en&utm_source=postman&utm_medium=referral&utm_campaign=api_client_kit&utm_content=tl_en)"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const spec = pm.response.json();",
+              "pm.test(\"Expected API\", function () { pm.expect(spec.info.title).to.eql(\"MetaRPC TradeLocker Client API\"); });",
+              "pm.test(\"GET /AccountSummary is documented\", function () { pm.expect(spec.paths[\"/AccountSummary\"].get).to.be.an(\"object\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cloud EA | /Account/Terminals",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://mrpc.pro/openapi/ea.json",
+        "description": "Search the paths object for GET /Account/Terminals. This request downloads only the public definition.\n\n[Explore Cloud EA setup](https://mrpc.pro/start/ea?lang=en&utm_source=postman&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ea_en)"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const spec = pm.response.json();",
+              "pm.test(\"Expected API\", function () { pm.expect(spec.info.title).to.eql(\"MetaRPC Cloud EA API\"); });",
+              "pm.test(\"GET /Account/Terminals is documented\", function () { pm.expect(spec.paths[\"/Account/Terminals\"].get).to.be.an(\"object\"); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

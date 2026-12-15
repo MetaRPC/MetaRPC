@@ -1,0 +1,23 @@
+# Kiểm tra sáu API trước khi kết nối
+
+[MetaRPC](../README.md) · [Postman](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/metarpc.postman_collection.json) · [Bruno](../bruno) · [.http](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/metarpc.http)
+
+Mỗi yêu cầu GET tải xuống một tài liệu OpenAPI công khai. Bạn không cần khóa hay thông tin đăng nhập của nhà môi giới. Các bước này không mở kết nối tính phí và không đặt lệnh.
+
+1. Nhập tệp JSON vào Postman, mở thư mục `bruno` trong Bruno hoặc mở tệp .http trong IDE. Gửi cả sáu yêu cầu.
+2. Tìm đường dẫn trong bảng ở đối tượng `paths` và kiểm tra thao tác get. HTTP 200 chỉ xác nhận quyền truy cập tài liệu. Để ước tính chi phí, hãy chọn cTrader / TradeLocker và đặt số bộ sao chép bằng 0 nếu bạn chỉ dùng API.
+
+| OpenAPI | HTTP | MetaRPC |
+|---|---|---|
+| [MT4](https://mrpc.pro/openapi/mt4.json) | `GET /AccountSummary` | [Chọn ngôn ngữ lập trình và API](https://mrpc.pro/api?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt4_vi#sdks-mt4) |
+| [MT5](https://mrpc.pro/openapi/mt5.json) | `GET /AccountSummary` | [Chọn ngôn ngữ lập trình và API](https://mrpc.pro/api?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt5_vi#sdks-mt5) |
+| [Trade Copier](https://mrpc.pro/openapi/copy.json) | `GET /GetCopier` | [Công cụ tính lot cho bộ sao chép giao dịch](https://mrpc.pro/tools/copier-sizing?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=copy_vi) |
+| [cTrader](https://mrpc.pro/openapi/ct.json) | `GET /AccountSummary` | [Công cụ tính chi phí terminal lưu trữ](https://mrpc.pro/tools/terminal-cost?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ct_vi) |
+| [TradeLocker](https://mrpc.pro/openapi/tl.json) | `GET /AccountSummary` | [Công cụ tính chi phí terminal lưu trữ](https://mrpc.pro/tools/terminal-cost?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=tl_vi) |
+| [Cloud EA](https://mrpc.pro/openapi/ea.json) | `GET /Account/Terminals` | [Cloud EA](https://mrpc.pro/start/ea?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ea_vi) |
+
+## Ví dụ chỉ đọc
+
+[C#](https://mrpc.pro/sdks/csharp?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_csharp_vi) · [C++](https://mrpc.pro/sdks/cpp?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_cpp_vi) · [Go](https://mrpc.pro/sdks/go?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_go_vi) · [Java](https://mrpc.pro/sdks/java?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_java_vi) · [Node.js](https://mrpc.pro/sdks/node?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_node_vi) · [Python](https://mrpc.pro/sdks/python?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_python_vi) · [Ruby](https://mrpc.pro/sdks/ruby?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_ruby_vi) · [Rust](https://mrpc.pro/sdks/rust?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_rust_vi) · [Trade Copier (cURL)](https://mrpc.pro/sdks/curl?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_curl_vi#copier)
+
+[Công cụ kiểm tra ánh xạ mã nhà môi giới](https://mrpc.pro/tools/symbol-mapping?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=symbols_vi) · [Ping đến máy chủ sàn](https://mrpc.pro/broker-ping?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ping_vi)

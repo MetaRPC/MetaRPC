@@ -1,0 +1,33 @@
+meta {
+  name: Trade Copier | /GetCopier
+  type: http
+  seq: 3
+}
+
+get {
+  url: https://mrpc.pro/openapi/copy.json
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("Expected API", function () {
+    expect(res.getBody().info.title).to.equal("TradeCopy");
+  });
+  test("GET /GetCopier is documented", function () {
+    expect(res.getBody().paths["/GetCopier"].get).to.be.an("object");
+  });
+}
+
+docs {
+  Search the paths object for GET /GetCopier. This request downloads only the public definition.
+
+  [Check copier lot sizing](https://mrpc.pro/tools/copier-sizing?lang=en&utm_source=bruno&utm_medium=referral&utm_campaign=api_client_kit&utm_content=copy_en)
+}

@@ -1,0 +1,23 @@
+# Periksa enam API sebelum terhubung
+
+[MetaRPC](../README.md) · [Postman](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/metarpc.postman_collection.json) · [Bruno](../bruno) · [.http](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/metarpc.http)
+
+Setiap GET mengunduh dokumen OpenAPI publik. Anda tidak memerlukan kunci atau login broker. Pengujian ini tidak membuka koneksi berbayar atau mengirim order.
+
+1. Impor berkas JSON ke Postman, buka folder `bruno` di Bruno, atau buka berkas .http di IDE Anda. Kirim keenam permintaan.
+2. Cari jalur pada tabel di dalam objek `paths` dan pastikan operasi `get` tersedia. HTTP 200 hanya mengonfirmasi akses ke spesifikasi. Untuk memperkirakan biaya, pilih cTrader / TradeLocker dan isi jumlah penyalin dengan nol jika hanya menggunakan API.
+
+| OpenAPI | HTTP | MetaRPC |
+|---|---|---|
+| [MT4](https://mrpc.pro/openapi/mt4.json) | `GET /AccountSummary` | [Pilih bahasa pemrograman dan API](https://mrpc.pro/api?lang=id&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt4_id#sdks-mt4) |
+| [MT5](https://mrpc.pro/openapi/mt5.json) | `GET /AccountSummary` | [Pilih bahasa pemrograman dan API](https://mrpc.pro/api?lang=id&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt5_id#sdks-mt5) |
+| [Trade Copier](https://mrpc.pro/openapi/copy.json) | `GET /GetCopier` | [Kalkulator ukuran lot penyalin transaksi](https://mrpc.pro/tools/copier-sizing?lang=id&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=copy_id) |
+| [cTrader](https://mrpc.pro/openapi/ct.json) | `GET /AccountSummary` | [Kalkulator biaya terminal terkelola](https://mrpc.pro/tools/terminal-cost?lang=id&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ct_id) |
+| [TradeLocker](https://mrpc.pro/openapi/tl.json) | `GET /AccountSummary` | [Kalkulator biaya terminal terkelola](https://mrpc.pro/tools/terminal-cost?lang=id&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=tl_id) |
+| [Cloud EA](https://mrpc.pro/openapi/ea.json) | `GET /Account/Terminals` | [Cloud EA](https://mrpc.pro/start/ea?lang=id&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ea_id) |
+
+## Contoh hanya baca
+
+[C#](https://mrpc.pro/sdks/csharp?lang=id&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_csharp_id) · [C++](https://mrpc.pro/sdks/cpp?lang=id&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_cpp_id) · [Go](https://mrpc.pro/sdks/go?lang=id&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_go_id) · [Java](https://mrpc.pro/sdks/java?lang=id&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_java_id) · [Node.js](https://mrpc.pro/sdks/node?lang=id&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_node_id) · [Python](https://mrpc.pro/sdks/python?lang=id&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_python_id) · [Ruby](https://mrpc.pro/sdks/ruby?lang=id&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_ruby_id) · [Rust](https://mrpc.pro/sdks/rust?lang=id&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_rust_id) · [Trade Copier (cURL)](https://mrpc.pro/sdks/curl?lang=id&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_curl_id#copier)
+
+[Pemeriksa pemetaan simbol broker](https://mrpc.pro/tools/symbol-mapping?lang=id&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=symbols_id) · [Ping server broker](https://mrpc.pro/broker-ping?lang=id&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ping_id)

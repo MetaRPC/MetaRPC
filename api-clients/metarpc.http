@@ -1,0 +1,33 @@
+# MetaRPC public API checks
+# Each request retrieves a public OpenAPI document. No account or API key is needed.
+# Send one block at a time. Search paths in the JSON for the operation named in the comment.
+
+### MT4 | /AccountSummary
+# Explore MT4 SDKs  https://mrpc.pro/api?lang=en&utm_source=http_client&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt4_en#sdks-mt4
+GET https://mrpc.pro/openapi/mt4.json
+Accept: application/json
+
+### MT5 | /AccountSummary
+# Explore MT5 SDKs  https://mrpc.pro/api?lang=en&utm_source=http_client&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt5_en#sdks-mt5
+GET https://mrpc.pro/openapi/mt5.json
+Accept: application/json
+
+### Trade Copier | /GetCopier
+# Check copier lot sizing  https://mrpc.pro/tools/copier-sizing?lang=en&utm_source=http_client&utm_medium=referral&utm_campaign=api_client_kit&utm_content=copy_en
+GET https://mrpc.pro/openapi/copy.json
+Accept: application/json
+
+### cTrader | /AccountSummary
+# Estimate cTrader costs  https://mrpc.pro/tools/terminal-cost?lang=en&utm_source=http_client&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ct_en
+GET https://mrpc.pro/openapi/ct.json
+Accept: application/json
+
+### TradeLocker | /AccountSummary
+# Estimate TradeLocker costs  https://mrpc.pro/tools/terminal-cost?lang=en&utm_source=http_client&utm_medium=referral&utm_campaign=api_client_kit&utm_content=tl_en
+GET https://mrpc.pro/openapi/tl.json
+Accept: application/json
+
+### Cloud EA | /Account/Terminals
+# Explore Cloud EA setup  https://mrpc.pro/start/ea?lang=en&utm_source=http_client&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ea_en
+GET https://mrpc.pro/openapi/ea.json
+Accept: application/json

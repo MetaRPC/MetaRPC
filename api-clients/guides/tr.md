@@ -1,0 +1,23 @@
+# Bağlanmadan önce altı API’yi kontrol edin
+
+[MetaRPC](../README.md) · [Postman](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/metarpc.postman_collection.json) · [Bruno](../bruno) · [.http](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/metarpc.http)
+
+Her GET isteği herkese açık bir OpenAPI belgesi indirir. Anahtar veya aracı kurum giriş bilgileri gerekmez. Bu testler ücretli bağlantı açmaz ve emir göndermez.
+
+1. JSON dosyasını Postman’a aktarın, Bruno’da `bruno` klasörünü veya IDE’nizde .http dosyasını açın. Altı isteği de gönderin.
+2. Tablodaki yolu `paths` nesnesinde bulun ve `get` işlemini kontrol edin. HTTP 200 yalnızca belgeye erişildiğini doğrular. Maliyeti hesaplarken cTrader / TradeLocker seçeneğini belirleyin ve yalnızca API kullanıyorsanız kopyalayıcı sayısını sıfır yapın.
+
+| OpenAPI | HTTP | MetaRPC |
+|---|---|---|
+| [MT4](https://mrpc.pro/openapi/mt4.json) | `GET /AccountSummary` | [Dilinizi ve API’nizi seçin](https://mrpc.pro/api?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt4_tr#sdks-mt4) |
+| [MT5](https://mrpc.pro/openapi/mt5.json) | `GET /AccountSummary` | [Dilinizi ve API’nizi seçin](https://mrpc.pro/api?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt5_tr#sdks-mt5) |
+| [Trade Copier](https://mrpc.pro/openapi/copy.json) | `GET /GetCopier` | [İşlem kopyalayıcı lot hesaplayıcısı](https://mrpc.pro/tools/copier-sizing?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=copy_tr) |
+| [cTrader](https://mrpc.pro/openapi/ct.json) | `GET /AccountSummary` | [Barındırılan terminal maliyet hesaplayıcısı](https://mrpc.pro/tools/terminal-cost?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ct_tr) |
+| [TradeLocker](https://mrpc.pro/openapi/tl.json) | `GET /AccountSummary` | [Barındırılan terminal maliyet hesaplayıcısı](https://mrpc.pro/tools/terminal-cost?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=tl_tr) |
+| [Cloud EA](https://mrpc.pro/openapi/ea.json) | `GET /Account/Terminals` | [Cloud EA](https://mrpc.pro/start/ea?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ea_tr) |
+
+## Salt okunur örnekler
+
+[C#](https://mrpc.pro/sdks/csharp?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_csharp_tr) · [C++](https://mrpc.pro/sdks/cpp?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_cpp_tr) · [Go](https://mrpc.pro/sdks/go?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_go_tr) · [Java](https://mrpc.pro/sdks/java?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_java_tr) · [Node.js](https://mrpc.pro/sdks/node?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_node_tr) · [Python](https://mrpc.pro/sdks/python?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_python_tr) · [Ruby](https://mrpc.pro/sdks/ruby?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_ruby_tr) · [Rust](https://mrpc.pro/sdks/rust?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_rust_tr) · [Trade Copier (cURL)](https://mrpc.pro/sdks/curl?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_curl_tr#copier)
+
+[Aracı kurum sembol eşleştirme kontrolü](https://mrpc.pro/tools/symbol-mapping?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=symbols_tr) · [Broker sunucularının pingi](https://mrpc.pro/broker-ping?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ping_tr)

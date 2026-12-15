@@ -1,0 +1,33 @@
+meta {
+  name: MT4 | /AccountSummary
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://mrpc.pro/openapi/mt4.json
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("Expected API", function () {
+    expect(res.getBody().info.title).to.equal("MetaRPC MT4 Client API");
+  });
+  test("GET /AccountSummary is documented", function () {
+    expect(res.getBody().paths["/AccountSummary"].get).to.be.an("object");
+  });
+}
+
+docs {
+  Search the paths object for GET /AccountSummary. This request downloads only the public definition.
+
+  [Explore MT4 SDKs](https://mrpc.pro/api?lang=en&utm_source=bruno&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt4_en#sdks-mt4)
+}

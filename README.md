@@ -1,4 +1,4 @@
-# MetaRPC — MetaTrader APIs & Trade Copier
+# MetaRPC — MT4, MT5, cTrader, TradeLocker and Trade Copier APIs
 
 Build MT4 and MT5 integrations in **C#, Python, Go, Java, JavaScript / Node.js, C++, Rust or Ruby**. Your client can run on Windows, macOS, Linux or a cloud server; MetaRPC hosts the terminal infrastructure separately.
 
@@ -12,8 +12,8 @@ This is the official MetaRPC developer account. We provide APIs, SDKs and softwa
 | **Trade copier** — customer-configured copying between connected accounts | [See setup, sizing and pricing](https://mrpc.pro/start/copier?lang=en&utm_source=github&utm_medium=referral&utm_campaign=profile_sdk_directory&utm_content=copier_setup) |
 | **Plan before connecting** — calculate follower volume and review constraints | [Free copier-sizing calculator](https://mrpc.pro/tools/copier-sizing?lang=en&utm_source=github&utm_medium=referral&utm_campaign=profile_sdk_directory&utm_content=sizing_tool) |
 | **Learn by example** — product walkthroughs and implementation guides | [Browse tutorials](https://mrpc.pro/tutorials?lang=en&utm_source=github&utm_medium=referral&utm_campaign=profile_sdk_directory&utm_content=tutorials) |
-
 | **Check a broker server** — compare latency from Germany and Singapore | [Check broker latency](https://mrpc.pro/broker-ping?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=profile_en) |
+| **Compare six APIs without credentials** | [Open the Postman, Bruno and IDE checks in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/api-clients) |
 
 ## SDK documentation
 

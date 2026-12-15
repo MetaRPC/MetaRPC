@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "MetaRPC public API checks",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

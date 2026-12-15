@@ -1,0 +1,23 @@
+# اختبر ست واجهات برمجية قبل الاتصال
+
+[MetaRPC](../README.md) · [Postman](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/metarpc.postman_collection.json) · [Bruno](../bruno) · [.http](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/metarpc.http)
+
+ينزّل كل طلب GET مستند OpenAPI عامًا. لا تحتاج إلى مفتاح أو بيانات دخول الوسيط. لا تفتح هذه الاختبارات اتصالًا مدفوعًا ولا ترسل أوامر تداول.
+
+1. استورد ملف JSON في Postman أو افتح مجلد `bruno` في Bruno أو ملف .http في بيئة التطوير. أرسل الطلبات الستة.
+2. ابحث عن المسار الموضح في الجدول داخل الكائن `paths` وتحقق من وجود العملية get. تؤكد حالة HTTP 200 إمكانية الوصول إلى المواصفات فقط. لتقدير التكلفة اختر cTrader / TradeLocker واضبط عدد الناسخات على صفر إذا كنت تستخدم الواجهة البرمجية فقط.
+
+| OpenAPI | HTTP | MetaRPC |
+|---|---|---|
+| [MT4](https://mrpc.pro/openapi/mt4.json) | `GET /AccountSummary` | [اختر لغة البرمجة وواجهة API](https://mrpc.pro/api?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt4_ar#sdks-mt4) |
+| [MT5](https://mrpc.pro/openapi/mt5.json) | `GET /AccountSummary` | [اختر لغة البرمجة وواجهة API](https://mrpc.pro/api?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt5_ar#sdks-mt5) |
+| [Trade Copier](https://mrpc.pro/openapi/copy.json) | `GET /GetCopier` | [حاسبة حجم اللوت لناسخ الصفقات](https://mrpc.pro/tools/copier-sizing?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=copy_ar) |
+| [cTrader](https://mrpc.pro/openapi/ct.json) | `GET /AccountSummary` | [حاسبة تكلفة الطرفيات المستضافة](https://mrpc.pro/tools/terminal-cost?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ct_ar) |
+| [TradeLocker](https://mrpc.pro/openapi/tl.json) | `GET /AccountSummary` | [حاسبة تكلفة الطرفيات المستضافة](https://mrpc.pro/tools/terminal-cost?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=tl_ar) |
+| [Cloud EA](https://mrpc.pro/openapi/ea.json) | `GET /Account/Terminals` | [Cloud EA](https://mrpc.pro/start/ea?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ea_ar) |
+
+## أمثلة للقراءة فقط
+
+[C#](https://mrpc.pro/sdks/csharp?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_csharp_ar) · [C++](https://mrpc.pro/sdks/cpp?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_cpp_ar) · [Go](https://mrpc.pro/sdks/go?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_go_ar) · [Java](https://mrpc.pro/sdks/java?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_java_ar) · [Node.js](https://mrpc.pro/sdks/node?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_node_ar) · [Python](https://mrpc.pro/sdks/python?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_python_ar) · [Ruby](https://mrpc.pro/sdks/ruby?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_ruby_ar) · [Rust](https://mrpc.pro/sdks/rust?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_rust_ar) · [Trade Copier (cURL)](https://mrpc.pro/sdks/curl?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_curl_ar#copier)
+
+[أداة فحص ربط رموز الوسطاء](https://mrpc.pro/tools/symbol-mapping?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=symbols_ar) · [البينغ إلى خوادم الوسطاء](https://mrpc.pro/broker-ping?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ping_ar)

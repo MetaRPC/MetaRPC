@@ -1,0 +1,33 @@
+meta {
+  name: cTrader | /AccountSummary
+  type: http
+  seq: 4
+}
+
+get {
+  url: https://mrpc.pro/openapi/ct.json
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("Expected API", function () {
+    expect(res.getBody().info.title).to.equal("MetaRPC cTrader Client API");
+  });
+  test("GET /AccountSummary is documented", function () {
+    expect(res.getBody().paths["/AccountSummary"].get).to.be.an("object");
+  });
+}
+
+docs {
+  Search the paths object for GET /AccountSummary. This request downloads only the public definition. Select cTrader / TradeLocker and set copiers to zero for a standalone estimate.
+
+  [Estimate cTrader costs](https://mrpc.pro/tools/terminal-cost?lang=en&utm_source=bruno&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ct_en)
+}

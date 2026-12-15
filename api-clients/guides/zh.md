@@ -1,0 +1,23 @@
+# 连接前检查六个 API
+
+[MetaRPC](../README.md) · [Postman](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/metarpc.postman_collection.json) · [Bruno](../bruno) · [.http](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/metarpc.http)
+
+每个 GET 请求只下载一份公开的 OpenAPI 文档。无需密钥或经纪商登录信息。检查不会建立付费连接，也不会下单。
+
+1. 将 JSON 文件导入 Postman，在 Bruno 中打开 `bruno` 文件夹，或在开发环境中打开 .http 文件。发送这六个请求。
+2. 在 `paths` 对象中查找表中所列路径，确认其中有 `get` 操作。HTTP 200 仅表示可以访问文档。估算费用时，请选择 cTrader / TradeLocker。如果只使用 API，请将复制器数量设为零。
+
+| OpenAPI | HTTP | MetaRPC |
+|---|---|---|
+| [MT4](https://mrpc.pro/openapi/mt4.json) | `GET /AccountSummary` | [选择编程语言和 API](https://mrpc.pro/api?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt4_zh#sdks-mt4) |
+| [MT5](https://mrpc.pro/openapi/mt5.json) | `GET /AccountSummary` | [选择编程语言和 API](https://mrpc.pro/api?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt5_zh#sdks-mt5) |
+| [Trade Copier](https://mrpc.pro/openapi/copy.json) | `GET /GetCopier` | [交易复制器手数计算器](https://mrpc.pro/tools/copier-sizing?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=copy_zh) |
+| [cTrader](https://mrpc.pro/openapi/ct.json) | `GET /AccountSummary` | [托管终端费用计算器](https://mrpc.pro/tools/terminal-cost?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ct_zh) |
+| [TradeLocker](https://mrpc.pro/openapi/tl.json) | `GET /AccountSummary` | [托管终端费用计算器](https://mrpc.pro/tools/terminal-cost?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=tl_zh) |
+| [Cloud EA](https://mrpc.pro/openapi/ea.json) | `GET /Account/Terminals` | [Cloud EA](https://mrpc.pro/start/ea?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ea_zh) |
+
+## 只读示例
+
+[C#](https://mrpc.pro/sdks/csharp?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_csharp_zh) · [C++](https://mrpc.pro/sdks/cpp?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_cpp_zh) · [Go](https://mrpc.pro/sdks/go?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_go_zh) · [Java](https://mrpc.pro/sdks/java?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_java_zh) · [Node.js](https://mrpc.pro/sdks/node?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_node_zh) · [Python](https://mrpc.pro/sdks/python?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_python_zh) · [Ruby](https://mrpc.pro/sdks/ruby?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_ruby_zh) · [Rust](https://mrpc.pro/sdks/rust?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_rust_zh) · [Trade Copier (cURL)](https://mrpc.pro/sdks/curl?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_curl_zh#copier)
+
+[经纪商品种映射检查工具](https://mrpc.pro/tools/symbol-mapping?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=symbols_zh) · [经纪商服务器延迟](https://mrpc.pro/broker-ping?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ping_zh)

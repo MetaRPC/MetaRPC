@@ -1,0 +1,23 @@
+# 接続前に6つのAPIを確認する
+
+[MetaRPC](../README.md) · [Postman](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/metarpc.postman_collection.json) · [Bruno](../bruno) · [.http](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/metarpc.http)
+
+各 GET リクエストは公開の OpenAPI 仕様書を取得します。API キーやブローカーのログイン情報は不要です。有料の接続や発注は行いません。
+
+1. Postman に JSON ファイルをインポートするか、Bruno で `bruno` フォルダーを開くか、IDE で .http ファイルを開きます。6つのリクエストを送信します。
+2. `paths` オブジェクトで表のパスを探し、get 操作があることを確認します。HTTP 200 は仕様書を取得できたことだけを示します。料金の見積もりでは cTrader / TradeLocker を選び、API のみを使う場合はコピアの数を 0 にします。
+
+| OpenAPI | HTTP | MetaRPC |
+|---|---|---|
+| [MT4](https://mrpc.pro/openapi/mt4.json) | `GET /AccountSummary` | [言語とAPIを選ぶ](https://mrpc.pro/api?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt4_ja#sdks-mt4) |
+| [MT5](https://mrpc.pro/openapi/mt5.json) | `GET /AccountSummary` | [言語とAPIを選ぶ](https://mrpc.pro/api?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt5_ja#sdks-mt5) |
+| [Trade Copier](https://mrpc.pro/openapi/copy.json) | `GET /GetCopier` | [取引コピーのロット計算ツール](https://mrpc.pro/tools/copier-sizing?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=copy_ja) |
+| [cTrader](https://mrpc.pro/openapi/ct.json) | `GET /AccountSummary` | [ホスト型ターミナル費用計算ツール](https://mrpc.pro/tools/terminal-cost?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ct_ja) |
+| [TradeLocker](https://mrpc.pro/openapi/tl.json) | `GET /AccountSummary` | [ホスト型ターミナル費用計算ツール](https://mrpc.pro/tools/terminal-cost?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=tl_ja) |
+| [Cloud EA](https://mrpc.pro/openapi/ea.json) | `GET /Account/Terminals` | [Cloud EA](https://mrpc.pro/start/ea?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ea_ja) |
+
+## 読み取り専用の例
+
+[C#](https://mrpc.pro/sdks/csharp?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_csharp_ja) · [C++](https://mrpc.pro/sdks/cpp?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_cpp_ja) · [Go](https://mrpc.pro/sdks/go?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_go_ja) · [Java](https://mrpc.pro/sdks/java?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_java_ja) · [Node.js](https://mrpc.pro/sdks/node?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_node_ja) · [Python](https://mrpc.pro/sdks/python?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_python_ja) · [Ruby](https://mrpc.pro/sdks/ruby?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_ruby_ja) · [Rust](https://mrpc.pro/sdks/rust?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_rust_ja) · [Trade Copier (cURL)](https://mrpc.pro/sdks/curl?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=sdk_curl_ja#copier)
+
+[ブローカー銘柄マッピング確認ツール](https://mrpc.pro/tools/symbol-mapping?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=symbols_ja) · [ブローカーサーバーのPing値](https://mrpc.pro/broker-ping?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ping_ja)

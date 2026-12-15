@@ -1,0 +1,33 @@
+meta {
+  name: Cloud EA | /Account/Terminals
+  type: http
+  seq: 6
+}
+
+get {
+  url: https://mrpc.pro/openapi/ea.json
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("Expected API", function () {
+    expect(res.getBody().info.title).to.equal("MetaRPC Cloud EA API");
+  });
+  test("GET /Account/Terminals is documented", function () {
+    expect(res.getBody().paths["/Account/Terminals"].get).to.be.an("object");
+  });
+}
+
+docs {
+  Search the paths object for GET /Account/Terminals. This request downloads only the public definition.
+
+  [Explore Cloud EA setup](https://mrpc.pro/start/ea?lang=en&utm_source=bruno&utm_medium=referral&utm_campaign=api_client_kit&utm_content=ea_en)
+}
