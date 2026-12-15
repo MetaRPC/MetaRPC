@@ -1,0 +1,12 @@
+{
+  "name": "metarpc-request-lab",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test check.test.cjs"
+  },
+  "stackblitz": {
+    "startCommand": "npm start"
+  }
+}

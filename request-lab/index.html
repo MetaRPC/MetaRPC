@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MetaRPC · API header lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="translations.js"></script>
+  <script defer src="lab.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <strong dir="ltr"><i>M</i> Meta<span>RPC</span></strong>
+      <select id="lang" aria-label="Language"></select>
+    </header>
+    <section>
+      <p class="eyebrow"><span aria-hidden="true">01</span> <b id="mode"></b></p>
+      <h1 id="question"></h1>
+      <p id="intro"></p>
+      <div id="providers" class="row"></div>
+      <div class="workspace">
+        <article>
+          <div class="line" dir="ltr"><b class="verb">GET</b><code id="route"></code></div>
+          <div class="row">
+            <label><input id="key" type="checkbox" checked><bdi id="keyName">APIKey</bdi></label>
+            <label><input id="terminal" type="checkbox"><bdi>id</bdi></label>
+          </div>
+          <p id="result" role="status"></p>
+          <button type="button" class="link" id="answer"></button>
+        </article>
+        <section class="terminal">
+          <div class="line"><bdi>cURL · Bash</bdi><button id="copyCmd" type="button"></button></div>
+          <pre id="cmd" tabindex="0" dir="ltr"></pre>
+        </section>
+      </div>
+    </section>
+    <footer>
+      <a target="_blank" rel="noopener noreferrer" id="guide"></a>
+      <a target="_blank" rel="noopener noreferrer" id="sdk"></a>
+      <a target="_blank" rel="noopener noreferrer" id="spec" dir="ltr">OpenAPI ↗</a>
+    </footer>
+  </main>
+</body>
+</html>
