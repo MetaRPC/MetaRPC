@@ -15,6 +15,12 @@ This is the official MetaRPC developer account. We provide APIs, SDKs and softwa
 | **Check a broker server** — compare latency from Germany and Singapore | [Check broker latency](https://mrpc.pro/broker-ping?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=profile_en) |
 | **Compare six APIs without credentials** | [Open the Postman, Bruno and IDE checks in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/api-clients) |
 
+## Which headers do I need for MT4, MT5 or Trade Copier?
+
+Try the [interactive header lab in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/request-lab). Start with an MT5 account summary, then switch to the copier list. See why one needs a terminal ID and the other only needs an API key. The lab also covers cTrader, TradeLocker and Cloud EA.
+
+[Download the examples](https://github.com/MetaRPC/MetaRPC/archive/refs/heads/main.zip), extract the folder and open `request-lab/index.html`. The exercise runs offline without credentials or an installation. [Compare the live API documentation](https://mrpc.pro/api?lang=en&utm_source=github&utm_medium=referral&utm_campaign=api_header_lab&utm_content=profile).
+
 ## Why can a 0.05-lot copy fail?
 
 [Run the MT4/MT5 copier sizing lab in 16 languages](copier-lab/README.md). Change the follower minimum or lot step and see which check fails. The notebooks run without credentials. Use the same 16 JSON and CSV test cases in any SDK.
