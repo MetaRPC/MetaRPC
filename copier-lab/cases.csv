@@ -1,0 +1,17 @@
+case,mode,master,value,master_funds,follower_funds,master_contract,follower_contract,align,minimum,maximum,step,requested,status
+balance,BalanceMultiplier,0.10,1,10000,5000,100000,100000,true,0.01,100,0.01,0.05,ok
+minimum,BalanceMultiplier,0.10,1,10000,5000,100000,100000,true,0.10,100,0.01,0.05,below
+step,BalanceMultiplier,0.10,1,10000,5000,100000,100000,true,0.02,100,0.02,0.05,off_step
+maximum,BalanceMultiplier,0.10,1,10000,5000,100000,100000,true,0.01,0.04,0.01,0.05,above
+equity,EquityMultiplier,0.10,1,12500,10000,100000,100000,true,0.01,100,0.01,0.08,ok
+aligned,LotMultiplier,0.10,1,10000,5000,100000,10000,true,0.01,100,0.01,1.00,ok
+unaligned,LotMultiplier,0.10,1,10000,5000,100000,10000,false,0.01,100,0.01,0.10,ok
+fixed,FixedLot,0.10,0.25,10000,5000,100000,10000,true,0.01,100,0.01,0.25,ok
+fixed_step,FixedLot,0.10,0.025,10000,5000,100000,100000,true,0.01,100,0.01,0.025,off_step
+tiny,BalanceMultiplier,0.01,1,10000,5000,100000,100000,true,0.01,100,0.01,0.005,below
+at_min,BalanceMultiplier,0.02,1,10000,5000,100000,100000,true,0.01,100,0.01,0.01,ok
+at_max,LotMultiplier,50,2,10000,5000,100000,100000,true,0.01,100,0.01,100,ok
+larger_contract,BalanceMultiplier,0.10,1,10000,5000,100000,1000000,true,0.01,100,0.01,0.005,below
+smaller_contract,BalanceMultiplier,0.10,1,10000,5000,100000,10000,false,0.01,100,0.01,0.50,ok
+fine_step,BalanceMultiplier,0.05,1,10000,5000,100000,100000,true,0.001,100,0.001,0.025,ok
+nontrivial,BalanceMultiplier,0.35,1.5,10000,4000,100000,100000,true,0.01,100,0.01,0.21,ok
