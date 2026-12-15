@@ -1,0 +1,176 @@
+{
+  "copy": {
+    "cpp": [
+      "CppCopier",
+      false
+    ],
+    "csharp": [
+      "CSharpCopier",
+      false
+    ],
+    "curl": [
+      "CurlCopier",
+      false
+    ],
+    "go": [
+      "GoCopier",
+      false
+    ],
+    "java": [
+      "JavaCopier",
+      false
+    ],
+    "node": [
+      "NodeCopier",
+      false
+    ],
+    "python": [
+      "PyCopier",
+      false
+    ],
+    "ruby": [
+      "RubyCopier",
+      false
+    ],
+    "rust": [
+      "RustCopier",
+      false
+    ]
+  },
+  "ct": {
+    "cpp": [
+      "CppCTrader",
+      true
+    ],
+    "csharp": [
+      "CSharpCTrader",
+      false
+    ],
+    "go": [
+      "GoCTrader",
+      false
+    ],
+    "java": [
+      "JavaCTrader",
+      false
+    ],
+    "node": [
+      "NodeCTrader",
+      false
+    ],
+    "python": [
+      "PyCTrader",
+      false
+    ],
+    "ruby": [
+      "RubyCTrader",
+      false
+    ],
+    "rust": [
+      "RustCTrader",
+      false
+    ]
+  },
+  "mt4": {
+    "cpp": [
+      "CppMT4",
+      true
+    ],
+    "csharp": [
+      "CSharpMT4",
+      false
+    ],
+    "go": [
+      "GoMT4",
+      false
+    ],
+    "java": [
+      "JavaMT4",
+      false
+    ],
+    "node": [
+      "NodeMT4",
+      false
+    ],
+    "python": [
+      "PyMT4",
+      false
+    ],
+    "ruby": [
+      "RubyMT4",
+      true
+    ],
+    "rust": [
+      "RustMT4",
+      true
+    ]
+  },
+  "mt5": {
+    "cpp": [
+      "CppMT5",
+      true
+    ],
+    "csharp": [
+      "CSharpMT5",
+      false
+    ],
+    "go": [
+      "GoMT5",
+      false
+    ],
+    "java": [
+      "JavaMT5",
+      false
+    ],
+    "node": [
+      "NodeMT5",
+      false
+    ],
+    "python": [
+      "PyMT5",
+      false
+    ],
+    "ruby": [
+      "RubyMT5",
+      true
+    ],
+    "rust": [
+      "RustMT5",
+      true
+    ]
+  },
+  "tl": {
+    "cpp": [
+      "CppTradeLocker",
+      true
+    ],
+    "csharp": [
+      "CSharpTradeLocker",
+      false
+    ],
+    "go": [
+      "GoTradeLocker",
+      false
+    ],
+    "java": [
+      "JavaTradeLocker",
+      false
+    ],
+    "node": [
+      "NodeTradeLocker",
+      false
+    ],
+    "python": [
+      "PyTradeLocker",
+      false
+    ],
+    "ruby": [
+      "RubyTradeLocker",
+      false
+    ],
+    "rust": [
+      "RustTradeLocker",
+      false
+    ]
+  }
+}

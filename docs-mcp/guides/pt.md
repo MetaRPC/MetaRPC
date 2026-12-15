@@ -1,0 +1,29 @@
+# Consulte os métodos das APIs do MT4 e do MT5 offline
+
+[MetaRPC · MCP](../README.md) · [Abrir o guia do MT4](https://mrpc.pro/tutorials/console/mt4-workflow?lang=pt&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=mt4_pt) · [Calcular o volume da cópia](https://mrpc.pro/tools/copier-sizing?lang=pt&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=copy_pt)
+
+A ferramenta lê uma cópia local da documentação. Não faz login nem executa ordens. Nunca informe chaves ou senhas.
+
+## AccountSummary · MT4 / MT5
+
+> Compare os cabeçalhos de AccountSummary no MT4 e no MT5. Qual campo identifica o terminal?
+
+```sh
+python lookup.py --method AccountSummary --lang pt
+```
+
+| API | HTTP | Header | Header |
+| --- | --- | --- | --- |
+| [MT4](https://mrpc.pro/openapi/mt4.json) | `GET /AccountSummary` | `APIKey` | `id` |
+| [MT5](https://mrpc.pro/openapi/mt5.json) | `GET /AccountSummary` | `APIKey` | `id` |
+
+## Go · Rust
+
+> Encontre o exemplo de Go para MT4 e o guia de Rust para o Trade Copier.
+
+```sh
+python lookup.py --product mt4 --sdk go --lang pt
+python lookup.py --product copy --sdk rust --lang pt
+```
+
+[MT4 · Go](https://mrpc.pro/sdks/go?lang=pt&platform=mt4&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=mt4_go_pt#mt4) · [Trade Copier · Rust](https://mrpc.pro/sdks/rust?lang=pt&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=copy_rust_pt#copier) · [Postman / Bruno](../../api-clients/guides/pt.md)

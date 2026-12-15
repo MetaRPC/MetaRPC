@@ -1,0 +1,66 @@
+{
+  "en": {
+    "language": "English",
+    "notice": "This tool reads a local copy of the documentation. It cannot sign in or trade. Never enter a key or password."
+  },
+  "es": {
+    "language": "Español",
+    "notice": "La herramienta lee una copia local de la documentación. No inicia sesión ni realiza operaciones. No introduzcas claves ni contraseñas."
+  },
+  "pt": {
+    "language": "Português",
+    "notice": "A ferramenta lê uma cópia local da documentação. Não faz login nem executa ordens. Nunca informe chaves ou senhas."
+  },
+  "fr": {
+    "language": "Français",
+    "notice": "L’outil lit une copie locale de la documentation. Il ne se connecte à aucun compte et ne passe aucun ordre. Ne saisissez jamais de clé ni de mot de passe."
+  },
+  "ru": {
+    "language": "Русский",
+    "notice": "Инструмент читает локальную копию документации. Он не подключается к счетам и не совершает сделки. Никогда не вводите ключи и пароли."
+  },
+  "zh": {
+    "language": "中文",
+    "notice": "此工具仅读取本地文档，无法登录账户或下单。请勿输入密钥或密码。"
+  },
+  "ja": {
+    "language": "日本語",
+    "notice": "このツールはローカルの資料を参照します。口座へのログインや注文はできません。キーやパスワードを入力しないでください。"
+  },
+  "ko": {
+    "language": "한국어",
+    "notice": "이 도구는 로컬 문서만 읽습니다. 계정에 로그인하거나 주문을 전송할 수 없습니다. 키나 비밀번호를 입력하지 마세요."
+  },
+  "vi": {
+    "language": "Tiếng Việt",
+    "notice": "Công cụ đọc bản sao tài liệu trên máy. Công cụ không thể đăng nhập hay đặt lệnh. Không nhập khóa hoặc mật khẩu."
+  },
+  "id": {
+    "language": "Bahasa Indonesia",
+    "notice": "Alat ini membaca salinan dokumentasi lokal. Alat ini tidak dapat masuk ke akun atau mengirim order. Jangan masukkan kunci atau kata sandi."
+  },
+  "th": {
+    "language": "ไทย",
+    "notice": "เครื่องมือนี้อ่านสำเนาเอกสารในเครื่องเท่านั้น ไม่สามารถเข้าสู่บัญชีหรือส่งคำสั่งซื้อขายได้ ห้ามป้อนคีย์หรือรหัสผ่าน"
+  },
+  "tr": {
+    "language": "Türkçe",
+    "notice": "Bu araç belgelerin yerel kopyasını okur. Hesaba giriş yapamaz ve emir gönderemez. Anahtar veya parola girmeyin."
+  },
+  "ar": {
+    "language": "العربية",
+    "notice": "تقرأ الأداة نسخة محلية من الوثائق. لا يمكنها تسجيل الدخول أو تنفيذ الصفقات. لا تُدخل أي مفتاح أو كلمة مرور."
+  },
+  "hi": {
+    "language": "हिन्दी",
+    "notice": "यह टूल दस्तावेज़ों की स्थानीय कॉपी पढ़ता है। यह खाते में लॉग इन या ट्रेड नहीं कर सकता। कभी भी कुंजी या पासवर्ड न डालें।"
+  },
+  "bn": {
+    "language": "বাংলা",
+    "notice": "এই টুলটি ডকুমেন্টেশনের স্থানীয় কপি পড়ে। এটি অ্যাকাউন্টে লগইন বা ট্রেড করতে পারে না। কখনো কী বা পাসওয়ার্ড লিখবেন না।"
+  },
+  "ur": {
+    "language": "اردو",
+    "notice": "یہ ٹول دستاویزات کی مقامی نقل پڑھتا ہے۔ یہ اکاؤنٹ میں لاگ ان یا ٹریڈ نہیں کر سکتا۔ کبھی بھی کلید یا پاس ورڈ درج نہ کریں۔"
+  }
+}

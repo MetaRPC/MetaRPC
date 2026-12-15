@@ -1,0 +1,29 @@
+# MT4 ve MT5 API yöntemlerini çevrimdışı arayın
+
+[MetaRPC · MCP](../README.md) · [MT4 kılavuzunu aç](https://mrpc.pro/tutorials/console/mt4-workflow?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=mt4_tr) · [Kopyalanacak lot miktarını hesapla](https://mrpc.pro/tools/copier-sizing?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=copy_tr)
+
+Bu araç belgelerin yerel kopyasını okur. Hesaba giriş yapamaz ve emir gönderemez. Anahtar veya parola girmeyin.
+
+## AccountSummary · MT4 / MT5
+
+> MT4 ve MT5 için AccountSummary istek başlıklarını karşılaştır. Terminali hangi alan tanımlar?
+
+```sh
+python lookup.py --method AccountSummary --lang tr
+```
+
+| API | HTTP | Header | Header |
+| --- | --- | --- | --- |
+| [MT4](https://mrpc.pro/openapi/mt4.json) | `GET /AccountSummary` | `APIKey` | `id` |
+| [MT5](https://mrpc.pro/openapi/mt5.json) | `GET /AccountSummary` | `APIKey` | `id` |
+
+## Go · Rust
+
+> MT4 için Go örneğini ve Trade Copier için Rust kılavuzunu bul.
+
+```sh
+python lookup.py --product mt4 --sdk go --lang tr
+python lookup.py --product copy --sdk rust --lang tr
+```
+
+[MT4 · Go](https://mrpc.pro/sdks/go?lang=tr&platform=mt4&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=mt4_go_tr#mt4) · [Trade Copier · Rust](https://mrpc.pro/sdks/rust?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=copy_rust_tr#copier) · [Postman / Bruno](../../api-clients/guides/tr.md)

@@ -15,6 +15,10 @@ This is the official MetaRPC developer account. We provide APIs, SDKs and softwa
 | **Check a broker server** — compare latency from Germany and Singapore | [Check broker latency](https://mrpc.pro/broker-ping?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=profile_en) |
 | **Compare six APIs without credentials** | [Open the Postman, Bruno and IDE checks in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/api-clients) |
 
+## Look up API methods from your editor
+
+[Search MetaRPC documentation offline or connect an MCP client](docs-mcp/README.md). Compare MT4 and MT5 headers, find a copier endpoint or open one of 41 SDK repositories. The local examples cover six APIs in 16 languages and require no account or API key.
+
 ## Which headers do I need for MT4, MT5 or Trade Copier?
 
 Try the [interactive header lab in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/request-lab). Start with an MT5 account summary, then switch to the copier list. See why one needs a terminal ID and the other only needs an API key. The lab also covers cTrader, TradeLocker and Cloud EA.
