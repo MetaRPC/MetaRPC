@@ -1,0 +1,90 @@
+{
+  "name": "MT4 / MT5 · 为什么 MT5 没有复制交易？",
+  "nodes": [
+    {
+      "id": "a88db918-abef-5ac9-a06a-69be6959a8c3",
+      "name": "Run",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "8f1bfc46-b447-569d-86e2-6e777a5a11c8",
+      "name": "模拟数据",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        232,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic values only. Change one flag and run the workflow again.\nreturn [\n  { paused: true,  loaded: true },\n  { paused: false, loaded: false },\n  { paused: false, loaded: true },\n  { paused: false },\n  { paused: false, loaded: false, lastLoadError: 'API_KEY_INVALID' }\n].map(json => ({ json }));\n"
+      }
+    },
+    {
+      "id": "14cd8d93-1b35-5c27-8e4e-4b96169a7ed3",
+      "name": "检查跟单器状态",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        464,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Report independent flags. Never forward the source object or error text.\nreturn $input.all().map(({ json }, index) => {\n  const { paused, loaded, lastLoadError } = json || {};\n  const signals = [];\n  if (paused === true) signals.push('PAUSED');\n  if (loaded === false) signals.push('NOT_LOADED');\n  if (typeof paused !== 'boolean' || typeof loaded !== 'boolean') signals.push('UNKNOWN');\n  if (lastLoadError != null && lastLoadError !== '') {\n    signals.push(typeof lastLoadError === 'string' ? 'LOAD_ERROR' : 'UNKNOWN');\n  }\n  if (signals.length === 0) signals.push('LOADED_UNPAUSED');\n  return { json: { row: index + 1, signals: [...new Set(signals)] }, pairedItem: { item: index } };\n});\n"
+      }
+    },
+    {
+      "id": "cba90e03-dd93-5a61-b47e-7245231e3c74",
+      "name": "MetaRPC",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        -340
+      ],
+      "parameters": {
+        "content": "## 为什么 MT5 没有复制交易？\n\n运行五个模拟示例。将第 1 行中的 paused 改为 false，然后再次运行。此时第 1 行和第 3 行的结果相同。已加载的跟单器也可能处于暂停状态。这两个标志都不能证明交易已复制。\n\n[MetaRPC · 故障排查](https://mrpc.pro/tutorials/console/copier-troubleshooting?lang=zh&utm_source=n8n&utm_medium=referral&utm_campaign=copier_flags&utm_content=workflow_zh)",
+        "width": 690,
+        "height": 300,
+        "color": 5
+      }
+    }
+  ],
+  "connections": {
+    "Run": {
+      "main": [
+        [
+          {
+            "node": "模拟数据",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "模拟数据": {
+      "main": [
+        [
+          {
+            "node": "检查跟单器状态",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

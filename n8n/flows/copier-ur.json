@@ -1,0 +1,90 @@
+{
+  "name": "MT4 / MT5 · MT5 میں ٹریڈز کاپی کیوں نہیں ہو رہیں؟",
+  "nodes": [
+    {
+      "id": "673b823d-1d3f-5977-ae55-de5d1d1d48fb",
+      "name": "Run",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "440722a2-74b7-58a9-bb69-ef4a71f13ee8",
+      "name": "نمونہ ڈیٹا",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        232,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic values only. Change one flag and run the workflow again.\nreturn [\n  { paused: true,  loaded: true },\n  { paused: false, loaded: false },\n  { paused: false, loaded: true },\n  { paused: false },\n  { paused: false, loaded: false, lastLoadError: 'API_KEY_INVALID' }\n].map(json => ({ json }));\n"
+      }
+    },
+    {
+      "id": "e9f3c9d1-db96-5e08-bab5-673071ca2815",
+      "name": "کاپیئر کی حالت دیکھیں",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        464,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Report independent flags. Never forward the source object or error text.\nreturn $input.all().map(({ json }, index) => {\n  const { paused, loaded, lastLoadError } = json || {};\n  const signals = [];\n  if (paused === true) signals.push('PAUSED');\n  if (loaded === false) signals.push('NOT_LOADED');\n  if (typeof paused !== 'boolean' || typeof loaded !== 'boolean') signals.push('UNKNOWN');\n  if (lastLoadError != null && lastLoadError !== '') {\n    signals.push(typeof lastLoadError === 'string' ? 'LOAD_ERROR' : 'UNKNOWN');\n  }\n  if (signals.length === 0) signals.push('LOADED_UNPAUSED');\n  return { json: { row: index + 1, signals: [...new Set(signals)] }, pairedItem: { item: index } };\n});\n"
+      }
+    },
+    {
+      "id": "12fa5a19-0146-5764-ab6f-f4c1340f5406",
+      "name": "MetaRPC",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        -340
+      ],
+      "parameters": {
+        "content": "## MT5 میں ٹریڈز کاپی کیوں نہیں ہو رہیں؟\n\nپانچ فرضی مثالیں چلائیں۔ پہلی قطار میں paused کی قدر false کر کے دوبارہ چلائیں۔ اب پہلی اور تیسری قطار کے نتائج ایک جیسے ہوں گے۔ لوڈ ہوا کاپیئر عارضی طور پر رکا بھی ہو سکتا ہے۔ ان دو قدروں سے ٹریڈ کاپی ہونے کی تصدیق نہیں ہوتی۔\n\n[MetaRPC · مسئلے کا حل](https://mrpc.pro/tutorials/console/copier-troubleshooting?lang=ur&utm_source=n8n&utm_medium=referral&utm_campaign=copier_flags&utm_content=workflow_ur)",
+        "width": 690,
+        "height": 300,
+        "color": 5
+      }
+    }
+  ],
+  "connections": {
+    "Run": {
+      "main": [
+        [
+          {
+            "node": "نمونہ ڈیٹا",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نمونہ ڈیٹا": {
+      "main": [
+        [
+          {
+            "node": "کاپیئر کی حالت دیکھیں",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

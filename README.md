@@ -20,6 +20,10 @@ This is the official MetaRPC developer account. We provide APIs, SDKs and softwa
 | **Compare six APIs without credentials** | [Open the Postman, Bruno and IDE checks in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/api-clients) |
 | **MT5 account history** — separate deposits from trade results | [Run a SQL report in your browser](https://github.com/MetaRPC/MetaRPC/tree/main/history-sql) |
 
+## Why is my MT4 or MT5 trade copier idle?
+
+[Open the n8n exercise in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/n8n). Run five synthetic examples to distinguish a paused copier from a failed load or a missing status flag. No credentials or live orders are involved.
+
 ## Building a dashboard in Node-RED?
 
 [Import a sample flow in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/node-red). Compare zero pending orders with two open positions, check a paused copier and flag an incomplete terminal list. All seven examples run locally without credentials.

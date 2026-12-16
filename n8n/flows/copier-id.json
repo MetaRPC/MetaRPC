@@ -1,0 +1,90 @@
+{
+  "name": "MT4 / MT5 · Mengapa transaksi MT5 tidak tersalin?",
+  "nodes": [
+    {
+      "id": "bc5a9f0d-df18-5276-b114-5689b7455cb8",
+      "name": "Run",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "1f8fa5e8-acd0-523c-9a6f-6f3490df3296",
+      "name": "Data contoh",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        232,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic values only. Change one flag and run the workflow again.\nreturn [\n  { paused: true,  loaded: true },\n  { paused: false, loaded: false },\n  { paused: false, loaded: true },\n  { paused: false },\n  { paused: false, loaded: false, lastLoadError: 'API_KEY_INVALID' }\n].map(json => ({ json }));\n"
+      }
+    },
+    {
+      "id": "962cfb0c-b97b-5ba7-883a-5064902514ff",
+      "name": "Periksa status penyalin",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        464,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Report independent flags. Never forward the source object or error text.\nreturn $input.all().map(({ json }, index) => {\n  const { paused, loaded, lastLoadError } = json || {};\n  const signals = [];\n  if (paused === true) signals.push('PAUSED');\n  if (loaded === false) signals.push('NOT_LOADED');\n  if (typeof paused !== 'boolean' || typeof loaded !== 'boolean') signals.push('UNKNOWN');\n  if (lastLoadError != null && lastLoadError !== '') {\n    signals.push(typeof lastLoadError === 'string' ? 'LOAD_ERROR' : 'UNKNOWN');\n  }\n  if (signals.length === 0) signals.push('LOADED_UNPAUSED');\n  return { json: { row: index + 1, signals: [...new Set(signals)] }, pairedItem: { item: index } };\n});\n"
+      }
+    },
+    {
+      "id": "d8c27789-2efb-580e-af56-a49b40e405f2",
+      "name": "MetaRPC",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        -340
+      ],
+      "parameters": {
+        "content": "## Mengapa transaksi MT5 tidak tersalin?\n\nJalankan lima contoh simulasi. Ubah paused pada baris 1 menjadi false lalu jalankan lagi. Hasil baris 1 kini sama dengan baris 3. Penyalin yang sudah dimuat bisa saja dijeda. Kedua penanda ini tidak membuktikan bahwa transaksi telah disalin.\n\n[MetaRPC · Pemecahan masalah](https://mrpc.pro/tutorials/console/copier-troubleshooting?lang=id&utm_source=n8n&utm_medium=referral&utm_campaign=copier_flags&utm_content=workflow_id)",
+        "width": 690,
+        "height": 300,
+        "color": 5
+      }
+    }
+  ],
+  "connections": {
+    "Run": {
+      "main": [
+        [
+          {
+            "node": "Data contoh",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data contoh": {
+      "main": [
+        [
+          {
+            "node": "Periksa status penyalin",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

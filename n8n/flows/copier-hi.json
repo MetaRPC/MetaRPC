@@ -1,0 +1,90 @@
+{
+  "name": "MT4 / MT5 · MT5 में ट्रेड कॉपी क्यों नहीं हो रहे हैं?",
+  "nodes": [
+    {
+      "id": "98bc0515-971d-59bc-ad02-53a77b292060",
+      "name": "Run",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "49f695d2-a8d7-5698-b21c-8ea1e0df0530",
+      "name": "नमूना डेटा",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        232,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic values only. Change one flag and run the workflow again.\nreturn [\n  { paused: true,  loaded: true },\n  { paused: false, loaded: false },\n  { paused: false, loaded: true },\n  { paused: false },\n  { paused: false, loaded: false, lastLoadError: 'API_KEY_INVALID' }\n].map(json => ({ json }));\n"
+      }
+    },
+    {
+      "id": "77228d8f-274a-5f8a-8573-03b3c5279beb",
+      "name": "कॉपियर की स्थिति जाँचें",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        464,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Report independent flags. Never forward the source object or error text.\nreturn $input.all().map(({ json }, index) => {\n  const { paused, loaded, lastLoadError } = json || {};\n  const signals = [];\n  if (paused === true) signals.push('PAUSED');\n  if (loaded === false) signals.push('NOT_LOADED');\n  if (typeof paused !== 'boolean' || typeof loaded !== 'boolean') signals.push('UNKNOWN');\n  if (lastLoadError != null && lastLoadError !== '') {\n    signals.push(typeof lastLoadError === 'string' ? 'LOAD_ERROR' : 'UNKNOWN');\n  }\n  if (signals.length === 0) signals.push('LOADED_UNPAUSED');\n  return { json: { row: index + 1, signals: [...new Set(signals)] }, pairedItem: { item: index } };\n});\n"
+      }
+    },
+    {
+      "id": "fa6cff95-b6c5-5a6e-b756-c1b6e34e190b",
+      "name": "MetaRPC",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        -340
+      ],
+      "parameters": {
+        "content": "## MT5 में ट्रेड कॉपी क्यों नहीं हो रहे हैं?\n\nपाँच काल्पनिक उदाहरण चलाएँ। पहली पंक्ति में paused का मान false करें और फिर से चलाएँ। अब पहली और तीसरी पंक्ति के नतीजे एक जैसे हैं। लोड हुआ कॉपियर भी रुका हो सकता है। इन दोनों मानों से ट्रेड कॉपी होने की पुष्टि नहीं होती।\n\n[MetaRPC · समस्या का समाधान](https://mrpc.pro/tutorials/console/copier-troubleshooting?lang=hi&utm_source=n8n&utm_medium=referral&utm_campaign=copier_flags&utm_content=workflow_hi)",
+        "width": 690,
+        "height": 300,
+        "color": 5
+      }
+    }
+  ],
+  "connections": {
+    "Run": {
+      "main": [
+        [
+          {
+            "node": "नमूना डेटा",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "नमूना डेटा": {
+      "main": [
+        [
+          {
+            "node": "कॉपियर की स्थिति जाँचें",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

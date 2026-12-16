@@ -1,0 +1,90 @@
+{
+  "name": "MT4 / MT5 · ¿Por qué no copia operaciones MT5?",
+  "nodes": [
+    {
+      "id": "4df513fb-dd39-506c-b1b7-b2964d2b65c0",
+      "name": "Run",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "d8a0c949-13de-5463-aa8d-abe48408ea7c",
+      "name": "Datos de ejemplo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        232,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic values only. Change one flag and run the workflow again.\nreturn [\n  { paused: true,  loaded: true },\n  { paused: false, loaded: false },\n  { paused: false, loaded: true },\n  { paused: false },\n  { paused: false, loaded: false, lastLoadError: 'API_KEY_INVALID' }\n].map(json => ({ json }));\n"
+      }
+    },
+    {
+      "id": "aa808ca5-998e-5f6e-8b18-6fd16ed59ee5",
+      "name": "Revisar el copiador",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        464,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Report independent flags. Never forward the source object or error text.\nreturn $input.all().map(({ json }, index) => {\n  const { paused, loaded, lastLoadError } = json || {};\n  const signals = [];\n  if (paused === true) signals.push('PAUSED');\n  if (loaded === false) signals.push('NOT_LOADED');\n  if (typeof paused !== 'boolean' || typeof loaded !== 'boolean') signals.push('UNKNOWN');\n  if (lastLoadError != null && lastLoadError !== '') {\n    signals.push(typeof lastLoadError === 'string' ? 'LOAD_ERROR' : 'UNKNOWN');\n  }\n  if (signals.length === 0) signals.push('LOADED_UNPAUSED');\n  return { json: { row: index + 1, signals: [...new Set(signals)] }, pairedItem: { item: index } };\n});\n"
+      }
+    },
+    {
+      "id": "3fadb0b3-2e0f-5aa7-86e0-ef39e0d8f123",
+      "name": "MetaRPC",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        -340
+      ],
+      "parameters": {
+        "content": "## ¿Por qué no copia operaciones MT5?\n\nEjecuta los cinco ejemplos ficticios. Cambia paused a false en la fila 1 y vuelve a ejecutar el flujo. Ahora las filas 1 y 3 coinciden. Un copiador cargado puede estar en pausa. Ninguno de los dos indicadores confirma que se haya copiado una operación.\n\n[MetaRPC · Diagnóstico](https://mrpc.pro/tutorials/console/copier-troubleshooting?lang=es&utm_source=n8n&utm_medium=referral&utm_campaign=copier_flags&utm_content=workflow_es)",
+        "width": 690,
+        "height": 300,
+        "color": 5
+      }
+    }
+  ],
+  "connections": {
+    "Run": {
+      "main": [
+        [
+          {
+            "node": "Datos de ejemplo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Datos de ejemplo": {
+      "main": [
+        [
+          {
+            "node": "Revisar el copiador",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

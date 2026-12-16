@@ -1,0 +1,90 @@
+{
+  "name": "MT4 / MT5 · MT5 で取引がコピーされないのはなぜ？",
+  "nodes": [
+    {
+      "id": "2fd7dda3-3c19-5859-96ff-135eaf6f5b2a",
+      "name": "Run",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "a09d1245-1868-55b4-9693-b29531fff13e",
+      "name": "サンプルデータ",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        232,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic values only. Change one flag and run the workflow again.\nreturn [\n  { paused: true,  loaded: true },\n  { paused: false, loaded: false },\n  { paused: false, loaded: true },\n  { paused: false },\n  { paused: false, loaded: false, lastLoadError: 'API_KEY_INVALID' }\n].map(json => ({ json }));\n"
+      }
+    },
+    {
+      "id": "f2955cf0-3040-5ff4-a495-db28b7bd3a35",
+      "name": "コピーの状態を確認",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        464,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Report independent flags. Never forward the source object or error text.\nreturn $input.all().map(({ json }, index) => {\n  const { paused, loaded, lastLoadError } = json || {};\n  const signals = [];\n  if (paused === true) signals.push('PAUSED');\n  if (loaded === false) signals.push('NOT_LOADED');\n  if (typeof paused !== 'boolean' || typeof loaded !== 'boolean') signals.push('UNKNOWN');\n  if (lastLoadError != null && lastLoadError !== '') {\n    signals.push(typeof lastLoadError === 'string' ? 'LOAD_ERROR' : 'UNKNOWN');\n  }\n  if (signals.length === 0) signals.push('LOADED_UNPAUSED');\n  return { json: { row: index + 1, signals: [...new Set(signals)] }, pairedItem: { item: index } };\n});\n"
+      }
+    },
+    {
+      "id": "740aa657-90e7-5c1f-865c-01af98d77039",
+      "name": "MetaRPC",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        -340
+      ],
+      "parameters": {
+        "content": "## MT5 で取引がコピーされないのはなぜ？\n\n5 件の架空のサンプルを実行します。1 行目の paused を false に変えて再実行すると、1 行目と 3 行目の結果が一致します。読み込み済みでもコピーが一時停止している場合があります。この 2 つのフラグだけでは取引がコピーされたかどうかは分かりません。\n\n[MetaRPC · トラブルシューティング](https://mrpc.pro/tutorials/console/copier-troubleshooting?lang=ja&utm_source=n8n&utm_medium=referral&utm_campaign=copier_flags&utm_content=workflow_ja)",
+        "width": 690,
+        "height": 300,
+        "color": 5
+      }
+    }
+  ],
+  "connections": {
+    "Run": {
+      "main": [
+        [
+          {
+            "node": "サンプルデータ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "サンプルデータ": {
+      "main": [
+        [
+          {
+            "node": "コピーの状態を確認",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

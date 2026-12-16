@@ -1,0 +1,90 @@
+{
+  "name": "MT4 / MT5 · Vì sao MT5 không sao chép giao dịch?",
+  "nodes": [
+    {
+      "id": "0f158a66-9434-532b-8639-f65e20971e5e",
+      "name": "Run",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "dcfa83de-33cb-5ec5-ae84-3260947babc5",
+      "name": "Dữ liệu mẫu",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        232,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic values only. Change one flag and run the workflow again.\nreturn [\n  { paused: true,  loaded: true },\n  { paused: false, loaded: false },\n  { paused: false, loaded: true },\n  { paused: false },\n  { paused: false, loaded: false, lastLoadError: 'API_KEY_INVALID' }\n].map(json => ({ json }));\n"
+      }
+    },
+    {
+      "id": "28254d2d-b4cf-5260-ba94-07f073505367",
+      "name": "Kiểm tra trạng thái",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        464,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Report independent flags. Never forward the source object or error text.\nreturn $input.all().map(({ json }, index) => {\n  const { paused, loaded, lastLoadError } = json || {};\n  const signals = [];\n  if (paused === true) signals.push('PAUSED');\n  if (loaded === false) signals.push('NOT_LOADED');\n  if (typeof paused !== 'boolean' || typeof loaded !== 'boolean') signals.push('UNKNOWN');\n  if (lastLoadError != null && lastLoadError !== '') {\n    signals.push(typeof lastLoadError === 'string' ? 'LOAD_ERROR' : 'UNKNOWN');\n  }\n  if (signals.length === 0) signals.push('LOADED_UNPAUSED');\n  return { json: { row: index + 1, signals: [...new Set(signals)] }, pairedItem: { item: index } };\n});\n"
+      }
+    },
+    {
+      "id": "e1392bf5-c292-514b-882e-598efb8765ad",
+      "name": "MetaRPC",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        -340
+      ],
+      "parameters": {
+        "content": "## Vì sao MT5 không sao chép giao dịch?\n\nChạy năm ví dụ giả lập. Đổi paused ở dòng 1 thành false rồi chạy lại. Kết quả dòng 1 giờ giống dòng 3. Bộ sao chép đã tải vẫn có thể đang tạm dừng. Hai cờ này không xác nhận giao dịch đã được sao chép.\n\n[MetaRPC · Khắc phục sự cố](https://mrpc.pro/tutorials/console/copier-troubleshooting?lang=vi&utm_source=n8n&utm_medium=referral&utm_campaign=copier_flags&utm_content=workflow_vi)",
+        "width": 690,
+        "height": 300,
+        "color": 5
+      }
+    }
+  ],
+  "connections": {
+    "Run": {
+      "main": [
+        [
+          {
+            "node": "Dữ liệu mẫu",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dữ liệu mẫu": {
+      "main": [
+        [
+          {
+            "node": "Kiểm tra trạng thái",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
