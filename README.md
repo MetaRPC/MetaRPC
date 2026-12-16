@@ -15,6 +15,10 @@ This is the official MetaRPC developer account. We provide APIs, SDKs and softwa
 | **Check a broker server** — compare latency from Germany and Singapore | [Check broker latency](https://mrpc.pro/broker-ping?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=profile_en) |
 | **Compare six APIs without credentials** | [Open the Postman, Bruno and IDE checks in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/api-clients) |
 
+## Is your MT4 or MT5 quote stale?
+
+[Run the five-quote check in your browser](https://github.com/MetaRPC/MetaRPC/tree/main/quote-check). Compare the same inputs in C#, Rust, C++, Go, Java, Python, JavaScript and Ruby, or run PowerShell locally. Change a timestamp to see when a valid spread becomes stale. No account or API key is needed. The exercise is available in 16 languages.
+
 ## Why does a decimal work in a reply but fail in a request?
 
 [Run the Go example for cTrader and TradeLocker](go-decimals/README.md). Compare `1.2300`, `1e3`, an empty value and zero using both SDKs. The example runs locally after the modules download. No key or account is required. Guides are available in 16 languages.
