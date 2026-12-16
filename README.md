@@ -19,6 +19,7 @@ This is the official MetaRPC developer account. We provide APIs, SDKs and softwa
 | **Check a broker server** — compare latency from Germany and Singapore | [Check broker latency](https://mrpc.pro/broker-ping?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=profile_en) |
 | **MT4 and MT5 latency notebook** — compare 7,311 server listings and test the effect of a 10 ms margin | [Open notebooks in 16 languages and download the CSV](https://github.com/MetaRPC/MetaRPC/tree/main/latency) |
 | **Compare six APIs without credentials** | [Open the Postman, Bruno and IDE checks in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/api-clients) |
+| **MT4 and MT5 in C#** — distinguish an offline terminal from a missing status flag | [Run ten local checks with both .NET SDKs](https://github.com/MetaRPC/MetaRPC/tree/main/dotnet) |
 | **MT5 account history** — separate deposits from trade results | [Run a SQL report in your browser](https://github.com/MetaRPC/MetaRPC/tree/main/history-sql) |
 
 ## Why is my MT4 or MT5 trade copier idle?
@@ -65,7 +66,7 @@ Choose a language in the [interactive header lab](https://github.com/MetaRPC/Met
 
 ## Why can a 0.05-lot copy fail?
 
-[Diagnose MT5 error 10019 in 16 languages](copier-lab/mt5-error-10019.md). The master opened 0.01 lots. Why did the follower request 100? Trace the rejected request, then match the opening and closing records for a separate demo trade.
+[Diagnose MT5 error 10019 with printable guides in 16 languages](copier-lab/mt5-error-10019.md). The master opened 0.01 lots. Why did the follower request 100? Trace the rejected request, then match the opening and closing records for a separate demo trade.
 
 [Download the MT4 and MT5 lot checker for Excel](https://github.com/MetaRPC/MetaRPC/raw/refs/heads/main/copier-lab/mt4-mt5-copier-lots.xlsx) or [see the worked example](copier-lab/README.md#check-12-symbols-in-excel). Compare up to 12 symbols on one sheet. Each of the 16 language tabs works offline without an API key or macros.
 
