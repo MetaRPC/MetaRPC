@@ -65,6 +65,8 @@ Choose a language in the [interactive header lab](https://github.com/MetaRPC/Met
 
 ## Why can a 0.05-lot copy fail?
 
+[Diagnose MT5 error 10019 in 16 languages](copier-lab/mt5-error-10019.md). The master opened 0.01 lots. Why did the follower request 100? Trace the rejected request, then match the opening and closing records for a separate demo trade.
+
 [Download the MT4 and MT5 lot checker for Excel](https://github.com/MetaRPC/MetaRPC/raw/refs/heads/main/copier-lab/mt4-mt5-copier-lots.xlsx) or [see the worked example](copier-lab/README.md#check-12-symbols-in-excel). Compare up to 12 symbols on one sheet. Each of the 16 language tabs works offline without an API key or macros.
 
 [Run the MT4/MT5 copier sizing lab in 16 languages](copier-lab/README.md). Change the follower minimum or lot step and see which check fails. The notebooks run without credentials. Use the same 16 JSON and CSV test cases in any SDK.

@@ -12,6 +12,10 @@ The workbook uses only `LotMultiplier` with contract adjustment off. Specify pos
 
 SHA-256 for the download is `845461af9d9f7b013f799ce9e544a06258ada44a341d0634e6c868edfff7cacb`.
 
+## What if the volume passes but MT5 rejects the copy?
+
+The worksheet checks volume limits. The broker also checks available margin. [Follow the MT5 error 10019 case in 16 languages](mt5-error-10019.md) to compare the requested volume with the actual fill. Each language includes a read-only Jupyter preview that opens without a notebook runtime.
+
 ## Excel and notebook examples by language
 
 Choose the Excel tab listed under Language, or use the notebook for other sizing modes. Read the worked results on GitHub, run the cells in Google Colab, or download a notebook for local Jupyter. The examples use Python 3 and the standard library. The cells work offline and make no network requests. Use sample values only. Keep credentials and real account data out of notebooks.
