@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>MetaRPC · Türkçe</title>
+  </head>
+  <body>
+    <outline type="rss" title="MetaRPC · Türkçe" text="MetaRPC · Türkçe" xmlUrl="https://mrpc.pro/tutorials/feed.xml?lang=tr" htmlUrl="https://mrpc.pro/tutorials?lang=tr" />
+  </body>
+</opml>

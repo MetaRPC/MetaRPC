@@ -116,6 +116,8 @@ Practical checks you can reproduce before using a live account. These articles a
 
 ## Guides in your language
 
+[Save the developer bookmarks or import a tutorial feed](https://github.com/MetaRPC/MetaRPC/tree/main/reading-list). Choose one of 16 languages for 19 walkthroughs, nine SDK and command-line pages, three tools and four product guides.
+
 The product setup pages and video tutorials are localized. SDK code and documentation language varies by repository. Open a tutorial in your language, or copy its RSS link into your feed reader to follow new walkthroughs. Reading the feeds requires no account; hosted terminal use is paid separately.
 
 | Language | API | Copier | Tutorials / RSS |

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>MetaRPC · 日本語</title>
+  </head>
+  <body>
+    <outline type="rss" title="MetaRPC · 日本語" text="MetaRPC · 日本語" xmlUrl="https://mrpc.pro/tutorials/feed.xml?lang=ja" htmlUrl="https://mrpc.pro/tutorials?lang=ja" />
+  </body>
+</opml>
