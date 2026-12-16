@@ -14,6 +14,7 @@ This is the official MetaRPC developer account. We provide APIs, SDKs and softwa
 | **Learn by example** — product walkthroughs and implementation guides | [Browse tutorials](https://mrpc.pro/tutorials?lang=en&utm_source=github&utm_medium=referral&utm_campaign=profile_sdk_directory&utm_content=tutorials) |
 | **Check a broker server** — compare latency from Germany and Singapore | [Check broker latency](https://mrpc.pro/broker-ping?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=profile_en) |
 | **Compare six APIs without credentials** | [Open the Postman, Bruno and IDE checks in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/api-clients) |
+| **MT5 account history** — separate deposits from trade results | [Run a SQL report in your browser](https://github.com/MetaRPC/MetaRPC/tree/main/history-sql) |
 
 ## Building a dashboard in Node-RED?
 
