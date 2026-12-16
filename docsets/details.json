@@ -1,0 +1,4110 @@
+{
+  "ea GET /Account/Balance": [
+    [],
+    [
+      "200",
+      "401",
+      "429"
+    ]
+  ],
+  "ea GET /Account/Terminals": [
+    [
+      "query platform",
+      "query state"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "429",
+      "503"
+    ]
+  ],
+  "mt5 GET /AccountInfoDouble": [
+    [
+      "query propertyId"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /AccountInfoInteger": [
+    [
+      "query propertyId"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /AccountInfoString": [
+    [
+      "query propertyId"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "copy GET /AccountProviders": [
+    [],
+    [
+      "200"
+    ]
+  ],
+  "copy GET /AccountSetEnabled": [
+    [
+      "query enabled",
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /AccountSummary": [
+    [
+      "query accountId",
+      "query apiId",
+      "query managerKey",
+      "query timeoutSeconds",
+      "query userKey"
+    ],
+    [
+      "200"
+    ]
+  ],
+  "ct GET /AccountSummary": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "mt4 GET /AccountSummary": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /AccountSummary": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "tl GET /AccountSummary": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "copy GET /AccountWithSummary": [
+    [],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /AccountWithTradeSummary": [
+    [],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /Accounts": [
+    [],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "mt4 GET /Accounts": [
+    [
+      "query includeStopped",
+      "query login",
+      "query pageSize",
+      "query pageToken",
+      "query state"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /Accounts": [
+    [
+      "query includeStopped",
+      "query login",
+      "query pageSize",
+      "query pageToken",
+      "query state"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "copy GET /AccountsWithSummary": [
+    [],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /AccountsWithTradeSummary": [
+    [],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /AddAccount": [
+    [
+      "query apiId",
+      "query apiKey",
+      "query managerKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /AddAccountByApiId": [
+    [
+      "query apiKey",
+      "query hidden",
+      "query managerKey",
+      "query name",
+      "query server",
+      "query user"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy POST /AddProviderAccount": [
+    [],
+    [
+      "200"
+    ]
+  ],
+  "copy GET /AddSymbolMapping": [
+    [
+      "query slavelots",
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy POST /AddTradingAccount": [
+    [],
+    [
+      "200"
+    ]
+  ],
+  "mt5 GET /AllHistoryOrders": [
+    [
+      "query inputFrom",
+      "query inputFromUtc",
+      "query inputSortMode",
+      "query inputTo",
+      "query inputToUtc",
+      "query itemsPerPage",
+      "query pageNumber",
+      "query pageSize",
+      "query pageToken"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "ct GET /Authenticate": [
+    [
+      "query accessToken",
+      "query email",
+      "query password",
+      "query refreshToken",
+      "query server"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "tl GET /Authenticate": [
+    [
+      "query accessToken",
+      "query email",
+      "query password",
+      "query refreshToken",
+      "query server"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "ct POST /Authenticate": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "tl POST /Authenticate": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "ct GET /Bars": [
+    [
+      "query fromMs",
+      "query limit",
+      "query period",
+      "query symbolId",
+      "query toMs"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "tl GET /Bars": [
+    [
+      "query fromMs",
+      "query limit",
+      "query period",
+      "query symbolId",
+      "query toMs"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "ct GET /Capabilities": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "tl GET /Capabilities": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "copy GET /ChangePassword": [
+    [
+      "query isInvestor",
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy POST /ChangePassword": [
+    [
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /ChangePasswordByApiId": [
+    [
+      "query isInvestor",
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy POST /ChangePasswordByApiId": [
+    [
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "mt4 GET /CheckConnect": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /CheckConnect": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "copy GET /ClosedOrders": [
+    [
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /ClosedOrdersAll": [
+    [],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "ct GET /Connect": [
+    [
+      "query accountId",
+      "query grantId"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "mt4 GET /Connect": [
+    [
+      "header id",
+      "query expiration",
+      "query host",
+      "query name",
+      "query password",
+      "query port",
+      "query readOnly",
+      "query timeoutSeconds",
+      "query user"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /Connect": [
+    [
+      "header id",
+      "query commandQueues",
+      "query expiration",
+      "query host",
+      "query name",
+      "query password",
+      "query port",
+      "query readOnly",
+      "query timeoutSeconds",
+      "query user"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "tl GET /Connect": [
+    [
+      "query accountId",
+      "query grantId"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "ct POST /Connect": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "mt4 POST /Connect": [
+    [
+      "header id"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 POST /Connect": [
+    [
+      "header id"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "tl POST /Connect": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "ct GET /ConnectByToken": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "mt4 GET /ConnectByToken": [
+    [
+      "query expiration",
+      "query timeoutSeconds"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /ConnectByToken": [
+    [
+      "query expiration",
+      "query timeoutSeconds"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "tl GET /ConnectByToken": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "ct POST /ConnectByToken": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "mt4 POST /ConnectByToken": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 POST /ConnectByToken": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "tl POST /ConnectByToken": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "mt4 GET /ConnectEx": [
+    [
+      "header id",
+      "query expiration",
+      "query mtClusterName",
+      "query name",
+      "query password",
+      "query readOnly",
+      "query timeoutSeconds",
+      "query user"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /ConnectEx": [
+    [
+      "header id",
+      "query commandQueues",
+      "query expiration",
+      "query mtClusterName",
+      "query name",
+      "query password",
+      "query readOnly",
+      "query timeoutSeconds",
+      "query user"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 POST /ConnectEx": [
+    [
+      "header id"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 POST /ConnectEx": [
+    [
+      "header id"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /ConnectExProxy": [
+    [
+      "header id",
+      "query expiration",
+      "query mtClusterName",
+      "query name",
+      "query password",
+      "query proxyHost",
+      "query proxyPassword",
+      "query proxyPort",
+      "query proxyType",
+      "query proxyUser",
+      "query readOnly",
+      "query timeoutSeconds",
+      "query user"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /ConnectExProxy": [
+    [
+      "header id",
+      "query commandQueues",
+      "query expiration",
+      "query mtClusterName",
+      "query name",
+      "query password",
+      "query proxyHost",
+      "query proxyPassword",
+      "query proxyPort",
+      "query proxyType",
+      "query proxyUser",
+      "query readOnly",
+      "query timeoutSeconds",
+      "query user"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 POST /ConnectExProxy": [
+    [
+      "header id"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 POST /ConnectExProxy": [
+    [
+      "header id"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /ConnectExStream": [
+    [
+      "header id",
+      "query expiration",
+      "query mtClusterName",
+      "query name",
+      "query password",
+      "query readOnly",
+      "query timeoutSeconds",
+      "query user"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /ConnectExStream": [
+    [
+      "header id",
+      "query commandQueues",
+      "query expiration",
+      "query mtClusterName",
+      "query name",
+      "query password",
+      "query readOnly",
+      "query timeoutSeconds",
+      "query user"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 POST /ConnectExStream": [
+    [
+      "header id"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 POST /ConnectExStream": [
+    [
+      "header id"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /ConnectProxy": [
+    [
+      "header id",
+      "query expiration",
+      "query host",
+      "query name",
+      "query password",
+      "query port",
+      "query proxyHost",
+      "query proxyPassword",
+      "query proxyPort",
+      "query proxyType",
+      "query proxyUser",
+      "query readOnly",
+      "query timeoutSeconds",
+      "query user"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /ConnectProxy": [
+    [
+      "header id",
+      "query commandQueues",
+      "query expiration",
+      "query host",
+      "query name",
+      "query password",
+      "query port",
+      "query proxyHost",
+      "query proxyPassword",
+      "query proxyPort",
+      "query proxyType",
+      "query proxyUser",
+      "query readOnly",
+      "query timeoutSeconds",
+      "query user"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 POST /ConnectProxy": [
+    [
+      "header id"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 POST /ConnectProxy": [
+    [
+      "header id"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /ConnectState": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /ConnectState": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /ConnectStream": [
+    [
+      "header id",
+      "query expiration",
+      "query host",
+      "query name",
+      "query password",
+      "query port",
+      "query readOnly",
+      "query timeoutSeconds",
+      "query user"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /ConnectStream": [
+    [
+      "header id",
+      "query commandQueues",
+      "query expiration",
+      "query host",
+      "query name",
+      "query password",
+      "query port",
+      "query readOnly",
+      "query timeoutSeconds",
+      "query user"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 POST /ConnectStream": [
+    [
+      "header id"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 POST /ConnectStream": [
+    [
+      "header id"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /ConnectionStatus": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /ConnectionStatus": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "copy GET /CopierPause": [
+    [
+      "query conditional",
+      "query managerKey",
+      "query reason",
+      "query unlockMigrated",
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /CopiersByApiKey": [
+    [
+      "query apiKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /CopyReport": [
+    [
+      "query lastTrades",
+      "query live",
+      "query managerKey",
+      "query masterAccountId",
+      "query masterUser",
+      "query userKey"
+    ],
+    [
+      "200"
+    ]
+  ],
+  "mt5 GET /DealsHistory": [
+    [
+      "query inputFrom",
+      "query inputFromUtc",
+      "query inputSortMode",
+      "query inputTo",
+      "query inputToUtc",
+      "query pageSize",
+      "query pageToken"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "copy GET /DeleteSymbolMapping": [
+    [
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "mt5 GET /DemoAccount/EnumControls": [
+    [
+      "header id"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /DemoAccount/FindCompanies": [
+    [
+      "header id",
+      "query searchText",
+      "query timeoutSeconds"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /DemoAccount/FindCompanies": [
+    [
+      "header id",
+      "query searchText",
+      "query timeoutSeconds"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /DemoAccount/Open": [
+    [
+      "header id",
+      "query accountType",
+      "query address",
+      "query city",
+      "query company",
+      "query country",
+      "query currency",
+      "query deposit",
+      "query email",
+      "query firstName",
+      "query lastName",
+      "query leverage",
+      "query marginMode",
+      "query phone",
+      "query server",
+      "query state",
+      "query timeoutSeconds",
+      "query zipCode"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /DemoAccount/Open": [
+    [
+      "header id",
+      "query accountType",
+      "query address",
+      "query city",
+      "query company",
+      "query confirmationId",
+      "query country",
+      "query currency",
+      "query deposit",
+      "query email",
+      "query emailCode",
+      "query firstName",
+      "query lastName",
+      "query leverage",
+      "query marginMode",
+      "query phone",
+      "query phoneCode",
+      "query server",
+      "query state",
+      "query timeoutSeconds",
+      "query zipCode"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /DemoAccount/ServersAndAccountTypes": [
+    [
+      "header id",
+      "query companyName",
+      "query server",
+      "query timeoutSeconds"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /DemoAccount/ServersAndAccountTypes": [
+    [
+      "header id",
+      "query companyName",
+      "query server",
+      "query timeoutSeconds"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "ct GET /Disconnect": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "mt4 GET /Disconnect": [
+    [
+      "query delete",
+      "query reason"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /Disconnect": [
+    [
+      "query delete",
+      "query reason"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "tl GET /Disconnect": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "ct POST /Disconnect": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "tl POST /Disconnect": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "ea GET /Ea/Accounts": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "429"
+    ]
+  ],
+  "ea GET /Ea/All": [
+    [
+      "query platform"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "429"
+    ]
+  ],
+  "ea POST /Ea/Attach": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "404",
+      "429"
+    ]
+  ],
+  "ea POST /Ea/DeleteUploaded": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "404",
+      "429"
+    ]
+  ],
+  "ea GET /Ea/Experts": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "404",
+      "429",
+      "502"
+    ]
+  ],
+  "ea GET /Ea/File": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "404",
+      "413",
+      "429"
+    ]
+  ],
+  "ea POST /Ea/File": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "404",
+      "413",
+      "429"
+    ]
+  ],
+  "ea GET /Ea/Files": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "404",
+      "429"
+    ]
+  ],
+  "ea GET /Ea/Library": [
+    [
+      "query platform"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "429"
+    ]
+  ],
+  "ea GET /Ea/Logs": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "404",
+      "429",
+      "502"
+    ]
+  ],
+  "ea POST /Ea/Remove": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "404",
+      "409",
+      "429",
+      "502"
+    ]
+  ],
+  "ea POST /Ea/Start": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "404",
+      "409",
+      "429",
+      "502"
+    ]
+  ],
+  "ea POST /Ea/Stop": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "404",
+      "429",
+      "502"
+    ]
+  ],
+  "ea POST /Ea/Upload": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "413",
+      "429"
+    ]
+  ],
+  "ea GET /Ea/WebRequestUrls": [
+    [],
+    [
+      "200",
+      "401",
+      "429"
+    ]
+  ],
+  "ea POST /Ea/WebRequestUrls": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "429"
+    ]
+  ],
+  "mt4 GET /EquityHistory": [
+    [
+      "query excludeSameBars",
+      "query from",
+      "query fromUtc"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /EquityHistory": [
+    [
+      "query excludeSameBars",
+      "query from",
+      "query fromUtc"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "copy GET /GetAccount": [
+    [
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "mt4 GET /GetBrokerServersByBrokerName": [
+    [
+      "query BrokerName"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /GetBrokerServersByBrokerName": [
+    [
+      "query BrokerName"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "ct GET /GetCommand": [
+    [
+      "query clientRequestId",
+      "query operation"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "tl GET /GetCommand": [
+    [
+      "query clientRequestId",
+      "query operation"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "copy GET /GetCopier": [
+    [
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "mt4 GET /GetId": [
+    [
+      "header id",
+      "query password",
+      "query user"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /GetId": [
+    [
+      "header id",
+      "query password",
+      "query user"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 POST /GetId": [
+    [
+      "header id"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 POST /GetId": [
+    [
+      "header id"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "copy GET /GetUserByEmail": [
+    [],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "ct GET /History": [
+    [
+      "query fromMs",
+      "query limit",
+      "query toMs"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "tl GET /History": [
+    [
+      "query fromMs",
+      "query limit",
+      "query toMs"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "ct GET /Journal": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "tl GET /Journal": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "copy GET /Logs": [
+    [
+      "query limit",
+      "query logLevel",
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "mt4 GET /Logs/Experts": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /Logs/Experts": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /Logs/Journal": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /Logs/Journal": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /Logs/OnExperts": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /Logs/OnExperts": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /Logs/OnJournal": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /Logs/OnJournal": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "copy GET /Manager/Accounts": [
+    [
+      "query managerKey",
+      "query page",
+      "query pageSize",
+      "query search"
+    ],
+    [
+      "200"
+    ]
+  ],
+  "copy GET /Manager/CopierLogs": [
+    [
+      "query copierId",
+      "query managerKey"
+    ],
+    [
+      "200"
+    ]
+  ],
+  "copy GET /Manager/CopierTradeLogs": [
+    [
+      "query copierId",
+      "query managerKey"
+    ],
+    [
+      "200"
+    ]
+  ],
+  "copy GET /Manager/Copiers": [
+    [
+      "query managerKey",
+      "query page",
+      "query pageSize",
+      "query showOnlyPaused"
+    ],
+    [
+      "200"
+    ]
+  ],
+  "copy GET /Manager/RemovedCopiers": [
+    [
+      "query managerKey",
+      "query page",
+      "query pageSize"
+    ],
+    [
+      "200"
+    ]
+  ],
+  "copy GET /Manager/TogglePauseCopier": [
+    [
+      "query copierId",
+      "query managerKey",
+      "query paused",
+      "query reason"
+    ],
+    [
+      "200"
+    ]
+  ],
+  "copy GET /Manager/UnPauseAll": [
+    [
+      "query managerKey",
+      "query reason"
+    ],
+    [
+      "200"
+    ]
+  ],
+  "copy GET /Manager/UserAccounts": [
+    [
+      "query managerKey",
+      "query userKey"
+    ],
+    [
+      "200"
+    ]
+  ],
+  "copy GET /Manager/UserCopiers": [
+    [
+      "query managerKey",
+      "query showOnlyPaused",
+      "query userKey"
+    ],
+    [
+      "200"
+    ]
+  ],
+  "copy GET /Manager/UserFailedAddAccounts": [
+    [
+      "query managerKey",
+      "query userKey"
+    ],
+    [
+      "200"
+    ]
+  ],
+  "copy GET /Manager/UserFailedStarts": [
+    [
+      "query managerKey",
+      "query userKey"
+    ],
+    [
+      "200"
+    ]
+  ],
+  "copy GET /Manager/UserRemovedCopiers": [
+    [
+      "query managerKey",
+      "query userKey"
+    ],
+    [
+      "200"
+    ]
+  ],
+  "copy GET /Manager/Users": [
+    [
+      "query managerKey",
+      "query page",
+      "query pageSize",
+      "query search"
+    ],
+    [
+      "200"
+    ]
+  ],
+  "copy GET /MappedSymbols": [
+    [
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "mt5 GET /MarketBookAdd": [
+    [
+      "query symbol"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /MarketBookGet": [
+    [
+      "query symbol"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /MarketBookRelease": [
+    [
+      "query symbol"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "ct POST /OAuth/Begin": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "ct GET /OAuth/Result": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "ct GET /OnAccount": [
+    [],
+    [
+      "101",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "426",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "tl GET /OnAccount": [
+    [],
+    [
+      "101",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "426",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "mt4 GET /OnConnectState": [
+    [
+      "query terminalIds"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /OnConnectState": [
+    [
+      "query terminalIds"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /OnDrawdown": [
+    [
+      "query intervalSeconds"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /OnDrawdown": [
+    [
+      "query intervalSeconds"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /OnOpenedOrdersProfit": [
+    [
+      "query timerPeriodMilliseconds"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /OnOpenedOrdersTickets": [
+    [
+      "query pullIntervalMilliseconds"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /OnPositionProfit": [
+    [
+      "query ignoreEmptyData",
+      "query timerPeriodMilliseconds"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /OnPositionsAndPendingOrdersTickets": [
+    [
+      "query timerPeriodMilliseconds"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "ct GET /OnQuotes": [
+    [
+      "query symbolIds"
+    ],
+    [
+      "101",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "426",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "tl GET /OnQuotes": [
+    [
+      "query symbolIds"
+    ],
+    [
+      "101",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "426",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "copy GET /OnSlaveTradeConfirm": [
+    [
+      "query userKey"
+    ],
+    [
+      "200"
+    ]
+  ],
+  "mt4 GET /OnSymbolTick": [
+    [
+      "query symbolNames"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /OnSymbolTick": [
+    [
+      "query symbolNames"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "ct GET /OnTrade": [
+    [],
+    [
+      "101",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "426",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "mt4 GET /OnTrade": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /OnTrade": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "tl GET /OnTrade": [
+    [],
+    [
+      "101",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "426",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "copy GET /OnTradeLog": [
+    [
+      "query userKey"
+    ],
+    [
+      "200"
+    ]
+  ],
+  "mt5 GET /OnTradeTransaction": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "copy GET /OnUpdateEquityProtector": [
+    [
+      "query userKey"
+    ],
+    [
+      "200"
+    ]
+  ],
+  "copy GET /OnUpdateEquityProtectorByAccountId": [
+    [
+      "query userKey"
+    ],
+    [
+      "200"
+    ]
+  ],
+  "copy GET /OpenOrders": [
+    [
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /OpenOrdersAll": [
+    [],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "ct GET /OpenedOrders": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "mt4 GET /OpenedOrders": [
+    [
+      "query sortType"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /OpenedOrders": [
+    [
+      "query inputSortMode"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "tl GET /OpenedOrders": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "mt4 GET /OpenedOrdersTickets": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /OpenedOrdersTickets": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /OrderCalcMargin": [
+    [
+      "query openPrice",
+      "query orderType",
+      "query symbol",
+      "query volume"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /OrderCalcProfit": [
+    [
+      "query closePrice",
+      "query openPrice",
+      "query orderType",
+      "query symbol",
+      "query volume"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "ct GET /OrderCancel": [
+    [
+      "query clientRequestId",
+      "query orderId"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "tl GET /OrderCancel": [
+    [
+      "query clientRequestId",
+      "query orderId"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "ct POST /OrderCancel": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "tl POST /OrderCancel": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "mt5 GET /OrderCheck": [
+    [
+      "query mqlTradeRequest.action",
+      "query mqlTradeRequest.comment",
+      "query mqlTradeRequest.deviation",
+      "query mqlTradeRequest.expertAdvisorMagicNumber",
+      "query mqlTradeRequest.expiration",
+      "query mqlTradeRequest.expirationUtc",
+      "query mqlTradeRequest.order",
+      "query mqlTradeRequest.orderType",
+      "query mqlTradeRequest.position",
+      "query mqlTradeRequest.positionBy",
+      "query mqlTradeRequest.price",
+      "query mqlTradeRequest.stopLimit",
+      "query mqlTradeRequest.stopLoss",
+      "query mqlTradeRequest.symbol",
+      "query mqlTradeRequest.takeProfit",
+      "query mqlTradeRequest.typeFilling",
+      "query mqlTradeRequest.typeTime",
+      "query mqlTradeRequest.volume"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /OrderClose": [
+    [
+      "query slippage",
+      "query ticket",
+      "query volume"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /OrderCloseBy": [
+    [
+      "query oppositeTicketClosingBy",
+      "query ticketToClose"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /OrderCloseDelete": [
+    [
+      "query closingPrice",
+      "query lots",
+      "query orderTicket",
+      "query slippage"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /OrderHistory": [
+    [
+      "query inputFrom",
+      "query inputFromUtc",
+      "query inputSortMode",
+      "query inputTo",
+      "query inputToUtc",
+      "query itemsPerPage",
+      "query pageNumber",
+      "query pageSize",
+      "query pageToken"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "ct GET /OrderModify": [
+    [
+      "query clientRequestId",
+      "query orderId",
+      "query price.value",
+      "query quantity.value",
+      "query stopLoss.clear",
+      "query stopLoss.value.value",
+      "query takeProfit.clear",
+      "query takeProfit.value.value"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "mt4 GET /OrderModify": [
+    [
+      "query newExpiration",
+      "query newExpirationUtc",
+      "query newPrice",
+      "query newStopLoss",
+      "query newTakeProfit",
+      "query orderTicket"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /OrderModify": [
+    [
+      "query expirationTime",
+      "query expirationTimeType",
+      "query expirationTimeUtc",
+      "query price",
+      "query stopLimit",
+      "query stopLoss",
+      "query takeProfit",
+      "query ticket"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "tl GET /OrderModify": [
+    [
+      "query clientRequestId",
+      "query orderId",
+      "query price.value",
+      "query quantity.value",
+      "query stopLoss.clear",
+      "query stopLoss.value.value",
+      "query takeProfit.clear",
+      "query takeProfit.value.value"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "ct PATCH /OrderModify": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "tl PATCH /OrderModify": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "ct GET /OrderSend": [
+    [
+      "query clientRequestId",
+      "query price.value",
+      "query quantity.value",
+      "query side",
+      "query stopLoss.value",
+      "query symbolId",
+      "query takeProfit.value",
+      "query type"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "mt4 GET /OrderSend": [
+    [
+      "query comment",
+      "query expiration",
+      "query expirationUtc",
+      "query magicNumber",
+      "query operationType",
+      "query price",
+      "query slippage",
+      "query stoploss",
+      "query symbol",
+      "query takeprofit",
+      "query volume"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /OrderSend": [
+    [
+      "query comment",
+      "query expertId",
+      "query expirationTime",
+      "query expirationTimeType",
+      "query expirationTimeUtc",
+      "query operation",
+      "query price",
+      "query quotesWaitMs",
+      "query slippage",
+      "query stopLimitPrice",
+      "query stopLoss",
+      "query symbol",
+      "query takeProfit",
+      "query volume"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "tl GET /OrderSend": [
+    [
+      "query clientRequestId",
+      "query price.value",
+      "query quantity.value",
+      "query side",
+      "query stopLoss.value",
+      "query symbolId",
+      "query takeProfit.value",
+      "query type"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "ct POST /OrderSend": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "tl POST /OrderSend": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "mt5 GET /OrderSendWithoutChecks": [
+    [
+      "query comment",
+      "query expertId",
+      "query expirationTime",
+      "query expirationTimeType",
+      "query expirationTimeUtc",
+      "query operation",
+      "query price",
+      "query quotesWaitMs",
+      "query slippage",
+      "query stopLimitPrice",
+      "query stopLoss",
+      "query symbol",
+      "query takeProfit",
+      "query volume"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /OrdersHistory": [
+    [
+      "query inputFrom",
+      "query inputFromUtc",
+      "query inputSortMode",
+      "query inputTo",
+      "query inputToUtc",
+      "query itemsPerPage",
+      "query pageNumber",
+      "query pageSize",
+      "query pageToken"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "copy GET /PasswordForgot": [
+    [],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /PasswordReset": [
+    [],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "ct GET /PositionClose": [
+    [
+      "query clientRequestId",
+      "query positionId",
+      "query quantity.value"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "tl GET /PositionClose": [
+    [
+      "query clientRequestId",
+      "query positionId",
+      "query quantity.value"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "ct POST /PositionClose": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "tl POST /PositionClose": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "ct GET /PositionModify": [
+    [
+      "query clientRequestId",
+      "query positionId",
+      "query stopLoss.clear",
+      "query stopLoss.value.value",
+      "query takeProfit.clear",
+      "query takeProfit.value.value"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "tl GET /PositionModify": [
+    [
+      "query clientRequestId",
+      "query positionId",
+      "query stopLoss.clear",
+      "query stopLoss.value.value",
+      "query takeProfit.clear",
+      "query takeProfit.value.value"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "ct PATCH /PositionModify": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "tl PATCH /PositionModify": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "mt5 GET /PositionsHistory": [
+    [
+      "query itemsPerPage",
+      "query pageNumber",
+      "query pageSize",
+      "query pageToken",
+      "query positionOpenTimeFrom",
+      "query positionOpenTimeFromUtc",
+      "query positionOpenTimeTo",
+      "query positionOpenTimeToUtc",
+      "query sortType"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /PositionsTotal": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /PriceHistory": [
+    [
+      "query fromTime",
+      "query fromTimeUtc",
+      "query maxBars",
+      "query symbol",
+      "query timeframe",
+      "query toTime",
+      "query toTimeUtc"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /PublicAccount/Publish": [
+    [
+      "query nickname",
+      "query sharePercent"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /PublicAccount/Publish": [
+    [
+      "query nickname",
+      "query sharePercent"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /PublicAccount/Status": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /PublicAccount/Status": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /PublicAccount/Unpublish": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /PublicAccount/Unpublish": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "ct GET /Quote": [
+    [
+      "query symbolId"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "mt4 GET /Quote": [
+    [
+      "query symbol"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "tl GET /Quote": [
+    [
+      "query symbolId"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "mt4 GET /QuoteHistory": [
+    [
+      "query fromTime",
+      "query fromTimeUtc",
+      "query symbol",
+      "query timeframe",
+      "query toTime",
+      "query toTimeUtc"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /QuoteHistory/Bars": [
+    [
+      "query fromTime",
+      "query fromTimeUtc",
+      "query pageSize",
+      "query pageToken",
+      "query symbol",
+      "query timeframe",
+      "query toTime",
+      "query toTimeUtc"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /QuoteHistory/Bars": [
+    [
+      "query fromTime",
+      "query fromTimeUtc",
+      "query pageSize",
+      "query pageToken",
+      "query symbol",
+      "query timeframe",
+      "query toTime",
+      "query toTimeUtc"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /QuoteHistory/Ticks": [
+    [
+      "query flags",
+      "query fromTimeMsc",
+      "query fromTimeMscUtc",
+      "query pageSize",
+      "query pageToken",
+      "query symbol",
+      "query toTimeMsc",
+      "query toTimeMscUtc"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /QuoteMany": [
+    [
+      "query symbols"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "copy GET /ReadMe": [
+    [],
+    [
+      "200"
+    ]
+  ],
+  "ct GET /Reconnect": [
+    [
+      "query forceReconnection"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "mt4 GET /Reconnect": [
+    [
+      "query forceReconnection"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /Reconnect": [
+    [
+      "query commandQueues",
+      "query forceReconnection"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "tl GET /Reconnect": [
+    [
+      "query forceReconnection"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "ct POST /Reconnect": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "tl POST /Reconnect": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "ct GET /ReconnectByToken": [
+    [
+      "query forceReconnection"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "tl GET /ReconnectByToken": [
+    [
+      "query forceReconnection"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "ct POST /ReconnectByToken": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "tl POST /ReconnectByToken": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "copy GET /Remove": [
+    [
+      "query closeTrades",
+      "query managerKey",
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /RemoveAccount": [
+    [],
+    [
+      "200",
+      "201",
+      "404"
+    ]
+  ],
+  "copy GET /RemoveAccountByApiId": [
+    [],
+    [
+      "200",
+      "201",
+      "404"
+    ]
+  ],
+  "ct GET /RequiredMargin": [
+    [
+      "query quantity.value",
+      "query side",
+      "query symbolId"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "tl GET /RequiredMargin": [
+    [
+      "query quantity.value",
+      "query side",
+      "query symbolId"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "mt4 GET /Screenshot": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /Screenshot": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "copy GET /ServerNames": [
+    [
+      "query mt5"
+    ],
+    [
+      "200",
+      "500"
+    ]
+  ],
+  "mt4 GET /ServerTimezone": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /ServerTimezone": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "copy GET /SignIn": [
+    [],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /SignUp": [
+    [
+      "query managerKey",
+      "query passwordHash",
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /SignUpNonHashed": [
+    [
+      "query managerKey",
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy POST /Signals/Source": [
+    [],
+    [
+      "200"
+    ]
+  ],
+  "copy GET /Signals/Sources": [
+    [],
+    [
+      "200"
+    ]
+  ],
+  "copy DELETE /Signals/{sourceId}": [
+    [],
+    [
+      "200"
+    ]
+  ],
+  "copy GET /Signals/{sourceId}": [
+    [],
+    [
+      "200"
+    ]
+  ],
+  "copy PUT /Signals/{sourceId}": [
+    [],
+    [
+      "200"
+    ]
+  ],
+  "copy DELETE /Signals/{sourceId}/Callback": [
+    [],
+    [
+      "200"
+    ]
+  ],
+  "copy PUT /Signals/{sourceId}/Callback": [
+    [],
+    [
+      "200"
+    ]
+  ],
+  "copy POST /Signals/{sourceId}/Callback/RotateSecret": [
+    [],
+    [
+      "200"
+    ]
+  ],
+  "copy POST /Signals/{sourceId}/Callback/Test": [
+    [],
+    [
+      "200"
+    ]
+  ],
+  "copy PUT /Signals/{sourceId}/Equity": [
+    [],
+    [
+      "200"
+    ]
+  ],
+  "copy POST /Signals/{sourceId}/Open": [
+    [],
+    [
+      "200"
+    ]
+  ],
+  "copy GET /Signals/{sourceId}/{signalId}": [
+    [],
+    [
+      "200"
+    ]
+  ],
+  "copy POST /Signals/{sourceId}/{signalId}/Close": [
+    [],
+    [
+      "200"
+    ]
+  ],
+  "copy POST /Signals/{sourceId}/{signalId}/Modify": [
+    [],
+    [
+      "200"
+    ]
+  ],
+  "copy POST /Signals/{sourceId}/{signalId}/PartialClose": [
+    [
+      "header Idempotency-Key"
+    ],
+    [
+      "200"
+    ]
+  ],
+  "copy GET /Signals/{sourceId}/{signalId}/Results": [
+    [],
+    [
+      "200"
+    ]
+  ],
+  "copy GET /SlaveTradeConfirm": [
+    [
+      "query lots",
+      "query reject",
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /SlaveTradesAwaitingConfirmation": [
+    [
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /Start": [
+    [
+      "query closeOnly",
+      "query contractAlignment",
+      "query copyExistingTrades",
+      "query copyExpiryTime",
+      "query copyMagicNumber",
+      "query copyPendingOrders",
+      "query copySL",
+      "query copyTP",
+      "query filterCommentOption",
+      "query filterCommentValue",
+      "query filterExistingTrade",
+      "query filterLotEnabled",
+      "query filterLotMax",
+      "query filterLotMin",
+      "query filterMagicOption",
+      "query filterMagicValue",
+      "query filterSide",
+      "query fixedMasterBalance",
+      "query fixedSlPips",
+      "query fixedTpPips",
+      "query forceMaxLot",
+      "query forceMinLot",
+      "query linkMode",
+      "query lotRefiner",
+      "query magicNumber",
+      "query managerKey",
+      "query masterPassword",
+      "query maxOpenSlippageType",
+      "query maxOpenSlippageValue",
+      "query reverseCopy",
+      "query riskMultiply",
+      "query slaveComment",
+      "query slaveCommentText",
+      "query slavePassword",
+      "query slaveTradeConfirmation",
+      "query stopLossRefinementPips",
+      "query strictClose",
+      "query takeProfitRefinementPips",
+      "query tradeDelayMs"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /StartByAccountId": [
+    [
+      "query closeOnly",
+      "query contractAlignment",
+      "query copyExistingTrades",
+      "query copyExpiryTime",
+      "query copyMagicNumber",
+      "query copyPendingOrders",
+      "query copySL",
+      "query copyTP",
+      "query filterCommentOption",
+      "query filterCommentValue",
+      "query filterExistingTrade",
+      "query filterLotEnabled",
+      "query filterLotMax",
+      "query filterLotMin",
+      "query filterMagicOption",
+      "query filterMagicValue",
+      "query filterSide",
+      "query fixedMasterBalance",
+      "query fixedSlPips",
+      "query fixedTpPips",
+      "query forceMaxLot",
+      "query forceMinLot",
+      "query linkMode",
+      "query lotRefiner",
+      "query magicNumber",
+      "query managerKey",
+      "query maxOpenSlippageType",
+      "query maxOpenSlippageValue",
+      "query reverseCopy",
+      "query slaveComment",
+      "query slaveCommentText",
+      "query slaveTradeConfirmation",
+      "query stopLossRefinementPips",
+      "query strictClose",
+      "query takeProfitRefinementPips",
+      "query tradeDelayMs"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy POST /StartByTerminals": [
+    [],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy POST /StartCopier": [
+    [],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "mt5 GET /SymbolExist": [
+    [
+      "query name"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "ct GET /SymbolInfo": [
+    [
+      "query symbolId"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "tl GET /SymbolInfo": [
+    [
+      "query symbolId"
+    ],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "mt5 GET /SymbolInfoDouble": [
+    [
+      "query symbol",
+      "query type"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /SymbolInfoInteger": [
+    [
+      "query symbol",
+      "query type"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /SymbolInfoMarginRate": [
+    [
+      "query orderType",
+      "query symbol"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /SymbolInfoSessionQuote": [
+    [
+      "query dayOfWeek",
+      "query sessionIndex",
+      "query symbol"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /SymbolInfoSessionTrade": [
+    [
+      "query dayOfWeek",
+      "query sessionIndex",
+      "query symbol"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /SymbolInfoString": [
+    [
+      "query symbol",
+      "query type"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /SymbolInfoTick": [
+    [
+      "query symbol"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /SymbolIsSynchronized": [
+    [
+      "query symbol"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "copy GET /SymbolList": [
+    [],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "mt5 GET /SymbolList": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /SymbolName": [
+    [
+      "query index",
+      "query selected"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "copy GET /SymbolParamsLite": [
+    [],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "mt4 GET /SymbolParamsMany": [
+    [
+      "query symbolName"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /SymbolParamsMany": [
+    [
+      "query itemsPerPage",
+      "query pageNumber",
+      "query sortType",
+      "query symbolName"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt4 GET /SymbolSelect": [
+    [
+      "query select",
+      "query symbol"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /SymbolSelect": [
+    [
+      "query select",
+      "query symbol"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "ct GET /Symbols": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "mt4 GET /Symbols": [
+    [],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "tl GET /Symbols": [
+    [],
+    [
+      "200",
+      "400",
+      "401",
+      "403",
+      "404",
+      "409",
+      "422",
+      "429",
+      "501",
+      "503",
+      "504"
+    ]
+  ],
+  "copy GET /SymbolsEnable": [
+    [
+      "query off",
+      "query on",
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "mt5 GET /SymbolsTotal": [
+    [
+      "query mode"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "copy GET /TestEquityProtectorCallback": [
+    [
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "mt4 GET /TickValueWithSize": [
+    [
+      "query symbolNames"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /TickValueWithSize": [
+    [
+      "query symbolNames"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "copy GET /TradeLogs": [
+    [
+      "query limit",
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /TradeLogsAll": [
+    [
+      "query limit"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /TradeReportByManager": [
+    [
+      "query email",
+      "query from",
+      "query managerKey",
+      "query server",
+      "query slaveBrokerCompany",
+      "query to",
+      "query type",
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /TradeReportByManagerCsv": [
+    [
+      "query email",
+      "query from",
+      "query managerKey",
+      "query server",
+      "query slaveBrokerCompany",
+      "query to",
+      "query type",
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /TradeReportByUser": [
+    [
+      "query from",
+      "query server",
+      "query slaveBrokerCompany",
+      "query to",
+      "query type"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /TradeReportByUserCsv": [
+    [
+      "query from",
+      "query server",
+      "query slaveBrokerCompany",
+      "query to",
+      "query type"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /TradeReportStatus": [
+    [
+      "query id"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "mt4 GET /TradeStats": [
+    [
+      "query from",
+      "query fromUtc"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /TradeStats": [
+    [
+      "query from",
+      "query fromUtc"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "copy GET /TradeStatsByAccountId": [
+    [
+      "query excludeSameBars",
+      "query from",
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /TradeStatsByApiId": [
+    [
+      "query excludeSameBars",
+      "query from"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "mt4 GET /TradeStatsEquityHistory": [
+    [
+      "query excludeSameBars",
+      "query from",
+      "query fromUtc"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /TradeStatsEquityHistory": [
+    [
+      "query excludeSameBars",
+      "query from",
+      "query fromUtc"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "copy GET /TradeStatsWithoutCharts": [
+    [
+      "query from"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "mt4 GET /TradeUnrealizedPL": [
+    [
+      "query from",
+      "query fromUtc"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "mt5 GET /TradeUnrealizedPL": [
+    [
+      "query from",
+      "query fromUtc"
+    ],
+    [
+      "200",
+      "400"
+    ]
+  ],
+  "copy GET /UpdateAccount": [
+    [
+      "query accountName",
+      "query considerAccountBalance",
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /UpdateCopier": [
+    [
+      "query closeOnly",
+      "query contractAlignment",
+      "query copyExpiryTime",
+      "query copyMagicNumber",
+      "query copyPendingOrders",
+      "query copySL",
+      "query copyTP",
+      "query filterCommentOption",
+      "query filterCommentValue",
+      "query filterLotEnabled",
+      "query filterLotMax",
+      "query filterLotMin",
+      "query filterMagicOption",
+      "query filterMagicValue",
+      "query filterSide",
+      "query fixedMasterBalance",
+      "query fixedSlPips",
+      "query fixedTpPips",
+      "query forceMaxLot",
+      "query forceMinLot",
+      "query id",
+      "query linkMode",
+      "query lotRefiner",
+      "query magicNumber",
+      "query maxOpenSlippageType",
+      "query maxOpenSlippageValue",
+      "query reverseCopy",
+      "query riskMultiply",
+      "query riskType",
+      "query riskValue",
+      "query slaveComment",
+      "query slaveCommentText",
+      "query slaveTradeConfirmation",
+      "query stopLossRefinementPips",
+      "query strictClose",
+      "query takeProfitRefinementPips",
+      "query tradeDelayMs"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /UpdateEquityProtector": [
+    [
+      "query alert",
+      "query closeAllTrades",
+      "query closeCopiedTrades",
+      "query dailyReset",
+      "query disableCopier",
+      "query enabled",
+      "query stopLossAbsolute",
+      "query stopLossPercent",
+      "query stopLossValue",
+      "query takeProfitAbsolute",
+      "query takeProfitPercent",
+      "query takeProfitValue",
+      "query userKey"
+    ],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "copy GET /UserCopiers": [
+    [],
+    [
+      "200",
+      "201"
+    ]
+  ],
+  "ct GET /oauth/callback": [
+    [
+      "query code",
+      "query error",
+      "query state"
+    ],
+    [
+      "302",
+      "400",
+      "422",
+      "503"
+    ]
+  ]
+}
