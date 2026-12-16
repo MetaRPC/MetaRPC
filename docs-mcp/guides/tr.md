@@ -35,3 +35,15 @@ python lookup.py --product copy --sdk rust --lang tr
 > MT5 ile Trade Copier için `GET /AccountSummary` çağrılarını karşılaştır. Hangisi terminal kimliği gerektiriyor? MT5 için Java örneğini göster.
 
 [MT5 için Java örneğini inceleyin](https://mrpc.pro/sdks/java?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=agent_skill&utm_content=mt5_java_tr#request) · [MT5](../../skills/metarpc-api-reference/references/mt5.md) · [Trade Copier](../../skills/metarpc-api-reference/references/copy.md)
+
+## İsteği düzenleyicinizde inceleyin
+
+[**Kurulum** · Codex / Claude Code / GitHub Copilot CLI](../../plugins/metarpc/README.md#install) · [metarpc-request-review](../../plugins/metarpc/skills/metarpc-request-review/SKILL.md)
+
+Eklentiyi kurmadan önce dosyalarını inceleyin. İstekteki özel bilgileri kaldırın. Asistanınız metni uzak bir sunucuda işleyebilir.
+
+> MT5 için `GET /AccountSummary` isteğimde yalnızca `ApiKey` başlığı var. Ne eksik? Trade Copier için `GET /CopiersByApiKey` ile karşılaştır. İki `C#` örneğini de istek göndermeden göster.
+
+MT5 ayrıca terminali belirten `id` başlığını gerektirir. Kopyalayıcıları listelemek için `ApiKey` yeterlidir. Büyük ve küçük harfleri değiştirmek eksik başlığı eklemez.
+
+[MT5 · C#](https://mrpc.pro/sdks/csharp?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_tr#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_tr#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)

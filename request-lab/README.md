@@ -8,6 +8,8 @@ Choose a product, turn headers on or off and compare the example with the linked
 
 LiveCodes loads a fixed snapshot from this repository and starts with the required headers selected. Change a checkbox to see what the request needs. The code picker becomes available whenever the headers match. Never enter a secret in the playground.
 
+**Review a redacted request in your editor.** The [MetaRPC plugin for Codex, Claude Code and GitHub Copilot CLI](../plugins/metarpc/README.md) includes the same 54 examples and the method tables. It works without a terminal connection.
+
 **Offline option.** Download [the repository ZIP](https://github.com/MetaRPC/MetaRPC/archive/refs/heads/main.zip), extract the whole folder and open `request-lab/index.html` in a recent browser. Keep the JavaScript and CSS files next to it. No build, login or package installation is required.
 
 1. Choose MT5 and clear the `id` checkbox. With only `APIKey` selected, the example is missing the terminal connection ID. Select `id` or use **Show required headers**.

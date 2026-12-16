@@ -35,3 +35,15 @@ python lookup.py --product copy --sdk rust --lang pt
 > Compare `GET /AccountSummary` no MT5 e no Trade Copier. Qual deles exige o ID do terminal? Mostre o exemplo de MT5 em Java.
 
 [Ver o exemplo de MT5 em Java](https://mrpc.pro/sdks/java?lang=pt&utm_source=github&utm_medium=referral&utm_campaign=agent_skill&utm_content=mt5_java_pt#request) · [MT5](../../skills/metarpc-api-reference/references/mt5.md) · [Trade Copier](../../skills/metarpc-api-reference/references/copy.md)
+
+## Confira uma requisição no editor
+
+[**Instalação** · Codex / Claude Code / GitHub Copilot CLI](../../plugins/metarpc/README.md#install) · [metarpc-request-review](../../plugins/metarpc/skills/metarpc-request-review/SKILL.md)
+
+Revise o plugin antes de instalar. Remova os dados privados da requisição. Seu assistente pode processar o texto em um servidor remoto.
+
+> No MT5 uso `GET /AccountSummary` apenas com o cabeçalho `ApiKey`. O que falta? Compare com `GET /CopiersByApiKey` do Trade Copier. Mostre os dois exemplos em `C#` sem enviar nada.
+
+O MT5 também exige o cabeçalho `id` do terminal. Para listar os copiadores basta usar `ApiKey`. Mudar as maiúsculas não inclui o cabeçalho ausente.
+
+[MT5 · C#](https://mrpc.pro/sdks/csharp?lang=pt&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_pt#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=pt&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_pt#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)

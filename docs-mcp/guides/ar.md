@@ -35,3 +35,15 @@ python lookup.py --product copy --sdk rust --lang ar
 > قارن بين `GET /AccountSummary` في MT5 وTrade Copier. أيهما يتطلب معرّف المنصة؟ اعرض مثال MT5 بلغة Java.
 
 [اطّلع على مثال MT5 بلغة Java](https://mrpc.pro/sdks/java?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=agent_skill&utm_content=mt5_java_ar#request) · [MT5](../../skills/metarpc-api-reference/references/mt5.md) · [Trade Copier](../../skills/metarpc-api-reference/references/copy.md)
+
+## مراجعة الطلب في محرر الأكواد
+
+[**التثبيت** · Codex / Claude Code / GitHub Copilot CLI](../../plugins/metarpc/README.md#install) · [metarpc-request-review](../../plugins/metarpc/skills/metarpc-request-review/SKILL.md)
+
+راجع ملفات الإضافة قبل تثبيتها واحذف البيانات الخاصة من الطلب. قد يعالج المساعد النص على خادم بعيد.
+
+> أستخدم `GET /AccountSummary` في MT5 مع ترويسة `ApiKey` فقط. ما الذي ينقص الطلب؟ قارنه مع `GET /CopiersByApiKey` في Trade Copier واعرض المثالين بلغة `C#` دون إرسال أي طلب.
+
+يتطلب MT5 أيضًا ترويسة `id` لتحديد المنصة. تكفي ترويسة `ApiKey` لعرض قائمة النُسّاخ. لن تؤدي كتابة الأحرف بحالة مختلفة إلى إضافة الترويسة الناقصة.
+
+[MT5 · C#](https://mrpc.pro/sdks/csharp?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_ar#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_ar#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)

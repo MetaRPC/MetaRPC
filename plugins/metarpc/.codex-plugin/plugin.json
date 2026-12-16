@@ -1,0 +1,22 @@
+{
+  "name": "metarpc",
+  "description": "Check redacted MT4, MT5, Trade Copier, cTrader, TradeLocker and Cloud EA requests with the MetaRPC API reference and 54 read examples.",
+  "version": "1.0.0",
+  "author": {
+    "name": "MetaRPC"
+  },
+  "homepage": "https://mrpc.pro/api",
+  "repository": "https://github.com/MetaRPC/MetaRPC",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "MetaRPC",
+    "shortDescription": "Review MT4, MT5 and Trade Copier API requests",
+    "longDescription": "Check redacted MT4, MT5, Trade Copier, cTrader, TradeLocker and Cloud EA requests with the MetaRPC API reference and 54 read examples.",
+    "developerName": "MetaRPC",
+    "category": "Developer Tools",
+    "defaultPrompt": [
+      "Check the headers for GET /AccountSummary on MT4 and Trade Copier without sending a request.",
+      "Show the MT5 C# example using only placeholders."
+    ]
+  }
+}

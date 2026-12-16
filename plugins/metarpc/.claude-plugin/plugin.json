@@ -1,0 +1,11 @@
+{
+  "name": "metarpc",
+  "description": "Check redacted MT4, MT5, Trade Copier, cTrader, TradeLocker and Cloud EA requests with the MetaRPC API reference and 54 read examples.",
+  "version": "1.0.0",
+  "author": {
+    "name": "MetaRPC"
+  },
+  "homepage": "https://mrpc.pro/api",
+  "repository": "https://github.com/MetaRPC/MetaRPC",
+  "icon": "./.claude-plugin/icon.jpg"
+}

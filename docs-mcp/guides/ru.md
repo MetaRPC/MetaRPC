@@ -35,3 +35,15 @@ python lookup.py --product copy --sdk rust --lang ru
 > Сравни `GET /AccountSummary` в MT5 и Trade Copier. Где нужен идентификатор терминала? Покажи пример для MT5 на Java.
 
 [Посмотреть пример MT5 на Java](https://mrpc.pro/sdks/java?lang=ru&utm_source=github&utm_medium=referral&utm_campaign=agent_skill&utm_content=mt5_java_ru#request) · [MT5](../../skills/metarpc-api-reference/references/mt5.md) · [Trade Copier](../../skills/metarpc-api-reference/references/copy.md)
+
+## Проверка запроса в редакторе
+
+[**Установка** · Codex / Claude Code / GitHub Copilot CLI](../../plugins/metarpc/README.md#install) · [metarpc-request-review](../../plugins/metarpc/skills/metarpc-request-review/SKILL.md)
+
+Перед установкой изучите файлы плагина. Удалите из запроса личные данные и секреты. Ваш помощник может обрабатывать текст на удалённом сервере.
+
+> В MT5 у меня `GET /AccountSummary` только с заголовком `ApiKey`. Чего не хватает? Сравни с `GET /CopiersByApiKey` в Trade Copier. Покажи оба примера на `C#` без отправки запросов.
+
+Для MT5 нужен ещё заголовок `id` с идентификатором терминала. Для списка копировщиков достаточно `ApiKey`. Смена регистра букв не добавит недостающий заголовок.
+
+[MT5 · C#](https://mrpc.pro/sdks/csharp?lang=ru&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_ru#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=ru&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_ru#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)

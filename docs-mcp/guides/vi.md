@@ -35,3 +35,15 @@ python lookup.py --product copy --sdk rust --lang vi
 > So sánh `GET /AccountSummary` của MT5 và Trade Copier. Bên nào yêu cầu ID thiết bị đầu cuối? Hãy cho tôi xem ví dụ MT5 bằng Java.
 
 [Xem ví dụ MT5 bằng Java](https://mrpc.pro/sdks/java?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=agent_skill&utm_content=mt5_java_vi#request) · [MT5](../../skills/metarpc-api-reference/references/mt5.md) · [Trade Copier](../../skills/metarpc-api-reference/references/copy.md)
+
+## Kiểm tra yêu cầu trong trình soạn thảo
+
+[**Cài đặt** · Codex / Claude Code / GitHub Copilot CLI](../../plugins/metarpc/README.md#install) · [metarpc-request-review](../../plugins/metarpc/skills/metarpc-request-review/SKILL.md)
+
+Xem nội dung tiện ích trước khi cài đặt. Xóa dữ liệu riêng tư khỏi yêu cầu. Trợ lý có thể xử lý văn bản trên máy chủ từ xa.
+
+> Tôi gọi `GET /AccountSummary` trên MT5 chỉ với tiêu đề `ApiKey`. Còn thiếu gì? Hãy so sánh với `GET /CopiersByApiKey` của Trade Copier và cho tôi hai ví dụ `C#` mà không gửi yêu cầu.
+
+MT5 cần thêm tiêu đề `id` chứa mã thiết bị đầu cuối. Để lấy danh sách bộ sao chép, chỉ cần `ApiKey`. Đổi chữ hoa và chữ thường không bổ sung tiêu đề còn thiếu.
+
+[MT5 · C#](https://mrpc.pro/sdks/csharp?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_vi#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_vi#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)

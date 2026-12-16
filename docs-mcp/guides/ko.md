@@ -35,3 +35,15 @@ python lookup.py --product copy --sdk rust --lang ko
 > MT5와 Trade Copier의 `GET /AccountSummary`를 비교해 주세요. 어느 쪽에 터미널 ID가 필요한가요? MT5의 Java 예제도 보여 주세요.
 
 [MT5 Java 예제 보기](https://mrpc.pro/sdks/java?lang=ko&utm_source=github&utm_medium=referral&utm_campaign=agent_skill&utm_content=mt5_java_ko#request) · [MT5](../../skills/metarpc-api-reference/references/mt5.md) · [Trade Copier](../../skills/metarpc-api-reference/references/copy.md)
+
+## 편집기에서 요청 검토하기
+
+[**설치 방법** · Codex / Claude Code / GitHub Copilot CLI](../../plugins/metarpc/README.md#install) · [metarpc-request-review](../../plugins/metarpc/skills/metarpc-request-review/SKILL.md)
+
+설치 전에 플러그인 파일을 확인하고 요청에서 민감한 정보를 지우세요. 도우미가 원격 서버에서 텍스트를 처리할 수 있습니다.
+
+> MT5의 `GET /AccountSummary`에 `ApiKey` 헤더만 넣었습니다. 무엇이 빠졌나요? Trade Copier의 `GET /CopiersByApiKey`와 비교하고 요청을 보내지 말고 두 가지 `C#` 예제를 보여 주세요.
+
+MT5에는 터미널 식별자를 담은 `id` 헤더도 필요합니다. 복사기 목록을 가져올 때는 `ApiKey`만 있으면 됩니다. 대소문자를 바꿔도 누락된 헤더는 추가되지 않습니다.
+
+[MT5 · C#](https://mrpc.pro/sdks/csharp?lang=ko&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_ko#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=ko&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_ko#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)

@@ -1,0 +1,20 @@
+{
+  "name": "metarpc-tools",
+  "interface": {
+    "displayName": "MetaRPC"
+  },
+  "plugins": [
+    {
+      "name": "metarpc",
+      "source": {
+        "source": "local",
+        "path": "./plugins/metarpc"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

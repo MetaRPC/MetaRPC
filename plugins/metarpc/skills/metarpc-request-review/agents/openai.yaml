@@ -1,0 +1,4 @@
+interface:
+  display_name: "MetaRPC Request Review"
+  short_description: "Check MT4, MT5 and copier requests against the API"
+  default_prompt: "Use $metarpc-request-review to check a redacted MetaRPC request against the local specification without sending it."

@@ -35,3 +35,15 @@ python lookup.py --product copy --sdk rust --lang ur
 > MT5 اور Trade Copier میں `GET /AccountSummary` کا موازنہ کریں۔ کس کے لیے ٹرمینل آئی ڈی درکار ہے؟ Java میں MT5 کی مثال دکھائیں۔
 
 [Java میں MT5 کی مثال دیکھیں](https://mrpc.pro/sdks/java?lang=ur&utm_source=github&utm_medium=referral&utm_campaign=agent_skill&utm_content=mt5_java_ur#request) · [MT5](../../skills/metarpc-api-reference/references/mt5.md) · [Trade Copier](../../skills/metarpc-api-reference/references/copy.md)
+
+## ایڈیٹر میں درخواست کی جانچ کریں
+
+[**تنصیب** · Codex / Claude Code / GitHub Copilot CLI](../../plugins/metarpc/README.md#install) · [metarpc-request-review](../../plugins/metarpc/skills/metarpc-request-review/SKILL.md)
+
+انسٹال کرنے سے پہلے پلگ ان کی فائلیں دیکھیں۔ درخواست سے نجی معلومات ہٹا دیں۔ آپ کا معاون کسی دور دراز سرور پر متن پر کارروائی کر سکتا ہے۔
+
+> میں نے MT5 کی `GET /AccountSummary` درخواست میں صرف `ApiKey` ہیڈر دیا ہے۔ کیا چیز رہ گئی ہے؟ اس کا موازنہ Trade Copier کی `GET /CopiersByApiKey` سے کریں اور درخواست بھیجے بغیر دونوں کی `C#` مثالیں دکھائیں۔
+
+MT5 میں ٹرمینل کی شناخت کے لیے `id` ہیڈر بھی ضروری ہے۔ کاپیئرز کی فہرست کے لیے صرف `ApiKey` کافی ہے۔ حروف کی شکل بدلنے سے غائب ہیڈر شامل نہیں ہوتا۔
+
+[MT5 · C#](https://mrpc.pro/sdks/csharp?lang=ur&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_ur#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=ur&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_ur#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)

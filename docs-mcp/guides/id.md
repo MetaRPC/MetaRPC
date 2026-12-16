@@ -35,3 +35,15 @@ python lookup.py --product copy --sdk rust --lang id
 > Bandingkan `GET /AccountSummary` pada MT5 dan Trade Copier. Mana yang memerlukan ID terminal? Tampilkan contoh MT5 dalam Java.
 
 [Lihat contoh MT5 dalam Java](https://mrpc.pro/sdks/java?lang=id&utm_source=github&utm_medium=referral&utm_campaign=agent_skill&utm_content=mt5_java_id#request) · [MT5](../../skills/metarpc-api-reference/references/mt5.md) · [Trade Copier](../../skills/metarpc-api-reference/references/copy.md)
+
+## Periksa permintaan di editor
+
+[**Pemasangan** · Codex / Claude Code / GitHub Copilot CLI](../../plugins/metarpc/README.md#install) · [metarpc-request-review](../../plugins/metarpc/skills/metarpc-request-review/SKILL.md)
+
+Tinjau isi plugin sebelum memasangnya. Hapus data pribadi dari permintaan. Asisten Anda mungkin memproses teks di server jarak jauh.
+
+> Saya memakai `GET /AccountSummary` di MT5 hanya dengan header `ApiKey`. Apa yang kurang? Bandingkan dengan `GET /CopiersByApiKey` di Trade Copier. Tunjukkan kedua contoh `C#` tanpa mengirim permintaan.
+
+MT5 juga memerlukan header `id` untuk mengidentifikasi terminal. Untuk daftar penyalin, `ApiKey` saja sudah cukup. Mengubah huruf besar atau kecil tidak menambahkan header yang hilang.
+
+[MT5 · C#](https://mrpc.pro/sdks/csharp?lang=id&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_id#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=id&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_id#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)

@@ -35,3 +35,15 @@ python lookup.py --product copy --sdk rust --lang bn
 > MT5 আর Trade Copier-এর `GET /AccountSummary` তুলনা করুন। কোনটির জন্য টার্মিনাল আইডি দরকার? Java দিয়ে MT5-এর উদাহরণ দেখান।
 
 [MT5-এর Java উদাহরণ দেখুন](https://mrpc.pro/sdks/java?lang=bn&utm_source=github&utm_medium=referral&utm_campaign=agent_skill&utm_content=mt5_java_bn#request) · [MT5](../../skills/metarpc-api-reference/references/mt5.md) · [Trade Copier](../../skills/metarpc-api-reference/references/copy.md)
+
+## এডিটরে অনুরোধ পরীক্ষা করুন
+
+[**ইনস্টলেশন** · Codex / Claude Code / GitHub Copilot CLI](../../plugins/metarpc/README.md#install) · [metarpc-request-review](../../plugins/metarpc/skills/metarpc-request-review/SKILL.md)
+
+ইনস্টল করার আগে প্লাগইনের ফাইলগুলো দেখুন। অনুরোধ থেকে ব্যক্তিগত তথ্য সরিয়ে দিন। সহকারী দূরবর্তী সার্ভারে লেখা প্রক্রিয়া করতে পারে।
+
+> MT5-এর `GET /AccountSummary` অনুরোধে শুধু `ApiKey` হেডার দিয়েছি। কী বাদ পড়েছে? Trade Copier-এর `GET /CopiersByApiKey`-এর সঙ্গে তুলনা করে অনুরোধ না পাঠিয়ে দুটির `C#` উদাহরণ দেখান।
+
+MT5-এর জন্য টার্মিনাল শনাক্ত করতে `id` হেডারও লাগে। কপিয়ারের তালিকার জন্য শুধু `ApiKey` যথেষ্ট। বড় বা ছোট হাতের অক্ষর বদলালে অনুপস্থিত হেডার যোগ হয় না।
+
+[MT5 · C#](https://mrpc.pro/sdks/csharp?lang=bn&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_bn#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=bn&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_bn#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)

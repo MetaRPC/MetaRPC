@@ -1,0 +1,14 @@
+{
+  "name": "metarpc-tools",
+  "owner": {
+    "name": "MetaRPC"
+  },
+  "description": "Local documentation and code review for developers using the MetaRPC APIs.",
+  "plugins": [
+    {
+      "name": "metarpc",
+      "description": "Check redacted MT4, MT5, Trade Copier, cTrader, TradeLocker and Cloud EA requests with the MetaRPC API reference and 54 read examples.",
+      "source": "./plugins/metarpc"
+    }
+  ]
+}

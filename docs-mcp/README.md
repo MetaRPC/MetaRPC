@@ -4,6 +4,8 @@ Find the headers for `AccountSummary`, compare two API paths or open a matching 
 
 [English](guides/en.md) · [Español](guides/es.md) · [Português](guides/pt.md) · [Français](guides/fr.md) · [Русский](guides/ru.md) · [中文](guides/zh.md) · [日本語](guides/ja.md) · [한국어](guides/ko.md) · [Tiếng Việt](guides/vi.md) · [Bahasa Indonesia](guides/id.md) · [ไทย](guides/th.md) · [Türkçe](guides/tr.md) · [العربية](guides/ar.md) · [हिन्दी](guides/hi.md) · [বাংলা](guides/bn.md) · [اردو](guides/ur.md)
 
+[Install the request review plugin](../plugins/metarpc/README.md) for Codex, Claude Code or GitHub Copilot CLI. The package includes 54 read examples alongside the method tables. After a reference or example change, run `python build_skill.py --check` and `node build_plugin.cjs` here. Verify the package with `node build_plugin.cjs --check`. Update both plugin versions together for a new release.
+
 ## Use a coding assistant without running a server
 
 If your assistant supports `SKILL.md`, review the [MetaRPC reference folder](../skills/metarpc-api-reference) and copy the entire `metarpc-api-reference` directory into the assistant’s skills directory. Keep the references beside the skill. You can also read the [SDK directory](../skills/metarpc-api-reference/references/sdks.md) directly on GitHub.

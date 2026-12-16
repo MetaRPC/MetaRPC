@@ -35,3 +35,15 @@ python lookup.py --product copy --sdk rust --lang zh
 > 比较 MT5 和 Trade Copier 的 `GET /AccountSummary`。哪个需要终端 ID？请给出 MT5 的 Java 示例。
 
 [查看 MT5 的 Java 示例](https://mrpc.pro/sdks/java?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=agent_skill&utm_content=mt5_java_zh#request) · [MT5](../../skills/metarpc-api-reference/references/mt5.md) · [Trade Copier](../../skills/metarpc-api-reference/references/copy.md)
+
+## 在编辑器中检查请求
+
+[**安装说明** · Codex / Claude Code / GitHub Copilot CLI](../../plugins/metarpc/README.md#install) · [metarpc-request-review](../../plugins/metarpc/skills/metarpc-request-review/SKILL.md)
+
+安装前请检查插件文件。先删除请求中的敏感数据。编程助手可能会将文本发送到远程服务器处理。
+
+> 我在 MT5 中调用 `GET /AccountSummary` 时只设置了 `ApiKey` 请求头。还缺什么？请与 Trade Copier 的 `GET /CopiersByApiKey` 对比，用 `C#` 展示两个示例，不要发送请求。
+
+MT5 还需要包含终端标识符的 `id` 请求头。获取复制器列表只需 `ApiKey`。更改大小写无法补上缺失的请求头。
+
+[MT5 · C#](https://mrpc.pro/sdks/csharp?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_zh#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_zh#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)
