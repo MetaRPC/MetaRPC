@@ -1,0 +1,5 @@
+type,profit_cents,commission_cents,swap_cents,fee_cents
+BALANCE,100000,0,0,0
+BUY,0,-40,0,0
+SELL,1250,-40,-25,-5
+CREDIT,5000,0,0,0
