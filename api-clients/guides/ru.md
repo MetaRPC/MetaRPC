@@ -7,6 +7,14 @@
 1. Импортируйте файл JSON в Postman, откройте папку `bruno` в Bruno или файл .http в своей среде разработки. Отправьте шесть запросов.
 2. Найдите указанный путь в объекте `paths` и проверьте наличие операции get. Код HTTP 200 подтверждает только доступ к описанию. Чтобы оценить стоимость, выберите cTrader / TradeLocker и укажите ноль копировщиков, если пользуетесь только API.
 
+### [C# · Compare.cs](../Compare.cs) · .NET 10 SDK
+
+Где взять последнюю котировку? В MT4 найдите `GET /Quote`, а в MT5 — `GET /SymbolInfoTick`. Для потока тиков обе платформы описывают `GET /OnSymbolTick`. Пример читает только описания API.
+
+```sh
+dotnet run --file Compare.cs -- "*" ru
+```
+
 | OpenAPI | HTTP | MetaRPC |
 |---|---|---|
 | [MT4](https://mrpc.pro/openapi/mt4.json) | `GET /AccountSummary` | [Выберите язык и API](https://mrpc.pro/api?lang=ru&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt4_ru#sdks-mt4) |

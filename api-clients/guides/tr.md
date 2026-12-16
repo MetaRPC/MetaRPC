@@ -7,6 +7,14 @@ Her GET isteği herkese açık bir OpenAPI belgesi indirir. Anahtar veya aracı 
 1. JSON dosyasını Postman’a aktarın, Bruno’da `bruno` klasörünü veya IDE’nizde .http dosyasını açın. Altı isteği de gönderin.
 2. Tablodaki yolu `paths` nesnesinde bulun ve `get` işlemini kontrol edin. HTTP 200 yalnızca belgeye erişildiğini doğrular. Maliyeti hesaplarken cTrader / TradeLocker seçeneğini belirleyin ve yalnızca API kullanıyorsanız kopyalayıcı sayısını sıfır yapın.
 
+### [C# · Compare.cs](../Compare.cs) · .NET 10 SDK
+
+Son fiyatı nereden alabilirsiniz? MT4 için `GET /Quote`, MT5 için `GET /SymbolInfoTick` yolunu arayın. İki API de anlık fiyat akışı için `GET /OnSymbolTick` sunar. Örnek yalnızca API tanımlarını okur.
+
+```sh
+dotnet run --file Compare.cs -- "*" tr
+```
+
 | OpenAPI | HTTP | MetaRPC |
 |---|---|---|
 | [MT4](https://mrpc.pro/openapi/mt4.json) | `GET /AccountSummary` | [Dilinizi ve API’nizi seçin](https://mrpc.pro/api?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt4_tr#sdks-mt4) |

@@ -7,6 +7,14 @@
 1. Postman に JSON ファイルをインポートするか、Bruno で `bruno` フォルダーを開くか、IDE で .http ファイルを開きます。6つのリクエストを送信します。
 2. `paths` オブジェクトで表のパスを探し、get 操作があることを確認します。HTTP 200 は仕様書を取得できたことだけを示します。料金の見積もりでは cTrader / TradeLocker を選び、API のみを使う場合はコピアの数を 0 にします。
 
+### [C# · Compare.cs](../Compare.cs) · .NET 10 SDK
+
+最新の価格を取得するには、MT4 では `GET /Quote`、MT5 では `GET /SymbolInfoTick` を探します。ティックのストリーミングにはどちらも `GET /OnSymbolTick` を使えます。この例では API 定義だけを読み取ります。
+
+```sh
+dotnet run --file Compare.cs -- "*" ja
+```
+
 | OpenAPI | HTTP | MetaRPC |
 |---|---|---|
 | [MT4](https://mrpc.pro/openapi/mt4.json) | `GET /AccountSummary` | [言語とAPIを選ぶ](https://mrpc.pro/api?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt4_ja#sdks-mt4) |

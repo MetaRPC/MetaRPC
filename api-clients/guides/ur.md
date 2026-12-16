@@ -7,6 +7,14 @@
 1. Postman میں JSON فائل درآمد کریں، Bruno میں `bruno` فولڈر یا اپنے IDE میں .http فائل کھولیں۔ تمام چھ درخواستیں بھیجیں۔
 2. `paths` آبجیکٹ میں جدول میں دیا گیا راستہ تلاش کریں اور `get` آپریشن کی تصدیق کریں۔ HTTP 200 صرف دستاویز تک رسائی کی تصدیق کرتا ہے۔ لاگت کا تخمینہ لگانے کے لیے cTrader / TradeLocker منتخب کریں اور اگر آپ صرف API استعمال کرتے ہیں تو کاپیئرز کی تعداد صفر رکھیں۔
 
+### [C# · Compare.cs](../Compare.cs) · .NET 10 SDK
+
+تازہ ترین قیمت کہاں ملے گی؟ MT4 میں `GET /Quote` اور MT5 میں `GET /SymbolInfoTick` تلاش کریں۔ دونوں میں لائیو ٹک کے لیے `GET /OnSymbolTick` موجود ہے۔ یہ مثال صرف API کی تعریفیں پڑھتی ہے۔
+
+```sh
+dotnet run --file Compare.cs -- "*" ur
+```
+
 | OpenAPI | HTTP | MetaRPC |
 |---|---|---|
 | [MT4](https://mrpc.pro/openapi/mt4.json) | `GET /AccountSummary` | [اپنی پروگرامنگ زبان اور API منتخب کریں](https://mrpc.pro/api?lang=ur&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt4_ur#sdks-mt4) |

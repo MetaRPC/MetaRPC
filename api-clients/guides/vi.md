@@ -7,6 +7,14 @@ Mỗi yêu cầu GET tải xuống một tài liệu OpenAPI công khai. Bạn k
 1. Nhập tệp JSON vào Postman, mở thư mục `bruno` trong Bruno hoặc mở tệp .http trong IDE. Gửi cả sáu yêu cầu.
 2. Tìm đường dẫn trong bảng ở đối tượng `paths` và kiểm tra thao tác get. HTTP 200 chỉ xác nhận quyền truy cập tài liệu. Để ước tính chi phí, hãy chọn cTrader / TradeLocker và đặt số bộ sao chép bằng 0 nếu bạn chỉ dùng API.
 
+### [C# · Compare.cs](../Compare.cs) · .NET 10 SDK
+
+Lấy báo giá mới nhất ở đâu? Tìm `GET /Quote` trên MT4 và `GET /SymbolInfoTick` trên MT5. Cả hai API đều có `GET /OnSymbolTick` để nhận luồng tick. Ví dụ này chỉ đọc định nghĩa API.
+
+```sh
+dotnet run --file Compare.cs -- "*" vi
+```
+
 | OpenAPI | HTTP | MetaRPC |
 |---|---|---|
 | [MT4](https://mrpc.pro/openapi/mt4.json) | `GET /AccountSummary` | [Chọn ngôn ngữ lập trình và API](https://mrpc.pro/api?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt4_vi#sdks-mt4) |

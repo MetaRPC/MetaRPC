@@ -7,6 +7,14 @@
 1. Postman으로 JSON 파일을 가져오거나 Bruno에서 `bruno` 폴더를 열거나 IDE에서 .http 파일을 엽니다. 요청 6개를 전송합니다.
 2. `paths` 객체에서 표에 나온 경로를 찾아 `get` 작업을 확인합니다. HTTP 200은 명세에 접근할 수 있다는 뜻입니다. 비용을 계산하려면 cTrader / TradeLocker를 선택하고 API만 쓰는 경우 복사기 수를 0으로 설정하세요.
 
+### [C# · Compare.cs](../Compare.cs) · .NET 10 SDK
+
+최신 시세를 확인하려면 MT4에서는 `GET /Quote`를, MT5에서는 `GET /SymbolInfoTick`을 찾으세요. 두 API 모두 실시간 틱 스트림에 `GET /OnSymbolTick`을 제공합니다. 이 예제는 API 정의만 읽습니다.
+
+```sh
+dotnet run --file Compare.cs -- "*" ko
+```
+
 | OpenAPI | HTTP | MetaRPC |
 |---|---|---|
 | [MT4](https://mrpc.pro/openapi/mt4.json) | `GET /AccountSummary` | [프로그래밍 언어와 API 선택](https://mrpc.pro/api?lang=ko&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt4_ko#sdks-mt4) |

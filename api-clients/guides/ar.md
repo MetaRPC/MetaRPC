@@ -7,6 +7,14 @@
 1. استورد ملف JSON في Postman أو افتح مجلد `bruno` في Bruno أو ملف .http في بيئة التطوير. أرسل الطلبات الستة.
 2. ابحث عن المسار الموضح في الجدول داخل الكائن `paths` وتحقق من وجود العملية get. تؤكد حالة HTTP 200 إمكانية الوصول إلى المواصفات فقط. لتقدير التكلفة اختر cTrader / TradeLocker واضبط عدد الناسخات على صفر إذا كنت تستخدم الواجهة البرمجية فقط.
 
+### [C# · Compare.cs](../Compare.cs) · .NET 10 SDK
+
+أين تجد أحدث سعر؟ ابحث عن `GET /Quote` في MT4 وعن `GET /SymbolInfoTick` في MT5. توثّق المنصتان `GET /OnSymbolTick` لتلقّي تدفّق الأسعار. يقرأ المثال تعريفات الواجهات فقط.
+
+```sh
+dotnet run --file Compare.cs -- "*" ar
+```
+
 | OpenAPI | HTTP | MetaRPC |
 |---|---|---|
 | [MT4](https://mrpc.pro/openapi/mt4.json) | `GET /AccountSummary` | [اختر لغة البرمجة وواجهة API](https://mrpc.pro/api?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt4_ar#sdks-mt4) |

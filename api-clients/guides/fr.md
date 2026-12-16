@@ -7,6 +7,14 @@ Chaque requête GET télécharge un document OpenAPI public. Aucune clé ni aucu
 1. Importez le fichier JSON dans Postman, ouvrez le dossier `bruno` dans Bruno ou le fichier .http dans votre IDE. Envoyez les six requêtes.
 2. Repérez le chemin indiqué dans l’objet `paths` et vérifiez l’opération get. HTTP 200 confirme uniquement l’accès à la spécification. Pour estimer le coût, choisissez cTrader / TradeLocker et indiquez zéro copieur si vous utilisez uniquement l’API.
 
+### [C# · Compare.cs](../Compare.cs) · .NET 10 SDK
+
+Où trouver la dernière cotation ? Dans MT4, cherchez `GET /Quote`. Dans MT5, cherchez `GET /SymbolInfoTick`. Les deux proposent `GET /OnSymbolTick` pour le flux de ticks. Cet exemple lit uniquement les définitions des API.
+
+```sh
+dotnet run --file Compare.cs -- "*" fr
+```
+
 | OpenAPI | HTTP | MetaRPC |
 |---|---|---|
 | [MT4](https://mrpc.pro/openapi/mt4.json) | `GET /AccountSummary` | [Choisissez votre langage et votre API](https://mrpc.pro/api?lang=fr&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt4_fr#sdks-mt4) |

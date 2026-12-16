@@ -4,6 +4,28 @@ Does the platform you want document the operation you need? Check the six public
 
 [English](guides/en.md) · [Español](guides/es.md) · [Português](guides/pt.md) · [Français](guides/fr.md) · [Русский](guides/ru.md) · [中文](guides/zh.md) · [日本語](guides/ja.md) · [한국어](guides/ko.md) · [العربية](guides/ar.md) · [हिन्दी](guides/hi.md) · [Bahasa Indonesia](guides/id.md) · [Türkçe](guides/tr.md) · [Tiếng Việt](guides/vi.md) · [ไทย](guides/th.md) · [বাংলা](guides/bn.md) · [اردو](guides/ur.md)
 
+## Compare REST paths in C#
+
+Save [Compare.cs](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/Compare.cs) in an empty directory. With the .NET 10 SDK, run the first command for the full table or the second for one exact GET path and a Spanish guide link.
+
+```sh
+dotnet run --file Compare.cs
+dotnet run --file Compare.cs -- /Quote es
+```
+
+| GET | mt4 | mt5 | copy | ct | tl | ea |
+| --- | --- | --- | --- | --- | --- | --- |
+| /AccountSummary | + | + | + | + | + | - |
+| /Quote | + | - | - | + | + | - |
+| /SymbolInfoTick | - | + | - | - | - | - |
+| /OnSymbolTick | + | + | - | - | - | - |
+| /GetCopier | - | - | + | - | - | - |
+| /Account/Terminals | - | - | - | - | - | + |
+
+The table shows the public definitions on 15 December 2026. A plus means the exact GET path was documented. A minus means it was absent. A question mark means the document could not be checked. The program returns 1 for an incomplete check and 2 for invalid arguments. It sends no path arguments or language codes to the API servers.
+
+For the latest tick, compare MT4 `/Quote` with MT5 `/SymbolInfoTick`. For streaming, compare `/OnSymbolTick` on both. Check parameters, authentication and response types separately. The table covers REST definitions only. The gRPC SDK method names can differ.
+
 ## Run one check
 
 - **Postman** — Import [the collection](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/metarpc.postman_collection.json) using its URL or the downloaded JSON. Select **MT5** and send the request. The Tests tab should show three passes.

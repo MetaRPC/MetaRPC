@@ -7,6 +7,14 @@
 1. 将 JSON 文件导入 Postman，在 Bruno 中打开 `bruno` 文件夹，或在开发环境中打开 .http 文件。发送这六个请求。
 2. 在 `paths` 对象中查找表中所列路径，确认其中有 `get` 操作。HTTP 200 仅表示可以访问文档。估算费用时，请选择 cTrader / TradeLocker。如果只使用 API，请将复制器数量设为零。
 
+### [C# · Compare.cs](../Compare.cs) · .NET 10 SDK
+
+如何查询最新报价？MT4 使用 `GET /Quote`，MT5 使用 `GET /SymbolInfoTick`。两者都列出了用于接收实时报价流的 `GET /OnSymbolTick`。示例仅读取 API 定义。
+
+```sh
+dotnet run --file Compare.cs -- "*" zh
+```
+
 | OpenAPI | HTTP | MetaRPC |
 |---|---|---|
 | [MT4](https://mrpc.pro/openapi/mt4.json) | `GET /AccountSummary` | [选择编程语言和 API](https://mrpc.pro/api?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=api_client_kit&utm_content=mt4_zh#sdks-mt4) |
