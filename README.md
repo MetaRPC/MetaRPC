@@ -6,6 +6,10 @@ This is the official MetaRPC developer account. We provide APIs, SDKs and softwa
 
 ## Choose your starting point
 
+**Open a read-only example in LiveCodes** · 9 code options · 16 languages · No credentials
+
+[MT5](https://livecodes.io/?mode=result&config=https://raw.githubusercontent.com/MetaRPC/MetaRPC/0243b5b48ba2d9336d17efe451fc492f5b6d1d2a/request-lab/livecodes.json&htmlAttrs=data-lab%3D%22mt5%22) · [MT4](https://livecodes.io/?mode=result&config=https://raw.githubusercontent.com/MetaRPC/MetaRPC/0243b5b48ba2d9336d17efe451fc492f5b6d1d2a/request-lab/livecodes.json&htmlAttrs=data-lab%3D%22mt4%22) · [Trade Copier](https://livecodes.io/?mode=result&config=https://raw.githubusercontent.com/MetaRPC/MetaRPC/0243b5b48ba2d9336d17efe451fc492f5b6d1d2a/request-lab/livecodes.json&htmlAttrs=data-lab%3D%22copy%22) · [cTrader](https://livecodes.io/?mode=result&config=https://raw.githubusercontent.com/MetaRPC/MetaRPC/0243b5b48ba2d9336d17efe451fc492f5b6d1d2a/request-lab/livecodes.json&htmlAttrs=data-lab%3D%22ct%22) · [TradeLocker](https://livecodes.io/?mode=result&config=https://raw.githubusercontent.com/MetaRPC/MetaRPC/0243b5b48ba2d9336d17efe451fc492f5b6d1d2a/request-lab/livecodes.json&htmlAttrs=data-lab%3D%22tl%22) · [Cloud EA](https://livecodes.io/?mode=result&config=https://raw.githubusercontent.com/MetaRPC/MetaRPC/0243b5b48ba2d9336d17efe451fc492f5b6d1d2a/request-lab/livecodes.json&htmlAttrs=data-lab%3D%22ea%22)
+
 | Build | Start here |
 | --- | --- |
 | **MT4 API / MT5 API** — account data, quotes and broker-account workflows | [Explore the API playground and SDKs](https://mrpc.pro/api?lang=en&utm_source=github&utm_medium=referral&utm_campaign=profile_sdk_directory&utm_content=api_playground) |
@@ -46,7 +50,7 @@ This is the official MetaRPC developer account. We provide APIs, SDKs and softwa
 
 ## Which headers do I need for MT4, MT5 or Trade Copier?
 
-Try the [interactive header lab in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/request-lab). Start with an MT5 account summary, then switch to the copier list. See why one needs a terminal ID and the other only needs an API key. The lab also covers cTrader, TradeLocker and Cloud EA.
+Choose a language in the [interactive header lab](https://github.com/MetaRPC/MetaRPC/tree/main/request-lab). Start with an MT5 account summary, then switch to the copier list. See why one needs a terminal ID and the other only needs an API key. The lab also covers cTrader, TradeLocker and Cloud EA.
 
 [Download the examples](https://github.com/MetaRPC/MetaRPC/archive/refs/heads/main.zip), extract the folder and open `request-lab/index.html`. The exercise runs offline without credentials or an installation. [Compare the live API documentation](https://mrpc.pro/api?lang=en&utm_source=github&utm_medium=referral&utm_campaign=api_header_lab&utm_content=profile).
 
