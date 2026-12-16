@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const { products, check, target } = require('./lab.js');
+const { products, check, target, example, start } = require('./lab.js');
 const languages = JSON.parse(fs.readFileSync(__dirname + '/translations.js', 'utf8').trim().slice('const copy = '.length, -1));
 
 test('six read routes, all four header combinations', () => {
@@ -14,7 +14,7 @@ test('six read routes, all four header combinations', () => {
       assert.equal(result.code.includes('MRPC_API_KEY'), k);
       assert.equal(result.code.includes('MRPC_TERMINAL_ID'), id);
       assert.equal(result.extra, id && !expectsId);
-      assert.ok(result.code.startsWith('curl --max-time 15 -sS "https://'));
+      assert.ok(result.code.startsWith('GET https://'));
       assert.ok(!result.code.includes('--location'));
     }
   }
@@ -35,4 +35,47 @@ test('all guides, documentation and spec URLs stay on mrpc.pro', () => {
       }
     }
   }
+});
+
+const build = require('./build.cjs');
+const assets = build();
+const templates = JSON.parse(assets['examples.js'].trim().slice('const templates = '.length, -1));
+
+test('generated offline files and LiveCodes project match the checked-in source', () => {
+  for (const [file, text] of Object.entries(assets))
+    assert.equal(fs.readFileSync(__dirname + '/' + file, 'utf8').replaceAll('\r\n', '\n'), text);
+  const config = JSON.parse(assets['livecodes.json']);
+  assert.match(config.markup.content, /data-livecodes-lab/);
+  assert.doesNotMatch(config.markup.content, /<(script|link|iframe|form)\b/i);
+  assert.equal(new Set(Object.values(languages).map(l => l.courseId)).size, 16);
+});
+
+test('all 54 local programs match the tested editor snippets', () => {
+  const snippets = JSON.parse(fs.readFileSync(__dirname + '/../editor/metarpc.code-snippets', 'utf8'));
+  assert.equal(Object.keys(templates).length, 9);
+  for (const api of products) for (const [scope, t] of Object.entries(templates)) {
+    const source = example(api, t.body);
+    const snippet = snippets['MetaRPC ' + api.label + ' · ' + scope];
+    assert.equal(source.replaceAll('\\', '\\\\').replaceAll('$', '\\$$'), snippet.body.slice(1).join('\n'));
+    assert.equal(source.includes('MRPC_TERMINAL_ID'), api.needsId);
+    assert.ok(source.includes(api.url) && source.includes('MRPC_API_KEY'));
+    assert.doesNotMatch(source, /@(url|key|id)/);
+  }
+});
+
+test('localized launch options, fallbacks and attributed destinations', () => {
+  for (const api of products) for (const lang of Object.keys(languages)) {
+    assert.deepEqual(start(languages, api.spec + '-' + lang, '', 'en-US'), { api, lang });
+    assert.deepEqual(start(languages, null, '?product=' + api.spec + '&lang=' + lang, 'en'), { api, lang });
+    for (const scope of Object.keys(templates)) {
+      for (const action of ['sdk', 'guide']) {
+        const link = new URL(target(api, lang, action, 'livecodes', scope));
+        assert.equal(link.searchParams.get('utm_source'), 'livecodes');
+        assert.equal(link.searchParams.get('utm_content'), [api.spec, action, lang, scope].join('_'));
+        assert.equal(link.hash, action === 'sdk' && api.anchor ? '#' + api.anchor : '');
+      }
+    }
+  }
+  assert.deepEqual(start(languages, '', '?product=other&lang=__proto__', 'ko-KR'), { api: products[0], lang: 'ko' });
+  assert.equal(start(languages, 'copy', '', 'de').lang, 'en');
 });

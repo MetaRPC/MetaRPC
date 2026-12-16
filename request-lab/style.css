@@ -4,7 +4,7 @@ body{margin:0;color:var(--ink);background:#f4f7fc;font:16px/1.55 system-ui,sans-
 main{width:min(980px,94%);margin:auto;padding-block:22px}
 header,.row,.line,footer,strong{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header,.line{justify-content:space-between}
-header{margin-bottom:clamp(24px,6vw,65px)}
+header{margin-bottom:clamp(16px,4vw,36px)}
 strong{font-size:21px;letter-spacing:-.7px;gap:0}
 strong span,.eyebrow,.link{color:var(--blue)}
 i{display:grid;place-items:center;background:#076ee8;border-radius:10px;font:900 20px system-ui;color:white;width:36px;height:36px;margin-right:10px}
@@ -32,7 +32,15 @@ code,pre{font:500 .94rem/1.7 ui-monospace,Consolas,monospace}
 .terminal button{background:#203854;color:#fff;border-color:#44627e}
 .terminal button:disabled{opacity:.55;cursor:default}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#90f3d9;margin-top:1.55rem;font-size:.88rem;text-align:left}
-footer{padding-block:8px 26px}
+footer{padding-block:14px 0;gap:8px}
 footer a{color:var(--blue)}
 @media(max-width:740px){.workspace{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){footer a{width:100%}header{gap:6px}header select{max-width:46%}}
+@media(max-width:420px){footer a{flex:auto;text-align:center}header{gap:6px}header select{max-width:46%}}
+
+.terminal select:disabled{opacity:.72;cursor:default}
+.terminal select{color:#fff;background:#203854;border-color:#44627e}
+.terminal pre{max-height:21rem;overflow:auto;scrollbar-color:#60809f transparent;tab-size:2}
+#runNote{color:#c2d4eb;font-size:.86rem}
+#cmd{margin:1rem 0 0}
+.workspace{align-items:start}
+@media(max-width:740px){.terminal pre{max-height:45vh}}

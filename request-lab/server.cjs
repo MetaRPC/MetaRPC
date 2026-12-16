@@ -1,7 +1,7 @@
-// For local preview and browser sandboxes. Only the four public assets are served.
+// For local preview and browser sandboxes. Only the five public assets are served.
 const http = require('node:http');
 const { readFileSync } = require('node:fs');
-const types = { '/': 'text/html', '/style.css': 'text/css', '/translations.js': 'text/javascript', '/lab.js': 'text/javascript' };
+const types = { '/': 'text/html', '/style.css': 'text/css', '/translations.js': 'text/javascript', '/examples.js': 'text/javascript', '/lab.js': 'text/javascript' };
 const assets = new Map(Object.entries(types).map(([url, type]) =>
   [url, { type, bytes: readFileSync(__dirname + (url === '/' ? '/index.html' : url)) }]));
 http.createServer((req, res) => {

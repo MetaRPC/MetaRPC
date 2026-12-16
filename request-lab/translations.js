@@ -15,7 +15,9 @@ const copy = {
     "sdk.read": "Read-only examples",
     "sdk.keyError": "Check the API key and permissions.",
     "sdk.idError": "Check the connection ID and terminal status.",
-    "demoOnly": "Demo accounts only."
+    "demoOnly": "Demo accounts only.",
+    "localRun": "Run privately with environment variables. The example prints only the HTTP status.",
+    "courseId": "PLfZAyQIyrPXE"
   },
   "es": {
     "title": "¿Qué cabeceras necesita esta solicitud?",
@@ -33,7 +35,9 @@ const copy = {
     "sdk.read": "Ejemplos de solo lectura",
     "sdk.keyError": "Comprueba la clave API y los permisos.",
     "sdk.idError": "Comprueba el ID de conexión y el estado del terminal.",
-    "demoOnly": "Solo cuentas de demostración."
+    "demoOnly": "Solo cuentas de demostración.",
+    "localRun": "Ejecuta el ejemplo en privado con variables de entorno. Solo muestra el estado HTTP.",
+    "courseId": "PLEvqgbjdIJEw"
   },
   "fr": {
     "title": "Quels en-têtes faut-il pour cette requête ?",
@@ -51,7 +55,9 @@ const copy = {
     "sdk.read": "Exemples en lecture seule",
     "sdk.keyError": "Vérifiez la clé API et les autorisations.",
     "sdk.idError": "Vérifiez l’identifiant de connexion et l’état du terminal.",
-    "demoOnly": "Comptes de démonstration uniquement."
+    "demoOnly": "Comptes de démonstration uniquement.",
+    "localRun": "Exécutez cet exemple en privé avec des variables d’environnement. Seul le statut HTTP s’affiche.",
+    "courseId": "PLXfddtEfWHJc"
   },
   "pt": {
     "title": "Quais cabeçalhos esta requisição exige?",
@@ -69,7 +75,9 @@ const copy = {
     "sdk.read": "Exemplos somente de leitura",
     "sdk.keyError": "Verifique a chave de API e as permissões.",
     "sdk.idError": "Verifique o ID da conexão e o estado do terminal.",
-    "demoOnly": "Apenas contas de demonstração."
+    "demoOnly": "Apenas contas de demonstração.",
+    "localRun": "Execute o exemplo em um ambiente privado com variáveis de ambiente. Ele mostra apenas o status HTTP.",
+    "courseId": "PLJSLCTu9gUKQ"
   },
   "ru": {
     "title": "Какие заголовки нужны для запроса?",
@@ -87,7 +95,9 @@ const copy = {
     "sdk.read": "Примеры чтения данных",
     "sdk.keyError": "Проверьте ключ API и права доступа.",
     "sdk.idError": "Проверьте ID подключения и состояние терминала.",
-    "demoOnly": "Только демосчета."
+    "demoOnly": "Только демосчета.",
+    "localRun": "Запускайте пример в закрытой среде с переменными окружения. Он выводит только код ответа HTTP.",
+    "courseId": "PLWukDaRVhNag"
   },
   "zh": {
     "title": "这个请求需要哪些请求头？",
@@ -105,7 +115,9 @@ const copy = {
     "sdk.read": "只读示例",
     "sdk.keyError": "检查 API 密钥和权限。",
     "sdk.idError": "检查连接 ID 和终端状态。",
-    "demoOnly": "仅支持模拟账户。"
+    "demoOnly": "仅支持模拟账户。",
+    "localRun": "请在私有环境中使用环境变量运行示例。示例只输出 HTTP 状态码。",
+    "courseId": "PLDq97e3Hdmxk"
   },
   "ja": {
     "title": "このリクエストに必要なヘッダーは？",
@@ -123,7 +135,9 @@ const copy = {
     "sdk.read": "読み取り専用の例",
     "sdk.keyError": "API キーと権限を確認してください。",
     "sdk.idError": "接続 ID と端末の状態を確認してください。",
-    "demoOnly": "デモ口座専用です。"
+    "demoOnly": "デモ口座専用です。",
+    "localRun": "非公開の環境で環境変数を設定して実行してください。HTTP ステータスのみが表示されます。",
+    "courseId": "PLTDDGk_ngGEI"
   },
   "ko": {
     "title": "이 요청에는 어떤 헤더가 필요할까요?",
@@ -141,7 +155,9 @@ const copy = {
     "sdk.read": "읽기 전용 예제",
     "sdk.keyError": "API 키와 권한을 확인하세요.",
     "sdk.idError": "연결 ID와 터미널 상태를 확인하세요.",
-    "demoOnly": "데모 계좌만 지원합니다."
+    "demoOnly": "데모 계좌만 지원합니다.",
+    "localRun": "비공개 환경에서 환경 변수를 설정한 후 실행하세요. HTTP 상태 코드만 표시됩니다.",
+    "courseId": "PLEKKgxxJp8YE"
   },
   "ar": {
     "title": "ما الترويسات اللازمة لهذا الطلب؟",
@@ -159,7 +175,9 @@ const copy = {
     "sdk.read": "أمثلة للقراءة فقط",
     "sdk.keyError": "تحقّق من مفتاح API والأذونات.",
     "sdk.idError": "تحقّق من معرّف الاتصال وحالة الطرفية.",
-    "demoOnly": "للحسابات التجريبية فقط."
+    "demoOnly": "للحسابات التجريبية فقط.",
+    "localRun": "شغّل المثال في بيئة خاصة باستخدام متغيرات البيئة. يعرض رمز حالة HTTP فقط.",
+    "courseId": "PLE4ojPVlqRro"
   },
   "hi": {
     "title": "इस अनुरोध के लिए कौन से हेडर चाहिए?",
@@ -177,7 +195,9 @@ const copy = {
     "sdk.read": "केवल पढ़ने के उदाहरण",
     "sdk.keyError": "API कुंजी और अनुमतियाँ जाँचें।",
     "sdk.idError": "कनेक्शन आईडी और टर्मिनल की स्थिति जाँचें।",
-    "demoOnly": "केवल डेमो खाते।"
+    "demoOnly": "केवल डेमो खाते।",
+    "localRun": "निजी परिवेश में एन्वायरनमेंट वेरिएबल सेट करके उदाहरण चलाएँ। यह केवल HTTP स्टेटस कोड दिखाता है।",
+    "courseId": "PLJ1ivPQR7Ca0"
   },
   "bn": {
     "title": "এই অনুরোধের জন্য কোন হেডার দরকার?",
@@ -195,7 +215,9 @@ const copy = {
     "sdk.read": "শুধু পড়ার উদাহরণ",
     "sdk.keyError": "API কী ও অনুমতি যাচাই করুন।",
     "sdk.idError": "সংযোগ আইডি ও টার্মিনালের অবস্থা যাচাই করুন।",
-    "demoOnly": "শুধু ডেমো অ্যাকাউন্টের জন্য।"
+    "demoOnly": "শুধু ডেমো অ্যাকাউন্টের জন্য।",
+    "localRun": "ব্যক্তিগত পরিবেশে এনভায়রনমেন্ট ভেরিয়েবল দিয়ে উদাহরণটি চালান। শুধু HTTP স্ট্যাটাস কোড দেখা যাবে।",
+    "courseId": "PLOureTnmmsY8"
   },
   "ur": {
     "title": "اس درخواست کے لیے کون سے ہیڈر ضروری ہیں؟",
@@ -213,7 +235,9 @@ const copy = {
     "sdk.read": "صرف پڑھنے کی مثالیں",
     "sdk.keyError": "API کلید اور اجازتیں چیک کریں۔",
     "sdk.idError": "کنکشن آئی ڈی اور ٹرمینل کی حالت چیک کریں۔",
-    "demoOnly": "صرف ڈیمو اکاؤنٹس کے لیے۔"
+    "demoOnly": "صرف ڈیمو اکاؤنٹس کے لیے۔",
+    "localRun": "نجی ماحول میں انوائرنمنٹ ویری ایبلز کے ساتھ مثال چلائیں۔ صرف HTTP اسٹیٹس کوڈ نظر آئے گا۔",
+    "courseId": "PLKnN41GytnCI"
   },
   "id": {
     "title": "Header apa saja yang diperlukan?",
@@ -231,7 +255,9 @@ const copy = {
     "sdk.read": "Contoh hanya baca",
     "sdk.keyError": "Periksa kunci API dan izin.",
     "sdk.idError": "Periksa ID koneksi dan status terminal.",
-    "demoOnly": "Hanya untuk akun demo."
+    "demoOnly": "Hanya untuk akun demo.",
+    "localRun": "Jalankan secara privat dengan variabel lingkungan. Contoh ini hanya menampilkan status HTTP.",
+    "courseId": "PLECWnLXt0jG4"
   },
   "vi": {
     "title": "Yêu cầu này cần những tiêu đề HTTP nào?",
@@ -249,7 +275,9 @@ const copy = {
     "sdk.read": "Ví dụ chỉ đọc",
     "sdk.keyError": "Kiểm tra khóa API và quyền.",
     "sdk.idError": "Kiểm tra ID kết nối và trạng thái thiết bị đầu cuối.",
-    "demoOnly": "Chỉ hỗ trợ tài khoản demo."
+    "demoOnly": "Chỉ hỗ trợ tài khoản demo.",
+    "localRun": "Chạy trong môi trường riêng với biến môi trường. Ví dụ chỉ in mã trạng thái HTTP.",
+    "courseId": "PLGz3kZ-y5A_0"
   },
   "th": {
     "title": "คำขอนี้ต้องใช้ส่วนหัวใดบ้าง",
@@ -267,7 +295,9 @@ const copy = {
     "sdk.read": "ตัวอย่างแบบอ่านอย่างเดียว",
     "sdk.keyError": "ตรวจสอบคีย์ API และสิทธิ์",
     "sdk.idError": "ตรวจสอบ ID การเชื่อมต่อและสถานะเทอร์มินัล",
-    "demoOnly": "สำหรับบัญชีทดลองเท่านั้น"
+    "demoOnly": "สำหรับบัญชีทดลองเท่านั้น",
+    "localRun": "เรียกใช้ในสภาพแวดล้อมส่วนตัวโดยใช้ตัวแปรสภาพแวดล้อม ตัวอย่างจะแสดงเฉพาะรหัสสถานะ HTTP",
+    "courseId": "PLMVGbufAHZVk"
   },
   "tr": {
     "title": "Bu istek hangi başlıkları gerektiriyor?",
@@ -285,6 +315,8 @@ const copy = {
     "sdk.read": "Salt okunur örnekler",
     "sdk.keyError": "API anahtarını ve izinleri kontrol edin.",
     "sdk.idError": "Bağlantı kimliğini ve terminal durumunu kontrol edin.",
-    "demoOnly": "Yalnızca demo hesapları."
+    "demoOnly": "Yalnızca demo hesapları.",
+    "localRun": "Örneği ortam değişkenleriyle özel bir ortamda çalıştırın. Yalnızca HTTP durum kodunu gösterir.",
+    "courseId": "PLLuoC6PwBi9U"
   }
 };
