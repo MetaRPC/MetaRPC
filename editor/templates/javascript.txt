@@ -1,0 +1,11 @@
+// Node.js 18+ · save as .mjs
+const headers = { @key: process.env.MRPC_API_KEY };
+@id headers.id = process.env.MRPC_TERMINAL_ID;
+if (Object.values(headers).some(value => !value?.trim())) {
+  throw Error("Missing MetaRPC variable");
+}
+const result = await fetch("@url", {
+  headers, redirect: "manual", signal: AbortSignal.timeout(15000)
+});
+console.log(result.status);
+await result.body?.cancel();

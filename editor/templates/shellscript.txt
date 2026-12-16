@@ -1,0 +1,14 @@
+# Bash · cURL 7.55+
+(
+  set +x
+  set -eu
+  check() {
+    [[ "$1" =~ [^[:space:]] && "$1" != *$'\r'* && "$1" != *$'\n'* ]] || exit 1
+  }
+  check "${MRPC_API_KEY:?}"
+@id   check "${MRPC_TERMINAL_ID:?}"
+  {
+    printf '@key: %s\n' "$MRPC_API_KEY"
+@id     printf 'id: %s\n' "$MRPC_TERMINAL_ID"
+  } | curl -q --max-time 15 -sS -H @- -o /dev/null -w '%{http_code}\n' '@url'
+)

@@ -1,0 +1,36 @@
+// C++17 · link with libcurl
+#include <curl/curl.h>
+#include <cstdlib>
+#include <iostream>
+#include <string>
+
+size_t discard(char*, size_t n, size_t count, void*) { return n * count; }
+
+bool add(curl_slist*& headers, const char* field, const char* variable) {
+    auto value = std::getenv(variable);
+    if (!value || std::string(value).find_first_not_of(" \t") == std::string::npos ||
+        std::string(value).find_first_of("\r\n") != std::string::npos) return false;
+    auto next = curl_slist_append(headers, (std::string(field) + ": " + value).c_str());
+    if (!next) return false;
+    headers = next;
+    return true;
+}
+
+int main() {
+    curl_slist* headers = nullptr;
+    if (!add(headers, "@key", "MRPC_API_KEY")) return 1;
+@id     if (!add(headers, "id", "MRPC_TERMINAL_ID")) { curl_slist_free_all(headers); return 1; }
+    auto c = curl_easy_init();
+    if (!c) { curl_slist_free_all(headers); return 1; }
+    curl_easy_setopt(c, CURLOPT_URL, "@url");
+    curl_easy_setopt(c, CURLOPT_HTTPHEADER, headers);
+    curl_easy_setopt(c, CURLOPT_TIMEOUT, 15L);
+    curl_easy_setopt(c, CURLOPT_WRITEFUNCTION, discard);
+    auto rc = curl_easy_perform(c);
+    long status = 0;
+    if (rc == CURLE_OK && curl_easy_getinfo(c, CURLINFO_RESPONSE_CODE, &status) == CURLE_OK)
+        std::cout << status << std::endl;
+    curl_easy_cleanup(c);
+    curl_slist_free_all(headers);
+    return status > 0 ? 0 : 1;
+}

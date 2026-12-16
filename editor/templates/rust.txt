@@ -1,0 +1,18 @@
+// cargo add reqwest@0.13 --no-default-features --features blocking,native-tls
+use std::{env, time::Duration};
+
+fn required(name: &str) -> String {
+    env::var(name).ok().filter(|v| !v.trim().is_empty()).expect(name)
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let client = reqwest::blocking::Client::builder()
+        .redirect(reqwest::redirect::Policy::none())
+        .timeout(Duration::from_secs(15)).build()?;
+    let result = client.get("@url")
+        .header("@key", required("MRPC_API_KEY"))
+@id         .header("id", required("MRPC_TERMINAL_ID"))
+        .send()?;
+    println!("{}", result.status().as_u16());
+    Ok(())
+}

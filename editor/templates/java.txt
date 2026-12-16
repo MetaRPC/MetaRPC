@@ -1,0 +1,22 @@
+// JDK 11+ · CheckAccess.java
+import java.net.URI;
+import java.net.http.*;
+import java.time.Duration;
+
+class CheckAccess {
+    static String required(String name) {
+        String value = System.getenv(name);
+        if (value == null || value.isBlank()) throw new IllegalStateException(name);
+        return value;
+    }
+
+    public static void main(String[] args) throws Exception {
+        var request = HttpRequest.newBuilder(URI.create("@url"))
+            .timeout(Duration.ofSeconds(15))
+            .header("@key", required("MRPC_API_KEY"))
+@id             .header("id", required("MRPC_TERMINAL_ID"))
+            .GET().build();
+        var result = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.discarding());
+        System.out.println(result.statusCode());
+    }
+}

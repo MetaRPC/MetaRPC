@@ -15,6 +15,10 @@ This is the official MetaRPC developer account. We provide APIs, SDKs and softwa
 | **Check a broker server** — compare latency from Germany and Singapore | [Check broker latency](https://mrpc.pro/broker-ping?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=profile_en) |
 | **Compare six APIs without credentials** | [Open the Postman, Bruno and IDE checks in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/api-clients) |
 
+## Test API access in VS Code
+
+[Download 54 read-only snippets](https://github.com/MetaRPC/MetaRPC/tree/main/editor) for MT4, MT5, Trade Copier, cTrader, TradeLocker and Cloud EA. Type `mrpc-mt5` or `mrpc-copier` in an empty file. The examples print the HTTP status and leave account data out of the console. Setup guides are available in 16 languages.
+
 ## Is your MT4 or MT5 quote stale?
 
 [Run the five-quote check in your browser](https://github.com/MetaRPC/MetaRPC/tree/main/quote-check). Compare the same inputs in C#, Rust, C++, Go, Java, Python, JavaScript and Ruby, or run PowerShell locally. Change a timestamp to see when a valid spread becomes stale. No account or API key is needed. The exercise is available in 16 languages.

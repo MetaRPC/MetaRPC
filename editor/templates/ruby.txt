@@ -1,0 +1,13 @@
+require "net/http"
+
+uri = URI("@url")
+request = Net::HTTP::Get.new(uri)
+def required(name)
+  ENV.fetch(name).tap { |s| abort(name) if s.strip.empty? }
+end
+request["@key"] = required("MRPC_API_KEY")
+@id request["id"] = required("MRPC_TERMINAL_ID")
+Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https",
+                open_timeout: 15, read_timeout: 15) do |http|
+  http.request(request) { |response| puts response.code }
+end

@@ -1,0 +1,13 @@
+using System;
+using System.Net.Http;
+
+using var http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false });
+http.Timeout = TimeSpan.FromSeconds(15);
+using var request = new HttpRequestMessage(HttpMethod.Get, "@url");
+static string Required(string name) =>
+    Environment.GetEnvironmentVariable(name) is string s && !string.IsNullOrWhiteSpace(s)
+        ? s : throw new InvalidOperationException(name);
+request.Headers.Add("@key", Required("MRPC_API_KEY"));
+@id request.Headers.Add("id", Required("MRPC_TERMINAL_ID"));
+using var result = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead);
+Console.WriteLine((int)result.StatusCode);
