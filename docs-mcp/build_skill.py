@@ -44,11 +44,13 @@ def directory():
     yield ""
     yield "cTrader and TradeLocker are demo-only in this catalog. Cloud EA has a [setup guide](https://mrpc.pro/start/ea) and no standalone SDK listed here."
     yield ""
+    yield "MT4 links open the matching installation instructions. For an MT4 REST sample select MT4 in the request panel and check the host before copying the code."
+    yield ""
     yield "For a localized example replace only the value of `lang` with one of these codes."
     yield ""
     yield " · ".join(f"{info['language']} `{k}`" for k, info in LANG.items())
     yield ""
-    yield "| Product | Client | Example or directory | SDK |"
+    yield "| Product | Client | Getting started | SDK |"
     yield "| --- | --- | --- | --- |"
     for product, clients in SDKS.items():
         for key in clients:
@@ -57,10 +59,12 @@ def directory():
             if product in ("ct", "tl"):
                 path = "api?lang=en#sdk-directory"
                 label = "Directory"
+            elif product == "mt4":
+                path = f"sdks/{key}?lang=en&platform=mt4#mt4"
+                label = "Install MT4"
             else:
-                params = "&platform=mt4" if product == "mt4" else ""
                 fragment = "copier" if product == "copy" else "request"
-                path = f"sdks/{key}?lang=en{params}#{fragment}"
+                path = f"sdks/{key}?lang=en#{fragment}"
                 label = "Example"
             links = f"[Source]({item['source']}) · [Docs]({item['docs']})"
             yield f"| {NAMES[product]} | {name} | [{label}](https://mrpc.pro/{path}) | {links} |"
