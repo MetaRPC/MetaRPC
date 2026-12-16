@@ -2,6 +2,8 @@
 
 A master order of 0.10 lots produces a request for 0.05 lots when the follower has half the balance, both contracts match and the balance multiplier is one. A follower minimum of 0.10 rejects that size in this check. Try changing the minimum, the lot step and the contract sizes separately.
 
+[Practice eight troubleshooting questions in 16 languages](review/README.md). Reveal each answer on GitHub or download an offline Anki deck. Compare the master volume, the follower request and the actual fill.
+
 ## Check 12 symbols in Excel
 
 [Download the free workbook](https://github.com/MetaRPC/MetaRPC/raw/refs/heads/main/copier-lab/mt4-mt5-copier-lots.xlsx). Choose the tab in your language. The tabs are independent. Edit the yellow cells in columns B through G. In column H you’ll see the requested lots. Column I shows the first volume rule that fails.

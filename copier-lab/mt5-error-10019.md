@@ -4,6 +4,8 @@ A 0.01-lot master trade led to a **100-lot request** on the follower in this del
 
 [English](#en) · [Español](#es) · [Português](#pt) · [Français](#fr) · [Русский](#ru) · [中文](#zh) · [日本語](#ja) · [한국어](#ko) · [العربية](#ar) · [हिन्दी](#hi) · [Bahasa Indonesia](#id) · [Türkçe](#tr) · [Tiếng Việt](#vi) · [ไทย](#th) · [বাংলা](#bn) · [اردو](#ur)
 
+[Test yourself on the rejection and the copied close](review/README.md). Open the questions in your language or import the offline Anki deck. Each answer has the relevant recording time.
+
 ## Read the evidence in order
 
 | Check | What the recording shows | What to verify in your integration |
