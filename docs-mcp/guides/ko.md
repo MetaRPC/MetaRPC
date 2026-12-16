@@ -4,6 +4,19 @@
 
 이 도구는 로컬 문서만 읽습니다. 계정에 로그인하거나 주문을 전송할 수 없습니다. 키나 비밀번호를 입력하지 마세요.
 
+## VS Code용 MetaTrader 문서 MCP 서버
+
+[VS Code · `servers`](../README.md#vs-code) · [`mcpServers`](../README.md#connect-an-mcp-client) · [`client_config.py`](../client_config.py)
+
+> MT4와 MT5의 시세 조회 메서드를 비교해 주세요. 각각 어떤 헤더가 필요한가요? 요청을 보내지 말고 경로만 보여 주세요.
+
+| MetaTrader | `lookup_method` | HTTP | Auth |
+| --- | --- | --- | --- |
+| MT4 | `Quote` | `GET /Quote` | `APIKey` + `id` |
+| MT5 | `SymbolInfoTick` | `GET /SymbolInfoTick` | `APIKey` + `id` |
+
+[**MT5 콘솔 동영상 가이드**](https://mrpc.pro/tutorials/console/workflow?lang=ko&utm_source=github&utm_medium=referral&utm_campaign=mcp_quote_lookup&utm_content=vscode_ko) · [MT4](https://mrpc.pro/openapi/mt4.json) · [MT5](https://mrpc.pro/openapi/mt5.json)
+
 ## AccountSummary · MT4 / MT5
 
 > MT4와 MT5의 AccountSummary 요청 헤더를 비교해 주세요. 어떤 필드가 터미널을 식별하나요?

@@ -45,6 +45,30 @@ python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
+### VS Code
+
+To compare quote endpoints in a chat, start with the local MetaTrader documentation MCP server. Ask it to look up `Quote` for `mt4` and `SymbolInfoTick` for `mt5`. Expect `GET /Quote` and `GET /SymbolInfoTick` with `APIKey` and `id` in both authentication definitions. The result describes the APIs. It contains no market prices.
+
+From `docs-mcp`, choose the command for your system after installing the dependencies above. [client_config.py](client_config.py) prints JSON to review. It does not edit your settings, start a process or request an API key. Keep the output private because it contains your local paths.
+
+**Windows PowerShell**
+
+```powershell
+.\.venv\Scripts\python.exe -I client_config.py vscode
+```
+
+**macOS and Linux**
+
+```sh
+.venv/bin/python -I client_config.py vscode
+```
+
+For the [VS Code configuration format](https://code.visualstudio.com/docs/agents/reference/mcp-configuration), merge just the `metarpc-docs` entry under `servers` in your local `.vscode/mcp.json`. Preserve other entries and keep machine-specific paths out of version control. If the destination uses `mcpServers` instead, replace `vscode` with `portable` in the command. Do not mix the two formats. In a remote workspace, run the command on the machine that starts the server.
+
+Review the paths and the server source before allowing it to start. Confirm that `lookup_method` and `sdk_guide` appear. For a terminal-only check, run `test_client_config.py` with the same virtual environment's Python, without `-I`. If a folder moves, generate the paths again.
+
+### Portable example
+
 For clients with an `mcpServers` configuration, replace both absolute paths below. On Windows, use forward slashes and the `.venv/Scripts/python.exe` interpreter. Keep the two JSON data files and `languages.json` beside `lookup.py`.
 
 ```json

@@ -4,6 +4,19 @@
 
 یہ ٹول دستاویزات کی مقامی نقل پڑھتا ہے۔ یہ اکاؤنٹ میں لاگ ان یا ٹریڈ نہیں کر سکتا۔ کبھی بھی کلید یا پاس ورڈ درج نہ کریں۔
 
+## VS Code میں MetaTrader کی دستاویزات کے لیے MCP سرور
+
+[VS Code · `servers`](../README.md#vs-code) · [`mcpServers`](../README.md#connect-an-mcp-client) · [`client_config.py`](../client_config.py)
+
+> MT4 اور MT5 میں قیمت معلوم کرنے کے طریقوں کا موازنہ کریں۔ ہر طریقے کے لیے کون سے ہیڈر درکار ہیں؟ درخواست بھیجے بغیر راستے دکھائیں۔
+
+| MetaTrader | `lookup_method` | HTTP | Auth |
+| --- | --- | --- | --- |
+| MT4 | `Quote` | `GET /Quote` | `APIKey` + `id` |
+| MT5 | `SymbolInfoTick` | `GET /SymbolInfoTick` | `APIKey` + `id` |
+
+[**MT5 کنسول کی ویڈیو گائیڈ**](https://mrpc.pro/tutorials/console/workflow?lang=ur&utm_source=github&utm_medium=referral&utm_campaign=mcp_quote_lookup&utm_content=vscode_ur) · [MT4](https://mrpc.pro/openapi/mt4.json) · [MT5](https://mrpc.pro/openapi/mt5.json)
+
 ## AccountSummary · MT4 / MT5
 
 > MT4 اور MT5 میں AccountSummary کی درخواست کے ہیڈرز کا موازنہ کریں۔ کون سا فیلڈ ٹرمینل کی شناخت کرتا ہے؟

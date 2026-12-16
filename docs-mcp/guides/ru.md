@@ -4,6 +4,19 @@
 
 Инструмент читает локальную копию документации. Он не подключается к счетам и не совершает сделки. Никогда не вводите ключи и пароли.
 
+## MCP-сервер для работы с документацией MetaTrader в VS Code
+
+[VS Code · `servers`](../README.md#vs-code) · [`mcpServers`](../README.md#connect-an-mcp-client) · [`client_config.py`](../client_config.py)
+
+> Сравни методы получения котировок в MT4 и MT5. Какие заголовки нужны для каждого из них? Покажи пути без отправки запросов.
+
+| MetaTrader | `lookup_method` | HTTP | Auth |
+| --- | --- | --- | --- |
+| MT4 | `Quote` | `GET /Quote` | `APIKey` + `id` |
+| MT5 | `SymbolInfoTick` | `GET /SymbolInfoTick` | `APIKey` + `id` |
+
+[**Видео о работе с консолью MT5**](https://mrpc.pro/tutorials/console/workflow?lang=ru&utm_source=github&utm_medium=referral&utm_campaign=mcp_quote_lookup&utm_content=vscode_ru) · [MT4](https://mrpc.pro/openapi/mt4.json) · [MT5](https://mrpc.pro/openapi/mt5.json)
+
 ## AccountSummary · MT4 / MT5
 
 > Сравни заголовки запроса AccountSummary для MT4 и MT5. Какое поле указывает на конкретный терминал?

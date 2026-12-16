@@ -4,6 +4,19 @@
 
 এই টুলটি ডকুমেন্টেশনের স্থানীয় কপি পড়ে। এটি অ্যাকাউন্টে লগইন বা ট্রেড করতে পারে না। কখনো কী বা পাসওয়ার্ড লিখবেন না।
 
+## VS Code-এ MetaTrader নথির জন্য MCP সার্ভার
+
+[VS Code · `servers`](../README.md#vs-code) · [`mcpServers`](../README.md#connect-an-mcp-client) · [`client_config.py`](../client_config.py)
+
+> MT4 ও MT5-এ দাম জানার পদ্ধতি দুটির তুলনা করুন। কোনটির জন্য কোন হেডার দরকার? অনুরোধ না পাঠিয়ে পাথ দেখান।
+
+| MetaTrader | `lookup_method` | HTTP | Auth |
+| --- | --- | --- | --- |
+| MT4 | `Quote` | `GET /Quote` | `APIKey` + `id` |
+| MT5 | `SymbolInfoTick` | `GET /SymbolInfoTick` | `APIKey` + `id` |
+
+[**MT5 কনসোলের ভিডিও নির্দেশিকা**](https://mrpc.pro/tutorials/console/workflow?lang=bn&utm_source=github&utm_medium=referral&utm_campaign=mcp_quote_lookup&utm_content=vscode_bn) · [MT4](https://mrpc.pro/openapi/mt4.json) · [MT5](https://mrpc.pro/openapi/mt5.json)
+
 ## AccountSummary · MT4 / MT5
 
 > MT4 ও MT5 এর AccountSummary অনুরোধের হেডার তুলনা করুন। কোন ফিল্ডটি টার্মিনাল শনাক্ত করে?

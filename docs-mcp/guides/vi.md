@@ -4,6 +4,19 @@
 
 Công cụ đọc bản sao tài liệu trên máy. Công cụ không thể đăng nhập hay đặt lệnh. Không nhập khóa hoặc mật khẩu.
 
+## Máy chủ MCP tra cứu tài liệu MetaTrader trong VS Code
+
+[VS Code · `servers`](../README.md#vs-code) · [`mcpServers`](../README.md#connect-an-mcp-client) · [`client_config.py`](../client_config.py)
+
+> So sánh các phương thức lấy báo giá của MT4 và MT5. Mỗi phương thức cần những tiêu đề HTTP nào? Hiển thị đường dẫn mà không gửi yêu cầu.
+
+| MetaTrader | `lookup_method` | HTTP | Auth |
+| --- | --- | --- | --- |
+| MT4 | `Quote` | `GET /Quote` | `APIKey` + `id` |
+| MT5 | `SymbolInfoTick` | `GET /SymbolInfoTick` | `APIKey` + `id` |
+
+[**Video hướng dẫn dùng bảng điều khiển MT5**](https://mrpc.pro/tutorials/console/workflow?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=mcp_quote_lookup&utm_content=vscode_vi) · [MT4](https://mrpc.pro/openapi/mt4.json) · [MT5](https://mrpc.pro/openapi/mt5.json)
+
 ## AccountSummary · MT4 / MT5
 
 > So sánh các tiêu đề yêu cầu AccountSummary của MT4 và MT5. Trường nào xác định thiết bị đầu cuối?

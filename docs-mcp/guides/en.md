@@ -4,6 +4,19 @@
 
 This tool reads a local copy of the documentation. It cannot sign in or trade. Never enter a key or password.
 
+## MetaTrader MCP server for VS Code
+
+[VS Code · `servers`](../README.md#vs-code) · [`mcpServers`](../README.md#connect-an-mcp-client) · [`client_config.py`](../client_config.py)
+
+> Compare the MT4 and MT5 quote methods. Which headers does each one use? Show the paths without sending a request.
+
+| MetaTrader | `lookup_method` | HTTP | Auth |
+| --- | --- | --- | --- |
+| MT4 | `Quote` | `GET /Quote` | `APIKey` + `id` |
+| MT5 | `SymbolInfoTick` | `GET /SymbolInfoTick` | `APIKey` + `id` |
+
+[**MT5 console walkthrough**](https://mrpc.pro/tutorials/console/workflow?lang=en&utm_source=github&utm_medium=referral&utm_campaign=mcp_quote_lookup&utm_content=vscode_en) · [MT4](https://mrpc.pro/openapi/mt4.json) · [MT5](https://mrpc.pro/openapi/mt5.json)
+
 ## AccountSummary · MT4 / MT5
 
 > Compare the headers for AccountSummary on MT4 and MT5. Which input identifies the terminal?

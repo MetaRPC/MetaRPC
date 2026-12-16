@@ -4,6 +4,19 @@
 
 Alat ini membaca salinan dokumentasi lokal. Alat ini tidak dapat masuk ke akun atau mengirim order. Jangan masukkan kunci atau kata sandi.
 
+## Server MCP dokumentasi MetaTrader untuk VS Code
+
+[VS Code · `servers`](../README.md#vs-code) · [`mcpServers`](../README.md#connect-an-mcp-client) · [`client_config.py`](../client_config.py)
+
+> Bandingkan metode untuk melihat harga di MT4 dan MT5. Header apa yang diperlukan masing-masing metode? Tampilkan jalurnya tanpa mengirim permintaan.
+
+| MetaTrader | `lookup_method` | HTTP | Auth |
+| --- | --- | --- | --- |
+| MT4 | `Quote` | `GET /Quote` | `APIKey` + `id` |
+| MT5 | `SymbolInfoTick` | `GET /SymbolInfoTick` | `APIKey` + `id` |
+
+[**Panduan konsol MT5**](https://mrpc.pro/tutorials/console/workflow?lang=id&utm_source=github&utm_medium=referral&utm_campaign=mcp_quote_lookup&utm_content=vscode_id) · [MT4](https://mrpc.pro/openapi/mt4.json) · [MT5](https://mrpc.pro/openapi/mt5.json)
+
 ## AccountSummary · MT4 / MT5
 
 > Bandingkan header permintaan AccountSummary di MT4 dan MT5. Kolom mana yang mengidentifikasi terminal?

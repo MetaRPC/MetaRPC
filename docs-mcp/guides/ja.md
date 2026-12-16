@@ -4,6 +4,19 @@
 
 このツールはローカルの資料を参照します。口座へのログインや注文はできません。キーやパスワードを入力しないでください。
 
+## VS Code で使う MetaTrader ドキュメントの MCP サーバー
+
+[VS Code · `servers`](../README.md#vs-code) · [`mcpServers`](../README.md#connect-an-mcp-client) · [`client_config.py`](../client_config.py)
+
+> MT4 と MT5 の価格取得メソッドを比較してください。それぞれに必要なヘッダーは何ですか。リクエストは送信せずにパスを示してください。
+
+| MetaTrader | `lookup_method` | HTTP | Auth |
+| --- | --- | --- | --- |
+| MT4 | `Quote` | `GET /Quote` | `APIKey` + `id` |
+| MT5 | `SymbolInfoTick` | `GET /SymbolInfoTick` | `APIKey` + `id` |
+
+[**MT5 コンソールの動画ガイド**](https://mrpc.pro/tutorials/console/workflow?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=mcp_quote_lookup&utm_content=vscode_ja) · [MT4](https://mrpc.pro/openapi/mt4.json) · [MT5](https://mrpc.pro/openapi/mt5.json)
+
 ## AccountSummary · MT4 / MT5
 
 > MT4 と MT5 の AccountSummary のリクエストヘッダーを比較し、端末を識別する項目を教えてください。

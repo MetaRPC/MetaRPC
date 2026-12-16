@@ -4,6 +4,19 @@
 
 यह टूल दस्तावेज़ों की स्थानीय कॉपी पढ़ता है। यह खाते में लॉग इन या ट्रेड नहीं कर सकता। कभी भी कुंजी या पासवर्ड न डालें।
 
+## VS Code में MetaTrader दस्तावेज़ों के लिए MCP सर्वर
+
+[VS Code · `servers`](../README.md#vs-code) · [`mcpServers`](../README.md#connect-an-mcp-client) · [`client_config.py`](../client_config.py)
+
+> MT4 और MT5 में भाव पाने के तरीकों की तुलना करें। हर तरीके में कौन से हेडर चाहिए? अनुरोध भेजे बिना पाथ दिखाएँ।
+
+| MetaTrader | `lookup_method` | HTTP | Auth |
+| --- | --- | --- | --- |
+| MT4 | `Quote` | `GET /Quote` | `APIKey` + `id` |
+| MT5 | `SymbolInfoTick` | `GET /SymbolInfoTick` | `APIKey` + `id` |
+
+[**MT5 कंसोल का वीडियो**](https://mrpc.pro/tutorials/console/workflow?lang=hi&utm_source=github&utm_medium=referral&utm_campaign=mcp_quote_lookup&utm_content=vscode_hi) · [MT4](https://mrpc.pro/openapi/mt4.json) · [MT5](https://mrpc.pro/openapi/mt5.json)
+
 ## AccountSummary · MT4 / MT5
 
 > MT4 और MT5 में AccountSummary के अनुरोध हेडर की तुलना करें। कौन सा फ़ील्ड टर्मिनल की पहचान करता है?

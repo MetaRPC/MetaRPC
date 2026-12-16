@@ -4,6 +4,19 @@
 
 Bu araç belgelerin yerel kopyasını okur. Hesaba giriş yapamaz ve emir gönderemez. Anahtar veya parola girmeyin.
 
+## VS Code için MetaTrader belge sunucusu (MCP)
+
+[VS Code · `servers`](../README.md#vs-code) · [`mcpServers`](../README.md#connect-an-mcp-client) · [`client_config.py`](../client_config.py)
+
+> MT4 ve MT5 fiyat sorgulama yöntemlerini karşılaştır. Her biri hangi başlıkları kullanıyor? İstek göndermeden yolları göster.
+
+| MetaTrader | `lookup_method` | HTTP | Auth |
+| --- | --- | --- | --- |
+| MT4 | `Quote` | `GET /Quote` | `APIKey` + `id` |
+| MT5 | `SymbolInfoTick` | `GET /SymbolInfoTick` | `APIKey` + `id` |
+
+[**MT5 konsol kılavuzu**](https://mrpc.pro/tutorials/console/workflow?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=mcp_quote_lookup&utm_content=vscode_tr) · [MT4](https://mrpc.pro/openapi/mt4.json) · [MT5](https://mrpc.pro/openapi/mt5.json)
+
 ## AccountSummary · MT4 / MT5
 
 > MT4 ve MT5 için AccountSummary istek başlıklarını karşılaştır. Terminali hangi alan tanımlar?

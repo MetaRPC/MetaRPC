@@ -4,6 +4,19 @@
 
 La herramienta lee una copia local de la documentación. No inicia sesión ni realiza operaciones. No introduzcas claves ni contraseñas.
 
+## Servidor MCP de MetaTrader para VS Code
+
+[VS Code · `servers`](../README.md#vs-code) · [`mcpServers`](../README.md#connect-an-mcp-client) · [`client_config.py`](../client_config.py)
+
+> Compara los métodos de cotización de MT4 y MT5. ¿Qué cabeceras usa cada uno? Muestra las rutas sin enviar solicitudes.
+
+| MetaTrader | `lookup_method` | HTTP | Auth |
+| --- | --- | --- | --- |
+| MT4 | `Quote` | `GET /Quote` | `APIKey` + `id` |
+| MT5 | `SymbolInfoTick` | `GET /SymbolInfoTick` | `APIKey` + `id` |
+
+[**Guía de la consola MT5**](https://mrpc.pro/tutorials/console/workflow?lang=es&utm_source=github&utm_medium=referral&utm_campaign=mcp_quote_lookup&utm_content=vscode_es) · [MT4](https://mrpc.pro/openapi/mt4.json) · [MT5](https://mrpc.pro/openapi/mt5.json)
+
 ## AccountSummary · MT4 / MT5
 
 > Compara las cabeceras de AccountSummary en MT4 y MT5. ¿Qué campo identifica el terminal?

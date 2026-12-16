@@ -4,6 +4,19 @@
 
 تقرأ الأداة نسخة محلية من الوثائق. لا يمكنها تسجيل الدخول أو تنفيذ الصفقات. لا تُدخل أي مفتاح أو كلمة مرور.
 
+## خادم MCP لوثائق MetaTrader في VS Code
+
+[VS Code · `servers`](../README.md#vs-code) · [`mcpServers`](../README.md#connect-an-mcp-client) · [`client_config.py`](../client_config.py)
+
+> قارن بين طريقتي جلب الأسعار في MT4 وMT5. ما ترويسات كل منهما؟ اعرض المسارين دون إرسال أي طلب.
+
+| MetaTrader | `lookup_method` | HTTP | Auth |
+| --- | --- | --- | --- |
+| MT4 | `Quote` | `GET /Quote` | `APIKey` + `id` |
+| MT5 | `SymbolInfoTick` | `GET /SymbolInfoTick` | `APIKey` + `id` |
+
+[**دليل فيديو لوحدة تحكم MT5**](https://mrpc.pro/tutorials/console/workflow?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=mcp_quote_lookup&utm_content=vscode_ar) · [MT4](https://mrpc.pro/openapi/mt4.json) · [MT5](https://mrpc.pro/openapi/mt5.json)
+
 ## AccountSummary · MT4 / MT5
 
 > قارن بين ترويسات طلب AccountSummary في MT4 وMT5. أي حقل يحدد المنصة المتصلة؟

@@ -4,6 +4,19 @@
 
 此工具仅读取本地文档，无法登录账户或下单。请勿输入密钥或密码。
 
+## 在 VS Code 中使用 MetaTrader 文档 MCP 服务器
+
+[VS Code · `servers`](../README.md#vs-code) · [`mcpServers`](../README.md#connect-an-mcp-client) · [`client_config.py`](../client_config.py)
+
+> 比较 MT4 和 MT5 的报价接口。各自需要哪些请求头？只列出路径，不要发送请求。
+
+| MetaTrader | `lookup_method` | HTTP | Auth |
+| --- | --- | --- | --- |
+| MT4 | `Quote` | `GET /Quote` | `APIKey` + `id` |
+| MT5 | `SymbolInfoTick` | `GET /SymbolInfoTick` | `APIKey` + `id` |
+
+[**MT5 控制台视频教程**](https://mrpc.pro/tutorials/console/workflow?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=mcp_quote_lookup&utm_content=vscode_zh) · [MT4](https://mrpc.pro/openapi/mt4.json) · [MT5](https://mrpc.pro/openapi/mt5.json)
+
 ## AccountSummary · MT4 / MT5
 
 > 比较 MT4 和 MT5 的 AccountSummary 请求头。哪个字段用于标识终端？

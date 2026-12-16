@@ -4,6 +4,19 @@
 
 เครื่องมือนี้อ่านสำเนาเอกสารในเครื่องเท่านั้น ไม่สามารถเข้าสู่บัญชีหรือส่งคำสั่งซื้อขายได้ ห้ามป้อนคีย์หรือรหัสผ่าน
 
+## เซิร์ฟเวอร์ MCP สำหรับเอกสาร MetaTrader ใน VS Code
+
+[VS Code · `servers`](../README.md#vs-code) · [`mcpServers`](../README.md#connect-an-mcp-client) · [`client_config.py`](../client_config.py)
+
+> เปรียบเทียบวิธีเรียกดูราคาของ MT4 และ MT5 แต่ละวิธีต้องใช้ส่วนหัวใดบ้าง แสดงเส้นทางโดยไม่ส่งคำขอ
+
+| MetaTrader | `lookup_method` | HTTP | Auth |
+| --- | --- | --- | --- |
+| MT4 | `Quote` | `GET /Quote` | `APIKey` + `id` |
+| MT5 | `SymbolInfoTick` | `GET /SymbolInfoTick` | `APIKey` + `id` |
+
+[**วิดีโอแนะนำคอนโซล MT5**](https://mrpc.pro/tutorials/console/workflow?lang=th&utm_source=github&utm_medium=referral&utm_campaign=mcp_quote_lookup&utm_content=vscode_th) · [MT4](https://mrpc.pro/openapi/mt4.json) · [MT5](https://mrpc.pro/openapi/mt5.json)
+
 ## AccountSummary · MT4 / MT5
 
 > เปรียบเทียบส่วนหัวของคำขอ AccountSummary ใน MT4 และ MT5 ฟิลด์ใดใช้ระบุเทอร์มินัล
