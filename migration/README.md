@@ -11,6 +11,16 @@ Your MT5 terminal shows two positions. Your ported dashboard shows zero. Start w
 
 Returning an empty list for every missing field can hide a migration bug. The example uses an empty pending-order list and two sample positions. It reports **0** pending orders, **2** positions and **unknown** for the missing MT4 field. Check the error field and validate each item before processing real responses.
 
+## Compare the JSON side by side
+
+[Open in StackBlitz](https://stackblitz.com/github/MetaRPC/MetaRPC/tree/main/migration/web?file=index.html) or [download index.html](https://github.com/MetaRPC/MetaRPC/raw/refs/heads/main/migration/web/index.html) and open it locally in a browser. Each sample contains only the fields needed to compare the lists. The empty objects stand for list items and omit the individual order details.
+
+1. Select **Positions**. MT5 returns two entries in `positionInfos`. The zero next to `openedOrders` only describes pending orders.
+2. Select **Pending orders**. The counts switch to one pending order and zero positions.
+3. Switch from **Empty array** to **Missing field**. The count changes from zero to unknown. Check the API error and the response schema before displaying a position count.
+
+The standalone file works offline. The browser sends no API requests. Each SDK link opens the matching installation guide on mrpc.pro, with the selected language and product. For the editable version, run `node server.cjs` from [web](web) and open [the local page](http://127.0.0.1:3000/). StackBlitz hosts its own editor and requires an internet connection.
+
 ## Choose a language
 
 Read the saved results on GitHub, download a notebook for local Jupyter, or open a copy in Google Colab. The cells use built-in Python types only. They never connect to MetaRPC, require credentials or install a package.

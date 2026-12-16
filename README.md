@@ -32,6 +32,8 @@ This is the official MetaRPC developer account. We provide APIs, SDKs and softwa
 
 ## Moving a quote reader from MT4 to MT5?
 
+**Why does MT5 show zero pending orders with two positions open?** [Try four cases in StackBlitz](https://stackblitz.com/github/MetaRPC/MetaRPC/tree/main/migration/web?file=index.html) or [download the standalone HTML](https://github.com/MetaRPC/MetaRPC/raw/refs/heads/main/migration/web/index.html). Choose any of 16 languages and switch between an empty array and a missing field. The examples use sample data only.
+
 [Compare six MT4 and MT5 responses in your language](https://github.com/MetaRPC/MetaRPC/tree/main/migration). See why an empty pending-order list can coexist with two open positions. Run the example offline or in Colab.
 
 [Compare the REST paths in C#](https://github.com/MetaRPC/MetaRPC/tree/main/api-clients#compare-rest-paths-in-c). The demo checks the six public OpenAPI documents, including Trade Copier. It never requests prices or opens a terminal.
