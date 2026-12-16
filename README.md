@@ -17,6 +17,8 @@ This is the official MetaRPC developer account. We provide APIs, SDKs and softwa
 
 ## Moving a quote reader from MT4 to MT5?
 
+[Compare six MT4 and MT5 responses in your language](https://github.com/MetaRPC/MetaRPC/tree/main/migration). See why an empty pending-order list can coexist with two open positions. Run the example offline or in Colab.
+
 [Compare the REST paths in C#](https://github.com/MetaRPC/MetaRPC/tree/main/api-clients#compare-rest-paths-in-c). The demo checks the six public OpenAPI documents, including Trade Copier. It never requests prices or opens a terminal.
 
 ## Test API access in VS Code
