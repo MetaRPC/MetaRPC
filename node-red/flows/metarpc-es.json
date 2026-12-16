@@ -1,0 +1,319 @@
+[
+  {
+    "id": "4d1182d31140df8d",
+    "type": "tab",
+    "label": "MetaRPC · ES",
+    "disabled": false,
+    "info": "# Comprueba un panel de MT5 en Node-RED\n\nImporta el archivo JSON en un espacio local vacío. Revisa el flujo, pulsa Deploy, abre Debug y pulsa cada botón Inject una vez. Los datos de ejemplo se quedan en tu equipo. No pegues contraseñas ni respuestas reales.\n\nMT5 muestra cero órdenes pendientes y dos posiciones. Si falta una lista, el mensaje sale por la segunda salida. Un copiador en pausa puede conservar la opción de copiar órdenes pendientes. La última lista de terminales está incompleta.\n\n[MT4](https://mrpc.pro/api?lang=es&utm_source=node_red&utm_medium=referral&utm_campaign=dashboard_checks&utm_content=mt4_es#sdks-mt4) · [MT5](https://mrpc.pro/api?lang=es&utm_source=node_red&utm_medium=referral&utm_campaign=dashboard_checks&utm_content=mt5_es#sdks-mt5) · [Trade Copier](https://mrpc.pro/start/copier?lang=es&utm_source=node_red&utm_medium=referral&utm_campaign=dashboard_checks&utm_content=copy_es) · [cTrader / TradeLocker](https://mrpc.pro/tools/terminal-cost?lang=es&utm_source=node_red&utm_medium=referral&utm_campaign=dashboard_checks&utm_content=ct_tl_es) · [Cloud EA](https://mrpc.pro/start/ea?lang=es&utm_source=node_red&utm_medium=referral&utm_campaign=dashboard_checks&utm_content=ea_es)"
+  },
+  {
+    "id": "eb790a5005eb4576",
+    "type": "comment",
+    "z": "4d1182d31140df8d",
+    "name": "Comprueba un panel de MT5 en Node-RED",
+    "x": 320,
+    "y": 40,
+    "wires": [],
+    "info": "# Comprueba un panel de MT5 en Node-RED\n\nImporta el archivo JSON en un espacio local vacío. Revisa el flujo, pulsa Deploy, abre Debug y pulsa cada botón Inject una vez. Los datos de ejemplo se quedan en tu equipo. No pegues contraseñas ni respuestas reales.\n\nMT5 muestra cero órdenes pendientes y dos posiciones. Si falta una lista, el mensaje sale por la segunda salida. Un copiador en pausa puede conservar la opción de copiar órdenes pendientes. La última lista de terminales está incompleta.\n\n[MT4](https://mrpc.pro/api?lang=es&utm_source=node_red&utm_medium=referral&utm_campaign=dashboard_checks&utm_content=mt4_es#sdks-mt4) · [MT5](https://mrpc.pro/api?lang=es&utm_source=node_red&utm_medium=referral&utm_campaign=dashboard_checks&utm_content=mt5_es#sdks-mt5) · [Trade Copier](https://mrpc.pro/start/copier?lang=es&utm_source=node_red&utm_medium=referral&utm_campaign=dashboard_checks&utm_content=copy_es) · [cTrader / TradeLocker](https://mrpc.pro/tools/terminal-cost?lang=es&utm_source=node_red&utm_medium=referral&utm_campaign=dashboard_checks&utm_content=ct_tl_es) · [Cloud EA](https://mrpc.pro/start/ea?lang=es&utm_source=node_red&utm_medium=referral&utm_campaign=dashboard_checks&utm_content=ea_es)"
+  },
+  {
+    "id": "9dfaa308cda26148",
+    "type": "inject",
+    "z": "4d1182d31140df8d",
+    "name": "MT4 · OpenedOrders",
+    "x": 240,
+    "y": 110,
+    "wires": [
+      [
+        "8d58e823f23c71f2"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      },
+      {
+        "p": "statusCode",
+        "v": "200",
+        "vt": "num"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "mt4",
+    "payload": "{\"data\":{\"orderInfos\":[{},{}]}}",
+    "payloadType": "json"
+  },
+  {
+    "id": "0f89a9feb283e91a",
+    "type": "inject",
+    "z": "4d1182d31140df8d",
+    "name": "MT5 · OpenedOrders",
+    "x": 240,
+    "y": 170,
+    "wires": [
+      [
+        "8d58e823f23c71f2"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      },
+      {
+        "p": "statusCode",
+        "v": "200",
+        "vt": "num"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "mt5",
+    "payload": "{\"data\":{\"openedOrders\":[],\"positionInfos\":[{},{}]}}",
+    "payloadType": "json"
+  },
+  {
+    "id": "877bf5a0216f957f",
+    "type": "inject",
+    "z": "4d1182d31140df8d",
+    "name": "MT5 · Falta una lista",
+    "x": 240,
+    "y": 230,
+    "wires": [
+      [
+        "8d58e823f23c71f2"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      },
+      {
+        "p": "statusCode",
+        "v": "200",
+        "vt": "num"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "mt5",
+    "payload": "{\"data\":{\"openedOrders\":[]}}",
+    "payloadType": "json"
+  },
+  {
+    "id": "971b65af2d95e581",
+    "type": "inject",
+    "z": "4d1182d31140df8d",
+    "name": "Trade Copier · GetCopier",
+    "x": 240,
+    "y": 290,
+    "wires": [
+      [
+        "8d58e823f23c71f2"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      },
+      {
+        "p": "statusCode",
+        "v": "200",
+        "vt": "num"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "copy",
+    "payload": "{\"paused\":true,\"copyPendingOrders\":true}",
+    "payloadType": "json"
+  },
+  {
+    "id": "5ac430b7ebc478cc",
+    "type": "inject",
+    "z": "4d1182d31140df8d",
+    "name": "cTrader · AccountSummary",
+    "x": 240,
+    "y": 350,
+    "wires": [
+      [
+        "8d58e823f23c71f2"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      },
+      {
+        "p": "statusCode",
+        "v": "200",
+        "vt": "num"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "ct",
+    "payload": "{\"balance\":{\"value\":\"0.00\"},\"currency\":\"USD\"}",
+    "payloadType": "json"
+  },
+  {
+    "id": "6fffcf6b4d5c4ee6",
+    "type": "inject",
+    "z": "4d1182d31140df8d",
+    "name": "TradeLocker · AccountSummary",
+    "x": 240,
+    "y": 410,
+    "wires": [
+      [
+        "8d58e823f23c71f2"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      },
+      {
+        "p": "statusCode",
+        "v": "200",
+        "vt": "num"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "tl",
+    "payload": "{\"balance\":{\"value\":\"1234.5600\"},\"currency\":\"EUR\"}",
+    "payloadType": "json"
+  },
+  {
+    "id": "9ef04e315ab3f6c8",
+    "type": "inject",
+    "z": "4d1182d31140df8d",
+    "name": "Cloud EA · Lista parcial",
+    "x": 240,
+    "y": 470,
+    "wires": [
+      [
+        "8d58e823f23c71f2"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      },
+      {
+        "p": "statusCode",
+        "v": "200",
+        "vt": "num"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "ea",
+    "payload": "{\"terminals\":[],\"unavailable\":[\"MT4\"]}",
+    "payloadType": "json"
+  },
+  {
+    "id": "8d58e823f23c71f2",
+    "type": "function",
+    "z": "4d1182d31140df8d",
+    "name": "MetaRPC · REST",
+    "x": 570,
+    "y": 290,
+    "wires": [
+      [
+        "a5631b9ad65b5d18"
+      ],
+      [
+        "36161fafe10eb12f"
+      ]
+    ],
+    "func": "// Route only synthetic examples. Rebuild the message from selected fields.\nconst isRecord = value => value !== null && typeof value === \"object\" && !Array.isArray(value);\nconst rows = value => Array.isArray(value) && value.every(isRecord);\nconst products = [\"mt4\", \"mt5\", \"copy\", \"ct\", \"tl\", \"ea\"];\nconst product = products.includes(msg.topic) ? msg.topic : \"unknown\";\nconst reply = msg.payload;\nconst ok = values => [{topic: product, payload: values}, null];\nconst review = reason => [null, {topic: product, payload: {reason}}];\n\nif (msg.statusCode !== 200 || !isRecord(reply) || reply.error != null || reply.ok === false) {\n    return review(\"request_failed\");\n}\nswitch (product) {\n    case \"mt4\":\n    case \"mt5\": {\n        const data = reply.data;\n        if (!isRecord(data) || data.sessionChangedDuringCall === true) return review(\"check_session\");\n        if (product === \"mt4\") {\n            if (!rows(data.orderInfos)) return review(\"missing_orders\");\n            return ok({orderRecords: data.orderInfos.length});\n        }\n        if (!rows(data.openedOrders) || !rows(data.positionInfos)) return review(\"incomplete_snapshot\");\n        return ok({pendingOrders: data.openedOrders.length, positions: data.positionInfos.length});\n    }\n    case \"copy\":\n        if (typeof reply.paused !== \"boolean\" || typeof reply.copyPendingOrders !== \"boolean\") {\n            return review(\"missing_settings\");\n        }\n        return ok({paused: reply.paused, copyPendingOrders: reply.copyPendingOrders});\n    case \"ct\":\n    case \"tl\": {\n        const amount = reply.balance?.value;\n        if (typeof amount !== \"string\" || !/^-?\\d+(\\.\\d+)?$/.test(amount)) return review(\"check_decimal\");\n        if (typeof reply.currency !== \"string\" || !/^[A-Z]{3}$/.test(reply.currency)) return review(\"check_currency\");\n        return ok({balance: amount, currency: reply.currency});\n    }\n    case \"ea\":\n        if (!Array.isArray(reply.unavailable) || reply.unavailable.length || !rows(reply.terminals)) {\n            return review(\"incomplete_inventory\");\n        }\n        return ok({terminals: reply.terminals.length});\n    default:\n        return review(\"unknown_product\");\n}",
+    "outputs": 2,
+    "timeout": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "outputLabels": [
+      "Resumen",
+      "Revisar datos"
+    ],
+    "info": "# Comprueba un panel de MT5 en Node-RED\n\nImporta el archivo JSON en un espacio local vacío. Revisa el flujo, pulsa Deploy, abre Debug y pulsa cada botón Inject una vez. Los datos de ejemplo se quedan en tu equipo. No pegues contraseñas ni respuestas reales.\n\nMT5 muestra cero órdenes pendientes y dos posiciones. Si falta una lista, el mensaje sale por la segunda salida. Un copiador en pausa puede conservar la opción de copiar órdenes pendientes. La última lista de terminales está incompleta.\n\n[MT4](https://mrpc.pro/api?lang=es&utm_source=node_red&utm_medium=referral&utm_campaign=dashboard_checks&utm_content=mt4_es#sdks-mt4) · [MT5](https://mrpc.pro/api?lang=es&utm_source=node_red&utm_medium=referral&utm_campaign=dashboard_checks&utm_content=mt5_es#sdks-mt5) · [Trade Copier](https://mrpc.pro/start/copier?lang=es&utm_source=node_red&utm_medium=referral&utm_campaign=dashboard_checks&utm_content=copy_es) · [cTrader / TradeLocker](https://mrpc.pro/tools/terminal-cost?lang=es&utm_source=node_red&utm_medium=referral&utm_campaign=dashboard_checks&utm_content=ct_tl_es) · [Cloud EA](https://mrpc.pro/start/ea?lang=es&utm_source=node_red&utm_medium=referral&utm_campaign=dashboard_checks&utm_content=ea_es)"
+  },
+  {
+    "id": "a5631b9ad65b5d18",
+    "type": "debug",
+    "z": "4d1182d31140df8d",
+    "name": "Resumen",
+    "x": 840,
+    "y": 230,
+    "wires": [],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto"
+  },
+  {
+    "id": "36161fafe10eb12f",
+    "type": "debug",
+    "z": "4d1182d31140df8d",
+    "name": "Revisar datos",
+    "x": 840,
+    "y": 350,
+    "wires": [],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto"
+  }
+]

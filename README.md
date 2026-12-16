@@ -15,6 +15,10 @@ This is the official MetaRPC developer account. We provide APIs, SDKs and softwa
 | **Check a broker server** — compare latency from Germany and Singapore | [Check broker latency](https://mrpc.pro/broker-ping?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=profile_en) |
 | **Compare six APIs without credentials** | [Open the Postman, Bruno and IDE checks in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/api-clients) |
 
+## Building a dashboard in Node-RED?
+
+[Import a sample flow in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/node-red). Compare zero pending orders with two open positions, check a paused copier and flag an incomplete terminal list. All seven examples run locally without credentials.
+
 ## Moving a quote reader from MT4 to MT5?
 
 [Compare six MT4 and MT5 responses in your language](https://github.com/MetaRPC/MetaRPC/tree/main/migration). See why an empty pending-order list can coexist with two open positions. Run the example offline or in Colab.
