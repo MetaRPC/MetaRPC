@@ -27,3 +27,11 @@ python lookup.py --product copy --sdk rust --lang pt
 ```
 
 [MT4 · Go](https://mrpc.pro/sdks/go?lang=pt&platform=mt4&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=mt4_go_pt#mt4) · [Trade Copier · Rust](https://mrpc.pro/sdks/rust?lang=pt&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=copy_rust_pt#copier) · [Postman / Bruno](../../api-clients/guides/pt.md)
+
+## Use um assistente de programação sem servidor MCP
+
+[metarpc-api-reference](../../skills/metarpc-api-reference/SKILL.md) · Revise a pasta e copie-a para o diretório de habilidades do assistente. Experimente esta pergunta.
+
+> Compare `GET /AccountSummary` no MT5 e no Trade Copier. Qual deles exige o ID do terminal? Mostre o exemplo de MT5 em Java.
+
+[Ver o exemplo de MT5 em Java](https://mrpc.pro/sdks/java?lang=pt&utm_source=github&utm_medium=referral&utm_campaign=agent_skill&utm_content=mt5_java_pt#request) · [MT5](../../skills/metarpc-api-reference/references/mt5.md) · [Trade Copier](../../skills/metarpc-api-reference/references/copy.md)

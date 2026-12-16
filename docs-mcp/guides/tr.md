@@ -27,3 +27,11 @@ python lookup.py --product copy --sdk rust --lang tr
 ```
 
 [MT4 · Go](https://mrpc.pro/sdks/go?lang=tr&platform=mt4&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=mt4_go_tr#mt4) · [Trade Copier · Rust](https://mrpc.pro/sdks/rust?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=copy_rust_tr#copier) · [Postman / Bruno](../../api-clients/guides/tr.md)
+
+## MCP sunucusu olmadan kodlama asistanı kullanın
+
+[metarpc-api-reference](../../skills/metarpc-api-reference/SKILL.md) · Klasörü inceleyip asistanınızın beceri dizinine kopyalayın. Şu soruyu deneyin.
+
+> MT5 ile Trade Copier için `GET /AccountSummary` çağrılarını karşılaştır. Hangisi terminal kimliği gerektiriyor? MT5 için Java örneğini göster.
+
+[MT5 için Java örneğini inceleyin](https://mrpc.pro/sdks/java?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=agent_skill&utm_content=mt5_java_tr#request) · [MT5](../../skills/metarpc-api-reference/references/mt5.md) · [Trade Copier](../../skills/metarpc-api-reference/references/copy.md)

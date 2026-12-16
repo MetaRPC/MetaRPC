@@ -27,3 +27,11 @@ python lookup.py --product copy --sdk rust --lang ar
 ```
 
 [MT4 · Go](https://mrpc.pro/sdks/go?lang=ar&platform=mt4&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=mt4_go_ar#mt4) · [Trade Copier · Rust](https://mrpc.pro/sdks/rust?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=copy_rust_ar#copier) · [Postman / Bruno](../../api-clients/guides/ar.md)
+
+## استخدم مساعد البرمجة من دون خادم MCP
+
+[metarpc-api-reference](../../skills/metarpc-api-reference/SKILL.md) · راجع محتويات المجلد وانسخه إلى دليل المهارات في مساعد البرمجة. جرّب هذا السؤال.
+
+> قارن بين `GET /AccountSummary` في MT5 وTrade Copier. أيهما يتطلب معرّف المنصة؟ اعرض مثال MT5 بلغة Java.
+
+[اطّلع على مثال MT5 بلغة Java](https://mrpc.pro/sdks/java?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=agent_skill&utm_content=mt5_java_ar#request) · [MT5](../../skills/metarpc-api-reference/references/mt5.md) · [Trade Copier](../../skills/metarpc-api-reference/references/copy.md)

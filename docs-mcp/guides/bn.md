@@ -27,3 +27,11 @@ python lookup.py --product copy --sdk rust --lang bn
 ```
 
 [MT4 · Go](https://mrpc.pro/sdks/go?lang=bn&platform=mt4&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=mt4_go_bn#mt4) · [Trade Copier · Rust](https://mrpc.pro/sdks/rust?lang=bn&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=copy_rust_bn#copier) · [Postman / Bruno](../../api-clients/guides/bn.md)
+
+## MCP সার্ভার ছাড়াই কোডিং সহকারী ব্যবহার করুন
+
+[metarpc-api-reference](../../skills/metarpc-api-reference/SKILL.md) · ফোল্ডারটি যাচাই করে আপনার সহকারীর স্কিল ডিরেক্টরিতে কপি করুন। এই প্রশ্নটি করে দেখুন।
+
+> MT5 আর Trade Copier-এর `GET /AccountSummary` তুলনা করুন। কোনটির জন্য টার্মিনাল আইডি দরকার? Java দিয়ে MT5-এর উদাহরণ দেখান।
+
+[MT5-এর Java উদাহরণ দেখুন](https://mrpc.pro/sdks/java?lang=bn&utm_source=github&utm_medium=referral&utm_campaign=agent_skill&utm_content=mt5_java_bn#request) · [MT5](../../skills/metarpc-api-reference/references/mt5.md) · [Trade Copier](../../skills/metarpc-api-reference/references/copy.md)

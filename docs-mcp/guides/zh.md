@@ -27,3 +27,11 @@ python lookup.py --product copy --sdk rust --lang zh
 ```
 
 [MT4 · Go](https://mrpc.pro/sdks/go?lang=zh&platform=mt4&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=mt4_go_zh#mt4) · [Trade Copier · Rust](https://mrpc.pro/sdks/rust?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=copy_rust_zh#copier) · [Postman / Bruno](../../api-clients/guides/zh.md)
+
+## 无需 MCP 服务器即可使用编程助手
+
+[metarpc-api-reference](../../skills/metarpc-api-reference/SKILL.md) · 检查文件夹内容，再将整个文件夹复制到编程助手的技能目录中。试着这样提问。
+
+> 比较 MT5 和 Trade Copier 的 `GET /AccountSummary`。哪个需要终端 ID？请给出 MT5 的 Java 示例。
+
+[查看 MT5 的 Java 示例](https://mrpc.pro/sdks/java?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=agent_skill&utm_content=mt5_java_zh#request) · [MT5](../../skills/metarpc-api-reference/references/mt5.md) · [Trade Copier](../../skills/metarpc-api-reference/references/copy.md)

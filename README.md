@@ -33,6 +33,8 @@ This is the official MetaRPC developer account. We provide APIs, SDKs and softwa
 
 ## Look up API methods from your editor
 
+[Use the MetaRPC reference skill](https://github.com/MetaRPC/MetaRPC/tree/main/skills/metarpc-api-reference) with a coding assistant that supports `SKILL.md`. Try “Compare the headers for MT5 and Trade Copier on GET /AccountSummary.” The reference consists of local text files. [Setup and examples in 16 languages](docs-mcp/README.md).
+
 [Search MetaRPC documentation offline or connect an MCP client](docs-mcp/README.md). Compare MT4 and MT5 headers, find a copier endpoint or open one of 41 SDK repositories. The local examples cover six APIs in 16 languages and require no account or API key.
 
 ## Which headers do I need for MT4, MT5 or Trade Copier?

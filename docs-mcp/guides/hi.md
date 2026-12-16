@@ -27,3 +27,11 @@ python lookup.py --product copy --sdk rust --lang hi
 ```
 
 [MT4 · Go](https://mrpc.pro/sdks/go?lang=hi&platform=mt4&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=mt4_go_hi#mt4) · [Trade Copier · Rust](https://mrpc.pro/sdks/rust?lang=hi&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=copy_rust_hi#copier) · [Postman / Bruno](../../api-clients/guides/hi.md)
+
+## MCP सर्वर के बिना कोडिंग सहायक का इस्तेमाल करें
+
+[metarpc-api-reference](../../skills/metarpc-api-reference/SKILL.md) · फ़ोल्डर की सामग्री जाँचें और उसे अपने सहायक की स्किल डायरेक्टरी में कॉपी करें। यह सवाल आज़माएँ।
+
+> MT5 और Trade Copier में `GET /AccountSummary` की तुलना करें। किसमें टर्मिनल आईडी ज़रूरी है? MT5 का Java उदाहरण दिखाएँ।
+
+[MT5 का Java उदाहरण देखें](https://mrpc.pro/sdks/java?lang=hi&utm_source=github&utm_medium=referral&utm_campaign=agent_skill&utm_content=mt5_java_hi#request) · [MT5](../../skills/metarpc-api-reference/references/mt5.md) · [Trade Copier](../../skills/metarpc-api-reference/references/copy.md)

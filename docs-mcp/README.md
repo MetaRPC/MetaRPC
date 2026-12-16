@@ -4,6 +4,16 @@ Find the headers for `AccountSummary`, compare two API paths or open a matching 
 
 [English](guides/en.md) · [Español](guides/es.md) · [Português](guides/pt.md) · [Français](guides/fr.md) · [Русский](guides/ru.md) · [中文](guides/zh.md) · [日本語](guides/ja.md) · [한국어](guides/ko.md) · [Tiếng Việt](guides/vi.md) · [Bahasa Indonesia](guides/id.md) · [ไทย](guides/th.md) · [Türkçe](guides/tr.md) · [العربية](guides/ar.md) · [हिन्दी](guides/hi.md) · [বাংলা](guides/bn.md) · [اردو](guides/ur.md)
 
+## Use a coding assistant without running a server
+
+If your assistant supports `SKILL.md`, review the [MetaRPC reference folder](../skills/metarpc-api-reference) and copy the entire `metarpc-api-reference` directory into the assistant’s skills directory. Keep the references beside the skill. You can also read the [SDK directory](../skills/metarpc-api-reference/references/sdks.md) directly on GitHub.
+
+Try “Compare GET /AccountSummary for MT5 and Trade Copier. Which one requires a terminal ID?” MT5 requires the terminal `id` header alongside `APIKey`. The copier route has its own authentication options and does not declare that terminal header. See the [MT5 table](../skills/metarpc-api-reference/references/mt5.md) and [copier table](../skills/metarpc-api-reference/references/copy.md).
+
+The skill contains no executable scripts or telemetry. Your assistant may process prompts remotely. Example links from the translated guides include fixed source and language tags. The reference itself uses clean links.
+
+After refreshing the catalog or SDK list, run `python build_skill.py` from `docs-mcp`. Run `python build_skill.py --check` to check the generated tables against the local data.
+
 ## Try it without an AI client
 
 [Download the source](https://github.com/MetaRPC/MetaRPC/archive/refs/heads/main.zip), extract it and open a terminal in `docs-mcp`. The command-line tool uses the Python 3.10+ standard library. It reads local files. No API key, account or network connection is needed for a lookup.

@@ -27,3 +27,11 @@ python lookup.py --product copy --sdk rust --lang vi
 ```
 
 [MT4 · Go](https://mrpc.pro/sdks/go?lang=vi&platform=mt4&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=mt4_go_vi#mt4) · [Trade Copier · Rust](https://mrpc.pro/sdks/rust?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=copy_rust_vi#copier) · [Postman / Bruno](../../api-clients/guides/vi.md)
+
+## Dùng trợ lý lập trình mà không cần máy chủ MCP
+
+[metarpc-api-reference](../../skills/metarpc-api-reference/SKILL.md) · Kiểm tra nội dung rồi sao chép cả thư mục vào thư mục kỹ năng của trợ lý. Hãy thử câu hỏi sau.
+
+> So sánh `GET /AccountSummary` của MT5 và Trade Copier. Bên nào yêu cầu ID thiết bị đầu cuối? Hãy cho tôi xem ví dụ MT5 bằng Java.
+
+[Xem ví dụ MT5 bằng Java](https://mrpc.pro/sdks/java?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=agent_skill&utm_content=mt5_java_vi#request) · [MT5](../../skills/metarpc-api-reference/references/mt5.md) · [Trade Copier](../../skills/metarpc-api-reference/references/copy.md)

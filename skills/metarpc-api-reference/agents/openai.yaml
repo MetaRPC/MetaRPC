@@ -1,0 +1,4 @@
+interface:
+  display_name: "MetaRPC API Reference"
+  short_description: "Compare MetaRPC REST headers and find SDK examples"
+  default_prompt: "Use $metarpc-api-reference to compare AccountSummary in MT4 and Trade Copier, then find the Go SDK for each."

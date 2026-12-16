@@ -27,3 +27,11 @@ python lookup.py --product copy --sdk rust --lang ja
 ```
 
 [MT4 · Go](https://mrpc.pro/sdks/go?lang=ja&platform=mt4&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=mt4_go_ja#mt4) · [Trade Copier · Rust](https://mrpc.pro/sdks/rust?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=copy_rust_ja#copier) · [Postman / Bruno](../../api-clients/guides/ja.md)
+
+## MCP サーバーなしでコーディング支援を使う
+
+[metarpc-api-reference](../../skills/metarpc-api-reference/SKILL.md) · フォルダーの内容を確認し、アシスタントのスキル用ディレクトリにコピーします。次の質問を試してみてください。
+
+> MT5 と Trade Copier の `GET /AccountSummary` を比較してください。端末 ID が必要なのはどちらですか。MT5 の Java の例も見せてください。
+
+[MT5 の Java サンプルを見る](https://mrpc.pro/sdks/java?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=agent_skill&utm_content=mt5_java_ja#request) · [MT5](../../skills/metarpc-api-reference/references/mt5.md) · [Trade Copier](../../skills/metarpc-api-reference/references/copy.md)

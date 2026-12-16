@@ -27,3 +27,11 @@ python lookup.py --product copy --sdk rust --lang th
 ```
 
 [MT4 · Go](https://mrpc.pro/sdks/go?lang=th&platform=mt4&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=mt4_go_th#mt4) · [Trade Copier · Rust](https://mrpc.pro/sdks/rust?lang=th&utm_source=github&utm_medium=referral&utm_campaign=docs_lookup&utm_content=copy_rust_th#copier) · [Postman / Bruno](../../api-clients/guides/th.md)
+
+## ใช้ผู้ช่วยเขียนโค้ดโดยไม่ต้องใช้เซิร์ฟเวอร์ MCP
+
+[metarpc-api-reference](../../skills/metarpc-api-reference/SKILL.md) · ตรวจสอบเนื้อหาแล้วคัดลอกทั้งโฟลเดอร์ไปยังไดเรกทอรีทักษะของผู้ช่วย ลองถามคำถามนี้
+
+> เปรียบเทียบ `GET /AccountSummary` ของ MT5 กับ Trade Copier ตัวไหนต้องใช้ ID เทอร์มินัล ขอดูตัวอย่าง MT5 ในภาษา Java ด้วย
+
+[ดูตัวอย่าง MT5 ในภาษา Java](https://mrpc.pro/sdks/java?lang=th&utm_source=github&utm_medium=referral&utm_campaign=agent_skill&utm_content=mt5_java_th#request) · [MT5](../../skills/metarpc-api-reference/references/mt5.md) · [Trade Copier](../../skills/metarpc-api-reference/references/copy.md)
