@@ -7,6 +7,14 @@
 1. Postman으로 JSON 파일을 가져오거나 Bruno에서 `bruno` 폴더를 열거나 IDE에서 .http 파일을 엽니다. 요청 6개를 전송합니다.
 2. `paths` 객체에서 표에 나온 경로를 찾아 `get` 작업을 확인합니다. HTTP 200은 명세에 접근할 수 있다는 뜻입니다. 비용을 계산하려면 cTrader / TradeLocker를 선택하고 API만 쓰는 경우 복사기 수를 0으로 설정하세요.
 
+### Insomnia · [YAML](https://github.com/MetaRPC/MetaRPC/raw/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ko.yaml) · [OpenAPI](https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ko.json)
+
+YAML 컬렉션을 내려받아 Insomnia로 가져오세요. Public을 선택하고 요청 6개를 모두 실행하세요. 공개 API 정의를 대상으로 22개 항목을 검사합니다. OpenAPI 링크로는 테스트 없이 요청만 가져옵니다.
+
+**Insomnia에서 열기**
+
+[MT5](https://app.insomnia.rest/run?endpoint=GET,/openapi/mt5.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ko.json) · [MT4](https://app.insomnia.rest/run?endpoint=GET,/openapi/mt4.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ko.json) · [Trade Copier](https://app.insomnia.rest/run?endpoint=GET,/openapi/copy.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ko.json) · [cTrader](https://app.insomnia.rest/run?endpoint=GET,/openapi/ct.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ko.json) · [TradeLocker](https://app.insomnia.rest/run?endpoint=GET,/openapi/tl.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ko.json) · [Cloud EA](https://app.insomnia.rest/run?endpoint=GET,/openapi/ea.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ko.json)
+
 ### [C# · Compare.cs](../Compare.cs) · .NET 10 SDK
 
 최신 시세를 확인하려면 MT4에서는 `GET /Quote`를, MT5에서는 `GET /SymbolInfoTick`을 찾으세요. 두 API 모두 실시간 틱 스트림에 `GET /OnSymbolTick`을 제공합니다. 이 예제는 API 정의만 읽습니다.

@@ -4,6 +4,10 @@ Does the platform you want document the operation you need? Check the six public
 
 [English](guides/en.md) · [Español](guides/es.md) · [Português](guides/pt.md) · [Français](guides/fr.md) · [Русский](guides/ru.md) · [中文](guides/zh.md) · [日本語](guides/ja.md) · [한국어](guides/ko.md) · [العربية](guides/ar.md) · [हिन्दी](guides/hi.md) · [Bahasa Indonesia](guides/id.md) · [Türkçe](guides/tr.md) · [Tiếng Việt](guides/vi.md) · [ไทย](guides/th.md) · [বাংলা](guides/bn.md) · [اردو](guides/ur.md)
 
+## Check API coverage in Insomnia
+
+[Open a collection in your language](insomnia/README.md) to compare the quote and streaming methods in MT4 and MT5. The six public requests also check Trade Copier, Cloud EA, cTrader and TradeLocker. No login or key is needed.
+
 ## Compare REST paths in C#
 
 Save [Compare.cs](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/Compare.cs) in an empty directory. With the .NET 10 SDK, run the first command for the full table or the second for one exact GET path and a Spanish guide link.

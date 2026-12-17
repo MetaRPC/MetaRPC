@@ -7,6 +7,14 @@
 1. Postman में JSON फ़ाइल आयात करें, Bruno में `bruno` फ़ोल्डर खोलें या अपने IDE में .http फ़ाइल खोलें। सभी छह अनुरोध भेजें।
 2. `paths` ऑब्जेक्ट में तालिका का पथ ढूँढें और `get` ऑपरेशन की जाँच करें। HTTP 200 केवल दस्तावेज़ तक पहुँच की पुष्टि करता है। लागत का अनुमान लगाने के लिए cTrader / TradeLocker चुनें और अगर आप सिर्फ़ API इस्तेमाल करते हैं तो कॉपियर की संख्या शून्य रखें।
 
+### Insomnia · [YAML](https://github.com/MetaRPC/MetaRPC/raw/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/hi.yaml) · [OpenAPI](https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/hi.json)
+
+YAML कलेक्शन डाउनलोड करके Insomnia में इम्पोर्ट करें। Public चुनें और सभी छह अनुरोध चलाएँ। 22 जाँचें सार्वजनिक API परिभाषाओं को पढ़ती हैं। OpenAPI लिंक से केवल अनुरोध इम्पोर्ट होते हैं, टेस्ट नहीं।
+
+**Insomnia में खोलें**
+
+[MT5](https://app.insomnia.rest/run?endpoint=GET,/openapi/mt5.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/hi.json) · [MT4](https://app.insomnia.rest/run?endpoint=GET,/openapi/mt4.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/hi.json) · [Trade Copier](https://app.insomnia.rest/run?endpoint=GET,/openapi/copy.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/hi.json) · [cTrader](https://app.insomnia.rest/run?endpoint=GET,/openapi/ct.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/hi.json) · [TradeLocker](https://app.insomnia.rest/run?endpoint=GET,/openapi/tl.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/hi.json) · [Cloud EA](https://app.insomnia.rest/run?endpoint=GET,/openapi/ea.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/hi.json)
+
 ### [C# · Compare.cs](../Compare.cs) · .NET 10 SDK
 
 ताज़ा भाव कहाँ मिलेगा? MT4 में `GET /Quote` और MT5 में `GET /SymbolInfoTick` खोजें। दोनों में लाइव टिक के लिए `GET /OnSymbolTick` है। यह उदाहरण केवल API की परिभाषाएँ पढ़ता है।

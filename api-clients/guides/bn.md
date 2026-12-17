@@ -7,6 +7,14 @@
 1. Postman-এ JSON ফাইলটি আমদানি করুন, Bruno-তে `bruno` ফোল্ডার খুলুন অথবা আপনার IDE-তে .http ফাইল খুলুন। ছয়টি অনুরোধ পাঠান।
 2. `paths` অবজেক্টে সারণির পথটি খুঁজুন এবং `get` অপারেশনটি যাচাই করুন। HTTP 200 শুধু নথিতে প্রবেশের সুবিধা নিশ্চিত করে। খরচ হিসাব করতে cTrader / TradeLocker বেছে নিন এবং শুধু API ব্যবহার করলে কপিয়ারের সংখ্যা শূন্য রাখুন।
 
+### Insomnia · [YAML](https://github.com/MetaRPC/MetaRPC/raw/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/bn.yaml) · [OpenAPI](https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/bn.json)
+
+YAML সংগ্রহ ডাউনলোড করে Insomnia-তে আমদানি করুন। Public বেছে নিয়ে ছয়টি অনুরোধই চালান। ২২টি পরীক্ষা প্রকাশ্য API সংজ্ঞা যাচাই করে। OpenAPI লিংক থেকে শুধু অনুরোধ আমদানি হয়, পরীক্ষা নয়।
+
+**Insomnia-তে খুলুন**
+
+[MT5](https://app.insomnia.rest/run?endpoint=GET,/openapi/mt5.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/bn.json) · [MT4](https://app.insomnia.rest/run?endpoint=GET,/openapi/mt4.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/bn.json) · [Trade Copier](https://app.insomnia.rest/run?endpoint=GET,/openapi/copy.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/bn.json) · [cTrader](https://app.insomnia.rest/run?endpoint=GET,/openapi/ct.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/bn.json) · [TradeLocker](https://app.insomnia.rest/run?endpoint=GET,/openapi/tl.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/bn.json) · [Cloud EA](https://app.insomnia.rest/run?endpoint=GET,/openapi/ea.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/bn.json)
+
 ### [C# · Compare.cs](../Compare.cs) · .NET 10 SDK
 
 সর্বশেষ দাম কোথায় পাবেন? MT4-এ `GET /Quote` আর MT5-এ `GET /SymbolInfoTick` খুঁজুন। সরাসরি টিক পেতে দুটিতেই `GET /OnSymbolTick` আছে। এই উদাহরণটি শুধু API-এর সংজ্ঞা পড়ে।

@@ -7,6 +7,14 @@
 1. Импортируйте файл JSON в Postman, откройте папку `bruno` в Bruno или файл .http в своей среде разработки. Отправьте шесть запросов.
 2. Найдите указанный путь в объекте `paths` и проверьте наличие операции get. Код HTTP 200 подтверждает только доступ к описанию. Чтобы оценить стоимость, выберите cTrader / TradeLocker и укажите ноль копировщиков, если пользуетесь только API.
 
+### Insomnia · [YAML](https://github.com/MetaRPC/MetaRPC/raw/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ru.yaml) · [OpenAPI](https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ru.json)
+
+Скачайте коллекцию YAML и импортируйте её в Insomnia. Выберите Public и выполните все шесть запросов. 22 проверки используют общедоступные описания API. По ссылке OpenAPI импортируются только запросы без тестов.
+
+**Открыть в Insomnia**
+
+[MT5](https://app.insomnia.rest/run?endpoint=GET,/openapi/mt5.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ru.json) · [MT4](https://app.insomnia.rest/run?endpoint=GET,/openapi/mt4.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ru.json) · [Trade Copier](https://app.insomnia.rest/run?endpoint=GET,/openapi/copy.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ru.json) · [cTrader](https://app.insomnia.rest/run?endpoint=GET,/openapi/ct.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ru.json) · [TradeLocker](https://app.insomnia.rest/run?endpoint=GET,/openapi/tl.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ru.json) · [Cloud EA](https://app.insomnia.rest/run?endpoint=GET,/openapi/ea.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ru.json)
+
 ### [C# · Compare.cs](../Compare.cs) · .NET 10 SDK
 
 Где взять последнюю котировку? В MT4 найдите `GET /Quote`, а в MT5 — `GET /SymbolInfoTick`. Для потока тиков обе платформы описывают `GET /OnSymbolTick`. Пример читает только описания API.

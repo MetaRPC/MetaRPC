@@ -7,6 +7,14 @@ Cada GET descarga un documento OpenAPI público. No necesitas una clave ni las c
 1. Importa el archivo JSON en Postman, abre la carpeta `bruno` en Bruno o abre el archivo .http en tu IDE. Envía las seis solicitudes.
 2. Busca la ruta indicada en el objeto `paths` y comprueba la operación get. HTTP 200 solo confirma el acceso a la especificación. Para estimar el coste, elige cTrader / TradeLocker y pon el número de copiadores a cero si solo usas la API.
 
+### Insomnia · [YAML](https://github.com/MetaRPC/MetaRPC/raw/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/es.yaml) · [OpenAPI](https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/es.json)
+
+Descarga la colección YAML e impórtala en Insomnia. Elige Public y ejecuta las seis solicitudes. Las 22 comprobaciones leen las definiciones públicas de las API. El enlace OpenAPI importa las solicitudes sin las pruebas.
+
+**Abrir en Insomnia**
+
+[MT5](https://app.insomnia.rest/run?endpoint=GET,/openapi/mt5.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/es.json) · [MT4](https://app.insomnia.rest/run?endpoint=GET,/openapi/mt4.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/es.json) · [Trade Copier](https://app.insomnia.rest/run?endpoint=GET,/openapi/copy.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/es.json) · [cTrader](https://app.insomnia.rest/run?endpoint=GET,/openapi/ct.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/es.json) · [TradeLocker](https://app.insomnia.rest/run?endpoint=GET,/openapi/tl.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/es.json) · [Cloud EA](https://app.insomnia.rest/run?endpoint=GET,/openapi/ea.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/es.json)
+
 ### [C# · Compare.cs](../Compare.cs) · .NET 10 SDK
 
 ¿Cómo obtener la última cotización? Busca `GET /Quote` en MT4 y `GET /SymbolInfoTick` en MT5. Ambas API incluyen `GET /OnSymbolTick` para recibir ticks en tiempo real. El ejemplo solo lee las definiciones de las API.

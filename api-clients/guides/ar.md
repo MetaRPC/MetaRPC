@@ -7,6 +7,14 @@
 1. استورد ملف JSON في Postman أو افتح مجلد `bruno` في Bruno أو ملف .http في بيئة التطوير. أرسل الطلبات الستة.
 2. ابحث عن المسار الموضح في الجدول داخل الكائن `paths` وتحقق من وجود العملية get. تؤكد حالة HTTP 200 إمكانية الوصول إلى المواصفات فقط. لتقدير التكلفة اختر cTrader / TradeLocker واضبط عدد الناسخات على صفر إذا كنت تستخدم الواجهة البرمجية فقط.
 
+### Insomnia · [YAML](https://github.com/MetaRPC/MetaRPC/raw/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ar.yaml) · [OpenAPI](https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ar.json)
+
+نزّل مجموعة YAML واستوردها في Insomnia. اختر Public وشغّل الطلبات الستة. تفحص الاختبارات الـ 22 تعريفات واجهات API العامة. يستورد رابط OpenAPI الطلبات فقط من دون الاختبارات.
+
+**افتح في Insomnia**
+
+[MT5](https://app.insomnia.rest/run?endpoint=GET,/openapi/mt5.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ar.json) · [MT4](https://app.insomnia.rest/run?endpoint=GET,/openapi/mt4.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ar.json) · [Trade Copier](https://app.insomnia.rest/run?endpoint=GET,/openapi/copy.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ar.json) · [cTrader](https://app.insomnia.rest/run?endpoint=GET,/openapi/ct.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ar.json) · [TradeLocker](https://app.insomnia.rest/run?endpoint=GET,/openapi/tl.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ar.json) · [Cloud EA](https://app.insomnia.rest/run?endpoint=GET,/openapi/ea.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ar.json)
+
 ### [C# · Compare.cs](../Compare.cs) · .NET 10 SDK
 
 أين تجد أحدث سعر؟ ابحث عن `GET /Quote` في MT4 وعن `GET /SymbolInfoTick` في MT5. توثّق المنصتان `GET /OnSymbolTick` لتلقّي تدفّق الأسعار. يقرأ المثال تعريفات الواجهات فقط.

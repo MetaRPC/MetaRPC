@@ -7,6 +7,14 @@
 1. นำเข้าไฟล์ JSON ใน Postman เปิดโฟลเดอร์ `bruno` ใน Bruno หรือเปิดไฟล์ .http ใน IDE แล้วส่งคำขอทั้งหกรายการ
 2. ค้นหาเส้นทางในตารางภายในออบเจ็กต์ `paths` แล้วตรวจสอบว่ามีการดำเนินการ `get` สถานะ HTTP 200 ยืนยันเพียงว่าเข้าถึงเอกสารได้ หากต้องการประมาณค่าใช้จ่าย ให้เลือก cTrader / TradeLocker และตั้งจำนวนตัวคัดลอกเป็นศูนย์หากใช้เฉพาะ API
 
+### Insomnia · [YAML](https://github.com/MetaRPC/MetaRPC/raw/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/th.yaml) · [OpenAPI](https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/th.json)
+
+ดาวน์โหลดคอลเลกชัน YAML แล้วนำเข้า Insomnia เลือก Public และเรียกใช้คำขอทั้งหกรายการ การทดสอบ 22 รายการจะตรวจสอบคำจำกัดความ API สาธารณะ ลิงก์ OpenAPI จะนำเข้าเฉพาะคำขอโดยไม่รวมการทดสอบ
+
+**เปิดใน Insomnia**
+
+[MT5](https://app.insomnia.rest/run?endpoint=GET,/openapi/mt5.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/th.json) · [MT4](https://app.insomnia.rest/run?endpoint=GET,/openapi/mt4.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/th.json) · [Trade Copier](https://app.insomnia.rest/run?endpoint=GET,/openapi/copy.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/th.json) · [cTrader](https://app.insomnia.rest/run?endpoint=GET,/openapi/ct.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/th.json) · [TradeLocker](https://app.insomnia.rest/run?endpoint=GET,/openapi/tl.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/th.json) · [Cloud EA](https://app.insomnia.rest/run?endpoint=GET,/openapi/ea.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/th.json)
+
 ### [C# · Compare.cs](../Compare.cs) · .NET 10 SDK
 
 ต้องการราคาล่าสุดใช่ไหม ดู `GET /Quote` ใน MT4 และ `GET /SymbolInfoTick` ใน MT5 ทั้งสอง API มี `GET /OnSymbolTick` สำหรับรับข้อมูลราคาแบบสตรีม ตัวอย่างนี้อ่านเฉพาะคำอธิบาย API เท่านั้น

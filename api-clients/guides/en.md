@@ -7,6 +7,14 @@ Each GET downloads a public OpenAPI document. You need no key or broker login. T
 1. Import the JSON file into Postman, open the `bruno` folder in Bruno, or open the .http file in your IDE. Send the six requests.
 2. Find the listed path inside the `paths` object and check its `get` operation. HTTP 200 confirms access to the specification only. For a cost estimate, choose cTrader / TradeLocker and set the copier count to zero if you use only the API.
 
+### Insomnia · [YAML](https://github.com/MetaRPC/MetaRPC/raw/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/en.yaml) · [OpenAPI](https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/en.json)
+
+Download the YAML collection, import it in Insomnia, select Public and run all six requests. The 22 checks read the public API definitions. The OpenAPI shortcut imports the requests without the tests.
+
+**Open in Insomnia**
+
+[MT5](https://app.insomnia.rest/run?endpoint=GET,/openapi/mt5.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/en.json) · [MT4](https://app.insomnia.rest/run?endpoint=GET,/openapi/mt4.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/en.json) · [Trade Copier](https://app.insomnia.rest/run?endpoint=GET,/openapi/copy.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/en.json) · [cTrader](https://app.insomnia.rest/run?endpoint=GET,/openapi/ct.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/en.json) · [TradeLocker](https://app.insomnia.rest/run?endpoint=GET,/openapi/tl.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/en.json) · [Cloud EA](https://app.insomnia.rest/run?endpoint=GET,/openapi/ea.json&specUrl=https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/en.json)
+
 ### [C# · Compare.cs](../Compare.cs) · .NET 10 SDK
 
 Where is the latest quote? MT4 lists `GET /Quote`. For MT5, look for `GET /SymbolInfoTick`. Both list `GET /OnSymbolTick` for streams. This example reads the definitions only.
