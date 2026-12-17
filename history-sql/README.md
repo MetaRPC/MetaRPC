@@ -13,6 +13,21 @@ The BUY row has zero gross profit and a 40-cent commission. The SELL row contrib
 
 **Try a change.** Add `WHERE type <> 'CREDIT'` after `FROM deals` in the query, then run it again. The other total falls to 100,000 cents. The trade total stays at 1,140. If both totals change, check your filter.
 
+## Check the same rows in a chart or C#
+
+[Open the interactive chart in 16 languages](charts/README.md) and switch from trades to all entries. Check the printed totals as the scale changes.
+
+[History.cs](History.cs) accepts the five columns in [deals.csv](deals.csv). Run these commands in this folder with the .NET 10 SDK. The second command also needs Python 3.
+
+```sh
+dotnet run --file History.cs
+python -m unittest test_report test_history_cs
+```
+
+The C# example reports 1,250 cents of gross profit and −110 cents of signed charges across the two trade rows. It rejects blank amounts, invalid column counts and integer overflow before printing a result. It reads a simple exercise file without quoted fields. Normalize an export locally before using it. Do not send account statements to online editors.
+
+[Read account fields in C#](../dotnet/README.md) · [MT5 history export walkthrough](https://mrpc.pro/tutorials/console/history?lang=en&utm_source=github&utm_medium=referral&utm_campaign=mt5_history_chart&utm_content=csharp_history_en)
+
 ## MT5 history walkthroughs
 
 | Language | What to check | Tutorial |

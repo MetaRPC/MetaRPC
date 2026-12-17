@@ -1,0 +1,215 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "MT5 · 잔액 변동",
+    "anchor": "start",
+    "fontSize": 15
+  },
+  "data": {
+    "values": [
+      {
+        "label": "입금",
+        "group": 2,
+        "cents": 100000
+      },
+      {
+        "label": "BUY",
+        "group": 1,
+        "cents": -40
+      },
+      {
+        "label": "SELL",
+        "group": 1,
+        "cents": 1180
+      },
+      {
+        "label": "크레딧",
+        "group": 2,
+        "cents": 5000
+      }
+    ]
+  },
+  "params": [
+    {
+      "name": "showRows",
+      "value": "1",
+      "bind": {
+        "input": "select",
+        "name": "표시 ",
+        "options": [
+          "0",
+          "1",
+          "2"
+        ],
+        "labels": [
+          "전체 내역",
+          "거래",
+          "기타 내역"
+        ]
+      }
+    }
+  ],
+  "transform": [
+    {
+      "filter": "+showRows === 0 || datum.group === +showRows"
+    },
+    {
+      "calculate": "datum.cents/100",
+      "as": "usd"
+    }
+  ],
+  "spacing": 14,
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "domain": false,
+      "ticks": false
+    }
+  },
+  "vconcat": [
+    {
+      "width": 216,
+      "height": 36,
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "sum",
+              "field": "cents",
+              "as": "total"
+            }
+          ]
+        },
+        {
+          "calculate": "'순변동   '+format(datum.total/100,',.2f')+' USD'",
+          "as": "net"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 14,
+        "fontWeight": 700,
+        "color": "#074c4e",
+        "align": "left"
+      },
+      "encoding": {
+        "x": {
+          "value": 0
+        },
+        "text": {
+          "field": "net",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "width": 216,
+      "height": 140,
+      "encoding": {
+        "y": {
+          "field": "label",
+          "type": "nominal",
+          "sort": [
+            "입금",
+            "BUY",
+            "SELL",
+            "크레딧"
+          ],
+          "axis": {
+            "title": null,
+            "minExtent": 70,
+            "labelLimit": 68,
+            "labelFontSize": 11
+          }
+        }
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "bar",
+            "cornerRadiusEnd": 4,
+            "size": 19
+          },
+          "encoding": {
+            "x": {
+              "field": "usd",
+              "type": "quantitative",
+              "axis": {
+                "title": "USD",
+                "tickCount": 4
+              },
+              "scale": {
+                "zero": true,
+                "range": [
+                  0,
+                  138
+                ]
+              }
+            },
+            "color": {
+              "condition": [
+                {
+                  "test": "datum.usd < 0",
+                  "value": "#c44b32"
+                },
+                {
+                  "test": "datum.group===2",
+                  "value": "#406abd"
+                }
+              ],
+              "value": "#10867a"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "fontSize": 12
+          },
+          "encoding": {
+            "x": {
+              "value": 214
+            },
+            "text": {
+              "field": "usd",
+              "type": "quantitative",
+              "format": ",.2f"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "width": 216,
+      "height": 32,
+      "data": {
+        "values": [
+          {
+            "href": "https://mrpc.pro/tutorials/console/history?lang=ko&utm_source=vega&utm_medium=referral&utm_campaign=mt5_history_chart&utm_content=deals_ko"
+          }
+        ]
+      },
+      "transform": [],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "fontSize": 12,
+        "cursor": "pointer",
+        "color": "#175cb6",
+        "text": "MT5 내역 내보내기 ↗"
+      },
+      "encoding": {
+        "href": {
+          "field": "href",
+          "type": "nominal"
+        },
+        "x": {
+          "value": 0
+        }
+      }
+    }
+  ]
+}

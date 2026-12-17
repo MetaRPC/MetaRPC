@@ -2,6 +2,8 @@
 
 A dashboard shows **Offline** after a successful read. Did the terminal disconnect, or did the reply omit the connection flag? Compare both cases using the generated gRPC types for [MetaRPC.MT4](https://www.nuget.org/packages/MetaRPC.MT4/1.0.2666) and [MetaRPC.MT5](https://www.nuget.org/packages/MetaRPC.MT5/1.0.2666).
 
+For an account history example, [compare signed costs in C# and SQL](../history-sql/README.md). Two trade rows contribute $11.40 to a $1,061.40 balance change. [Switch between trades, funding and the combined amount](../history-sql/charts/README.md).
+
 ## Run ten checks
 
 [Review the source](AccountSummary.cs) and [download AccountSummary.cs](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/dotnet/AccountSummary.cs). Save it in an empty directory. From that directory, use the .NET 10 SDK on Windows, macOS or Linux.

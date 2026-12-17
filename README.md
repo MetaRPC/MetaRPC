@@ -20,7 +20,7 @@ This is the official MetaRPC developer account. We provide APIs, SDKs and softwa
 | **MT4 and MT5 latency notebook** — compare 7,311 server listings and test the effect of a 10 ms margin | [Open notebooks in 16 languages and download the CSV](https://github.com/MetaRPC/MetaRPC/tree/main/latency) |
 | **Compare six APIs without credentials** | [Open the Hoppscotch, Insomnia, Postman, Bruno and IDE checks in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/api-clients) |
 | **MT4 and MT5 in C#** — distinguish an offline terminal from a missing status flag | [Run ten local checks with both .NET SDKs](https://github.com/MetaRPC/MetaRPC/tree/main/dotnet) |
-| **MT5 account history** — separate deposits from trade results | [Run a SQL report in your browser](https://github.com/MetaRPC/MetaRPC/tree/main/history-sql) |
+| **MT5 account history** — separate deposits from trade results | [Filter a chart in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/history-sql/charts) or [compare C# and SQL totals](https://github.com/MetaRPC/MetaRPC/tree/main/history-sql) |
 
 ## Why is my MT4 or MT5 trade copier idle?
 
