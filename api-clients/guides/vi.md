@@ -7,6 +7,16 @@ Mỗi yêu cầu GET tải xuống một tài liệu OpenAPI công khai. Bạn k
 1. Nhập tệp JSON vào Postman, mở thư mục `bruno` trong Bruno hoặc mở tệp .http trong IDE. Gửi cả sáu yêu cầu.
 2. Tìm đường dẫn trong bảng ở đối tượng `paths` và kiểm tra thao tác get. HTTP 200 chỉ xác nhận quyền truy cập tài liệu. Để ước tính chi phí, hãy chọn cTrader / TradeLocker và đặt số bộ sao chép bằng 0 nếu bạn chỉ dùng API.
 
+### Hoppscotch · Yêu cầu này dùng những tiêu đề HTTP nào?
+
+Lưu tệp JSON và chạy lệnh bên dưới. 34 phép kiểm tra đọc sáu định nghĩa API công khai. Với MT4 và MT5, `GET /AccountSummary` dùng đồng thời `APIKey` và `id`. Với Trade Copier, `GET /CopiersByApiKey` có tùy chọn chỉ dùng tiêu đề `ApiKey`. Hãy để trống thông tin xác thực khi chạy kiểm tra này.
+
+[metarpc-headers-vi.json](https://raw.githubusercontent.com/MetaRPC/MetaRPC/bd20544500b731add48cc67d04d10d3d44a5d02b/api-clients/hoppscotch/metarpc-headers-vi.json) · [Node.js 22+](https://nodejs.org/) · [Hoppscotch CLI](https://docs.hoppscotch.io/documentation/clients/cli/overview)
+
+```sh
+npx --yes --package=@hoppscotch/cli@0.31.4 hopp test metarpc-headers-vi.json
+```
+
 ### Insomnia · [YAML](https://github.com/MetaRPC/MetaRPC/raw/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/vi.yaml) · [OpenAPI](https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/vi.json)
 
 Tải bộ sưu tập YAML và nhập vào Insomnia. Chọn Public rồi chạy cả sáu yêu cầu. 22 bài kiểm tra đọc các định nghĩa API công khai. Liên kết OpenAPI chỉ nhập yêu cầu, không kèm bài kiểm tra.

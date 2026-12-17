@@ -7,6 +7,16 @@
 1. 将 JSON 文件导入 Postman，在 Bruno 中打开 `bruno` 文件夹，或在开发环境中打开 .http 文件。发送这六个请求。
 2. 在 `paths` 对象中查找表中所列路径，确认其中有 `get` 操作。HTTP 200 仅表示可以访问文档。估算费用时，请选择 cTrader / TradeLocker。如果只使用 API，请将复制器数量设为零。
 
+### Hoppscotch · 这个请求使用哪些请求头？
+
+保存 JSON 文件并运行下面的命令。34 项检查会读取六份公开的 API 定义。在 MT4 和 MT5 中，`GET /AccountSummary` 需要同时提供 `APIKey` 和 `id`。Trade Copier 的 `GET /CopiersByApiKey` 支持仅使用 `ApiKey` 请求头的方式。运行本测试时请将凭据留空。
+
+[metarpc-headers-zh.json](https://raw.githubusercontent.com/MetaRPC/MetaRPC/bd20544500b731add48cc67d04d10d3d44a5d02b/api-clients/hoppscotch/metarpc-headers-zh.json) · [Node.js 22+](https://nodejs.org/) · [Hoppscotch CLI](https://docs.hoppscotch.io/documentation/clients/cli/overview)
+
+```sh
+npx --yes --package=@hoppscotch/cli@0.31.4 hopp test metarpc-headers-zh.json
+```
+
 ### Insomnia · [YAML](https://github.com/MetaRPC/MetaRPC/raw/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/zh.yaml) · [OpenAPI](https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/zh.json)
 
 下载 YAML 集合并导入 Insomnia，选择 Public，然后运行全部六个请求。22 项检查会读取公开的 API 定义。OpenAPI 链接仅导入请求，不包含测试。

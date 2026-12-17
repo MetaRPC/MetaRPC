@@ -7,6 +7,16 @@ Her GET isteği herkese açık bir OpenAPI belgesi indirir. Anahtar veya aracı 
 1. JSON dosyasını Postman’a aktarın, Bruno’da `bruno` klasörünü veya IDE’nizde .http dosyasını açın. Altı isteği de gönderin.
 2. Tablodaki yolu `paths` nesnesinde bulun ve `get` işlemini kontrol edin. HTTP 200 yalnızca belgeye erişildiğini doğrular. Maliyeti hesaplarken cTrader / TradeLocker seçeneğini belirleyin ve yalnızca API kullanıyorsanız kopyalayıcı sayısını sıfır yapın.
 
+### Hoppscotch · Bu istek hangi başlıkları kullanıyor?
+
+JSON dosyasını kaydedip aşağıdaki komutu çalıştırın. 34 kontrol, herkese açık altı API tanımını okur. MT4 ve MT5 için `GET /AccountSummary` işleminde `APIKey` ve `id` birlikte kullanılır. Trade Copier için `GET /CopiersByApiKey` işleminde yalnızca `ApiKey` başlığı da kullanılabilir. Bu testte kimlik bilgilerini boş bırakın.
+
+[metarpc-headers-tr.json](https://raw.githubusercontent.com/MetaRPC/MetaRPC/bd20544500b731add48cc67d04d10d3d44a5d02b/api-clients/hoppscotch/metarpc-headers-tr.json) · [Node.js 22+](https://nodejs.org/) · [Hoppscotch CLI](https://docs.hoppscotch.io/documentation/clients/cli/overview)
+
+```sh
+npx --yes --package=@hoppscotch/cli@0.31.4 hopp test metarpc-headers-tr.json
+```
+
 ### Insomnia · [YAML](https://github.com/MetaRPC/MetaRPC/raw/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/tr.yaml) · [OpenAPI](https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/tr.json)
 
 YAML koleksiyonunu indirip Insomnia’ya aktarın. Public ortamını seçip altı isteği de çalıştırın. 22 test herkese açık API tanımlarını denetler. OpenAPI bağlantısı istekleri testler olmadan içe aktarır.

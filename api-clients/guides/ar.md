@@ -7,6 +7,16 @@
 1. استورد ملف JSON في Postman أو افتح مجلد `bruno` في Bruno أو ملف .http في بيئة التطوير. أرسل الطلبات الستة.
 2. ابحث عن المسار الموضح في الجدول داخل الكائن `paths` وتحقق من وجود العملية get. تؤكد حالة HTTP 200 إمكانية الوصول إلى المواصفات فقط. لتقدير التكلفة اختر cTrader / TradeLocker واضبط عدد الناسخات على صفر إذا كنت تستخدم الواجهة البرمجية فقط.
 
+### Hoppscotch · ما الترويسات التي يستخدمها هذا الطلب؟
+
+احفظ ملف JSON وشغّل الأمر أدناه. تقرأ الاختبارات البالغ عددها 34 ستة تعريفات عامة لواجهات API. في MT4 وMT5 يستخدم `GET /AccountSummary` الترويستين `APIKey` و`id` معًا. يتيح Trade Copier استخدام ترويسة `ApiKey` وحدها مع `GET /CopiersByApiKey` كأحد الخيارات. اترك حقول بيانات الاعتماد فارغة أثناء الاختبار.
+
+[metarpc-headers-ar.json](https://raw.githubusercontent.com/MetaRPC/MetaRPC/bd20544500b731add48cc67d04d10d3d44a5d02b/api-clients/hoppscotch/metarpc-headers-ar.json) · [Node.js 22+](https://nodejs.org/) · [Hoppscotch CLI](https://docs.hoppscotch.io/documentation/clients/cli/overview)
+
+```sh
+npx --yes --package=@hoppscotch/cli@0.31.4 hopp test metarpc-headers-ar.json
+```
+
 ### Insomnia · [YAML](https://github.com/MetaRPC/MetaRPC/raw/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ar.yaml) · [OpenAPI](https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ar.json)
 
 نزّل مجموعة YAML واستوردها في Insomnia. اختر Public وشغّل الطلبات الستة. تفحص الاختبارات الـ 22 تعريفات واجهات API العامة. يستورد رابط OpenAPI الطلبات فقط من دون الاختبارات.

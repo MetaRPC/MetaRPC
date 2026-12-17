@@ -1,8 +1,12 @@
-# MetaRPC API checks for Postman, Bruno and HTTP clients
+# MetaRPC API checks for Hoppscotch, Insomnia, Postman and Bruno
 
 Does the platform you want document the operation you need? Check the six public API definitions before you write a client. Each request downloads a JSON document from mrpc.pro. Leave authentication empty. No account, paid connection or order is created.
 
 [English](guides/en.md) · [Español](guides/es.md) · [Português](guides/pt.md) · [Français](guides/fr.md) · [Русский](guides/ru.md) · [中文](guides/zh.md) · [日本語](guides/ja.md) · [한국어](guides/ko.md) · [العربية](guides/ar.md) · [हिन्दी](guides/hi.md) · [Bahasa Indonesia](guides/id.md) · [Türkçe](guides/tr.md) · [Tiếng Việt](guides/vi.md) · [ไทย](guides/th.md) · [বাংলা](guides/bn.md) · [اردو](guides/ur.md)
+
+## Check request headers in Hoppscotch
+
+[Run 34 checks in your language](hoppscotch/README.md). See why an account summary uses two headers and a copier list can use one. The collection only fetches the public definitions. It supports a JUnit report for CI.
 
 ## Check API coverage in Insomnia
 

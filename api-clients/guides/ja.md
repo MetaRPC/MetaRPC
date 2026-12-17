@@ -7,6 +7,16 @@
 1. Postman に JSON ファイルをインポートするか、Bruno で `bruno` フォルダーを開くか、IDE で .http ファイルを開きます。6つのリクエストを送信します。
 2. `paths` オブジェクトで表のパスを探し、get 操作があることを確認します。HTTP 200 は仕様書を取得できたことだけを示します。料金の見積もりでは cTrader / TradeLocker を選び、API のみを使う場合はコピアの数を 0 にします。
 
+### Hoppscotch · このリクエストで使うヘッダーは？
+
+JSON ファイルを保存し、下のコマンドを実行します。6 件の公開 API 定義を対象に 34 項目を確認します。MT4 と MT5 の `GET /AccountSummary` では `APIKey` と `id` を併用します。Trade Copier の `GET /CopiersByApiKey` では `ApiKey` ヘッダーだけを使う方法も選べます。このテストでは認証情報を空欄にしてください。
+
+[metarpc-headers-ja.json](https://raw.githubusercontent.com/MetaRPC/MetaRPC/bd20544500b731add48cc67d04d10d3d44a5d02b/api-clients/hoppscotch/metarpc-headers-ja.json) · [Node.js 22+](https://nodejs.org/) · [Hoppscotch CLI](https://docs.hoppscotch.io/documentation/clients/cli/overview)
+
+```sh
+npx --yes --package=@hoppscotch/cli@0.31.4 hopp test metarpc-headers-ja.json
+```
+
 ### Insomnia · [YAML](https://github.com/MetaRPC/MetaRPC/raw/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ja.yaml) · [OpenAPI](https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/ja.json)
 
 YAML コレクションをダウンロードして Insomnia にインポートします。Public を選び、6 件のリクエストをすべて実行します。22 項目のテストで公開 API 定義を確認できます。OpenAPI リンクからはテストを含まないリクエストのみをインポートできます。

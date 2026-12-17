@@ -7,6 +7,16 @@
 1. Postman-এ JSON ফাইলটি আমদানি করুন, Bruno-তে `bruno` ফোল্ডার খুলুন অথবা আপনার IDE-তে .http ফাইল খুলুন। ছয়টি অনুরোধ পাঠান।
 2. `paths` অবজেক্টে সারণির পথটি খুঁজুন এবং `get` অপারেশনটি যাচাই করুন। HTTP 200 শুধু নথিতে প্রবেশের সুবিধা নিশ্চিত করে। খরচ হিসাব করতে cTrader / TradeLocker বেছে নিন এবং শুধু API ব্যবহার করলে কপিয়ারের সংখ্যা শূন্য রাখুন।
 
+### Hoppscotch · এই অনুরোধে কোন হেডার লাগে?
+
+JSON ফাইলটি সংরক্ষণ করে নিচের কমান্ড চালান। ৩৪টি পরীক্ষায় ছয়টি প্রকাশ্য API সংজ্ঞা পড়া হয়। MT4 ও MT5-এ `GET /AccountSummary`-এর জন্য `APIKey` ও `id` একসঙ্গে ব্যবহার করা হয়। Trade Copier-এ `GET /CopiersByApiKey`-এর জন্য শুধু `ApiKey` হেডার ব্যবহারের বিকল্পও আছে। এই পরীক্ষায় লগইন ও কী-এর ঘর খালি রাখুন।
+
+[metarpc-headers-bn.json](https://raw.githubusercontent.com/MetaRPC/MetaRPC/bd20544500b731add48cc67d04d10d3d44a5d02b/api-clients/hoppscotch/metarpc-headers-bn.json) · [Node.js 22+](https://nodejs.org/) · [Hoppscotch CLI](https://docs.hoppscotch.io/documentation/clients/cli/overview)
+
+```sh
+npx --yes --package=@hoppscotch/cli@0.31.4 hopp test metarpc-headers-bn.json
+```
+
 ### Insomnia · [YAML](https://github.com/MetaRPC/MetaRPC/raw/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/bn.yaml) · [OpenAPI](https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/bn.json)
 
 YAML সংগ্রহ ডাউনলোড করে Insomnia-তে আমদানি করুন। Public বেছে নিয়ে ছয়টি অনুরোধই চালান। ২২টি পরীক্ষা প্রকাশ্য API সংজ্ঞা যাচাই করে। OpenAPI লিংক থেকে শুধু অনুরোধ আমদানি হয়, পরীক্ষা নয়।

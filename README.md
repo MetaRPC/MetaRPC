@@ -18,7 +18,7 @@ This is the official MetaRPC developer account. We provide APIs, SDKs and softwa
 | **Learn by example** — product walkthroughs and implementation guides | [Browse tutorials](https://mrpc.pro/tutorials?lang=en&utm_source=github&utm_medium=referral&utm_campaign=profile_sdk_directory&utm_content=tutorials) |
 | **Check a broker server** — compare latency from Germany and Singapore | [Check broker latency](https://mrpc.pro/broker-ping?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=profile_en) |
 | **MT4 and MT5 latency notebook** — compare 7,311 server listings and test the effect of a 10 ms margin | [Open notebooks in 16 languages and download the CSV](https://github.com/MetaRPC/MetaRPC/tree/main/latency) |
-| **Compare six APIs without credentials** | [Open the Insomnia, Postman, Bruno and IDE checks in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/api-clients) |
+| **Compare six APIs without credentials** | [Open the Hoppscotch, Insomnia, Postman, Bruno and IDE checks in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/api-clients) |
 | **MT4 and MT5 in C#** — distinguish an offline terminal from a missing status flag | [Run ten local checks with both .NET SDKs](https://github.com/MetaRPC/MetaRPC/tree/main/dotnet) |
 | **MT5 account history** — separate deposits from trade results | [Run a SQL report in your browser](https://github.com/MetaRPC/MetaRPC/tree/main/history-sql) |
 
@@ -61,6 +61,8 @@ This is the official MetaRPC developer account. We provide APIs, SDKs and softwa
 [Search MetaRPC documentation offline](docs-mcp/README.md) or [connect the MetaTrader documentation MCP server to VS Code](docs-mcp/README.md#vs-code). Compare MT4 and MT5 headers, find a copier endpoint or open one of 41 SDK repositories. The local examples cover six APIs in 16 languages and require no account or API key.
 
 ## Which headers do I need for MT4, MT5 or Trade Copier?
+
+[Check the published headers with Hoppscotch](https://github.com/MetaRPC/MetaRPC/tree/main/api-clients/hoppscotch). Run 34 checks across six APIs and save a JUnit report without a key. Choose from 16 languages.
 
 Choose a language in the [interactive header lab](https://github.com/MetaRPC/MetaRPC/tree/main/request-lab). Start with an MT5 account summary, then switch to the copier list. See why one needs a terminal ID and the other only needs an API key. The lab also covers cTrader, TradeLocker and Cloud EA.
 

@@ -7,6 +7,16 @@ Each GET downloads a public OpenAPI document. You need no key or broker login. T
 1. Import the JSON file into Postman, open the `bruno` folder in Bruno, or open the .http file in your IDE. Send the six requests.
 2. Find the listed path inside the `paths` object and check its `get` operation. HTTP 200 confirms access to the specification only. For a cost estimate, choose cTrader / TradeLocker and set the copier count to zero if you use only the API.
 
+### Hoppscotch · Which headers does this request use?
+
+Save the JSON file and run the command below. The 34 checks read six public API definitions. For MT4 and MT5, `GET /AccountSummary` lists `APIKey` and `id` together. Trade Copier lists `ApiKey` as a standalone option for `GET /CopiersByApiKey`. Leave all credentials blank for this test.
+
+[metarpc-headers-en.json](https://raw.githubusercontent.com/MetaRPC/MetaRPC/bd20544500b731add48cc67d04d10d3d44a5d02b/api-clients/hoppscotch/metarpc-headers-en.json) · [Node.js 22+](https://nodejs.org/) · [Hoppscotch CLI](https://docs.hoppscotch.io/documentation/clients/cli/overview)
+
+```sh
+npx --yes --package=@hoppscotch/cli@0.31.4 hopp test metarpc-headers-en.json
+```
+
 ### Insomnia · [YAML](https://github.com/MetaRPC/MetaRPC/raw/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/en.yaml) · [OpenAPI](https://raw.githubusercontent.com/MetaRPC/MetaRPC/bb9b215a497d002ed1785da68b1b32af5f01accf/api-clients/insomnia/en.json)
 
 Download the YAML collection, import it in Insomnia, select Public and run all six requests. The 22 checks read the public API definitions. The OpenAPI shortcut imports the requests without the tests.
