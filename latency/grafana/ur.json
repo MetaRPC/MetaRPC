@@ -1,0 +1,522 @@
+{
+  "__inputs": [
+    {
+      "name": "DS_COUNTS",
+      "label": "TestData",
+      "description": "Grafana TestData",
+      "type": "datasource",
+      "pluginId": "grafana-testdata-datasource",
+      "pluginName": "TestData"
+    }
+  ],
+  "title": "MT4 اور MT5 کی تاخیر کا ڈیٹا · اردو",
+  "description": "پیمائش کی تاریخ: 2026-12-15۔ پلیٹ فارم اور ملی سیکنڈ میں پنگ کے فرق کے لحاظ سے سرورز کی تعداد دیکھ کر جرمنی اور سنگاپور کا موازنہ کریں۔ فائل میں سرور کے نام شامل نہیں ہیں اور تلاش کے فلٹر لاگو نہیں ہوتے۔",
+  "schemaVersion": 41,
+  "version": 1,
+  "id": null,
+  "uid": null,
+  "editable": true,
+  "tags": [
+    "MetaRPC",
+    "MT4",
+    "MT5",
+    "latency"
+  ],
+  "timepicker": {
+    "hidden": true
+  },
+  "refresh": "",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "type": "text",
+      "title": "کس خطے سے پنگ کم ہے؟",
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 5
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "**MetaRPC · 2026-12-15 · 7 311**  \n[پنگ چیک کریں](https://mrpc.pro/broker-ping?lang=ur&utm_source=grafana&utm_medium=referral&utm_campaign=latency_regions&utm_content=server_ur) · [MT4 / MT5 SDKs](https://mrpc.pro/api?lang=ur&utm_source=grafana&utm_medium=referral&utm_campaign=latency_regions&utm_content=sdk_ur#sdk-directory) · [MT4 اور MT5 ٹریڈ کاپیئر](https://mrpc.pro/tools/copier-sizing?lang=ur&utm_source=grafana&utm_medium=referral&utm_campaign=latency_regions&utm_content=sizing_ur)"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "جرمنی ↓",
+      "id": 2,
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "کم پنگ",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#5794F2"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "n\n3097"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "سنگاپور ↓",
+      "id": 3,
+      "gridPos": {
+        "x": 6,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "کم پنگ",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#40C8AE"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "n\n1353"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "متعدد گیٹ وے ممکن ہیں",
+      "id": 4,
+      "gridPos": {
+        "x": 12,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "دونوں خطوں میں ایک ملی سیکنڈ میں ملنے والے جواب الگ الگ رسائی کے مقامات سے آ سکتے ہیں۔ اگر مجموعہ 100 ملی سیکنڈ سے کم ہو تو یہ مثال کوئی خطہ منتخب نہیں کرتی۔",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#B99BE9"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "n\n2805"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "صرف ایک مقام سے جواب",
+      "id": 5,
+      "gridPos": {
+        "x": 18,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "56 سرورز کے لیے صرف ایک مقام سے جواب ملا۔",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#FFB357"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "n\n56"
+        }
+      ]
+    },
+    {
+      "type": "barchart",
+      "title": "پلیٹ فارم · کم پنگ",
+      "id": 6,
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 10
+      },
+      "description": "دونوں خطوں میں ایک ملی سیکنڈ میں ملنے والے جواب الگ الگ رسائی کے مقامات سے آ سکتے ہیں۔ اگر مجموعہ 100 ملی سیکنڈ سے کم ہو تو یہ مثال کوئی خطہ منتخب نہیں کرتی۔",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "platform,de,sg,multiple,missing\nMT4,1114,753,1660,47\nMT5,1983,600,1145,9"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 95,
+            "lineWidth": 0
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "de"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "جرمنی ↓"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sg"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "سنگاپور ↓"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#40C8AE"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "multiple"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "متعدد گیٹ وے ممکن ہیں"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B99BE9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "missing"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "صرف ایک مقام سے جواب"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB357"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "orientation": "vertical",
+        "barRadius": 0.1,
+        "showValue": "always",
+        "groupWidth": 0.72,
+        "barWidth": 0.92,
+        "stacking": "none",
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list"
+        }
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "پنگ کا فرق · حد کے اندر",
+      "id": 7,
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 10
+      },
+      "description": "کم پنگ · حد کے اندر ≤ 10 ms → 50 ms",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "margin,MT4,MT5\n1 ms,4,0\n5 ms,5,1\n10 ms,20,6\n20 ms,52,11\n50 ms,97,46\n100 ms,250,146"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 95,
+            "lineWidth": 0
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MT4"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "MT4"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MT5"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "MT5"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#40C8AE"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "orientation": "vertical",
+        "barRadius": 0.1,
+        "showValue": "never",
+        "groupWidth": 0.72,
+        "barWidth": 0.92,
+        "stacking": "normal",
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "title": "ہم پیمائش کیسے کرتے ہیں",
+      "id": 8,
+      "gridPos": {
+        "x": 0,
+        "y": 19,
+        "w": 12,
+        "h": 9
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "دونوں خطوں میں ایک ملی سیکنڈ میں ملنے والے جواب الگ الگ رسائی کے مقامات سے آ سکتے ہیں۔ اگر مجموعہ 100 ملی سیکنڈ سے کم ہو تو یہ مثال کوئی خطہ منتخب نہیں کرتی۔\n\nنیٹ ورک کے وقت میں آرڈر پر عمل کا وقت شامل نہیں۔ ہر حد پر ایسے قابل موازنہ سرور گنے جاتے ہیں جن کا فرق اس حد سے زیادہ نہیں۔"
+      }
+    },
+    {
+      "type": "text",
+      "title": "حد کے اندر · 10 ms → 50 ms",
+      "id": 9,
+      "gridPos": {
+        "x": 12,
+        "y": 19,
+        "w": 12,
+        "h": 9
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "| پلیٹ فارم | ≤ 10 ms | ≤ 50 ms | Δ |\n| --- | ---: | ---: | ---: |\n| MT4 | 20 | 97 | +77 |\n| MT5 | 6 | 46 | +40 |\n| **MT4 + MT5** | **26** | **143** | **+117** |\n\n[تمام 7311 بروکر سرورز کا پنگ دیکھیں](https://mrpc.pro/broker-ping?lang=ur&utm_source=grafana&utm_medium=referral&utm_campaign=latency_regions&utm_content=server_ur)"
+      }
+    }
+  ]
+}

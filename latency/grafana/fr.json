@@ -1,0 +1,522 @@
+{
+  "__inputs": [
+    {
+      "name": "DS_COUNTS",
+      "label": "TestData",
+      "description": "Grafana TestData",
+      "type": "datasource",
+      "pluginId": "grafana-testdata-datasource",
+      "pluginName": "TestData"
+    }
+  ],
+  "title": "Données de latence MT4 et MT5 · Français",
+  "description": "Date de mesure : 2026-12-15. Comparez l’Allemagne et Singapour à partir du nombre de serveurs par plateforme et par écart de latence en millisecondes. Le fichier exclut les noms des serveurs et ignore les filtres de recherche.",
+  "schemaVersion": 41,
+  "version": 1,
+  "id": null,
+  "uid": null,
+  "editable": true,
+  "tags": [
+    "MetaRPC",
+    "MT4",
+    "MT5",
+    "latency"
+  ],
+  "timepicker": {
+    "hidden": true
+  },
+  "refresh": "",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "type": "text",
+      "title": "Depuis quelle région le temps de réponse est-il le plus court ?",
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 5
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "**MetaRPC · 2026-12-15 · 7 311**  \n[Voir le ping](https://mrpc.pro/broker-ping?lang=fr&utm_source=grafana&utm_medium=referral&utm_campaign=latency_regions&utm_content=server_fr) · [MT4 / MT5 SDKs](https://mrpc.pro/api?lang=fr&utm_source=grafana&utm_medium=referral&utm_campaign=latency_regions&utm_content=sdk_fr#sdk-directory) · [Copieur de transactions MT4 et MT5](https://mrpc.pro/tools/copier-sizing?lang=fr&utm_source=grafana&utm_medium=referral&utm_campaign=latency_regions&utm_content=sizing_fr)"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Allemagne ↓",
+      "id": 2,
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "Latence minimale",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#5794F2"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "n\n3097"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Singapour ↓",
+      "id": 3,
+      "gridPos": {
+        "x": 6,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "Latence minimale",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#40C8AE"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "n\n1353"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Plusieurs accès possibles",
+      "id": 4,
+      "gridPos": {
+        "x": 12,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "Deux réponses de 1 ms peuvent provenir de points d’accès différents. Si la somme est inférieure à 100 ms, cet exemple ne départage pas les régions.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#B99BE9"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "n\n2805"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Une seule réponse",
+      "id": 5,
+      "gridPos": {
+        "x": 18,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "Pour 56 serveurs, un seul site a obtenu une réponse.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#FFB357"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "n\n56"
+        }
+      ]
+    },
+    {
+      "type": "barchart",
+      "title": "Plateforme · Latence minimale",
+      "id": 6,
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 10
+      },
+      "description": "Deux réponses de 1 ms peuvent provenir de points d’accès différents. Si la somme est inférieure à 100 ms, cet exemple ne départage pas les régions.",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "platform,de,sg,multiple,missing\nMT4,1114,753,1660,47\nMT5,1983,600,1145,9"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 95,
+            "lineWidth": 0
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "de"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Allemagne ↓"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sg"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Singapour ↓"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#40C8AE"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "multiple"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Plusieurs accès possibles"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B99BE9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "missing"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Une seule réponse"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB357"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "orientation": "vertical",
+        "barRadius": 0.1,
+        "showValue": "always",
+        "groupWidth": 0.72,
+        "barWidth": 0.92,
+        "stacking": "none",
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list"
+        }
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "Écart de latence · Dans la marge",
+      "id": 7,
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 10
+      },
+      "description": "Latence minimale · Dans la marge ≤ 10 ms → 50 ms",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "margin,MT4,MT5\n1 ms,4,0\n5 ms,5,1\n10 ms,20,6\n20 ms,52,11\n50 ms,97,46\n100 ms,250,146"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 95,
+            "lineWidth": 0
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MT4"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "MT4"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MT5"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "MT5"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#40C8AE"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "orientation": "vertical",
+        "barRadius": 0.1,
+        "showValue": "never",
+        "groupWidth": 0.72,
+        "barWidth": 0.92,
+        "stacking": "normal",
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "title": "Comment nous mesurons",
+      "id": 8,
+      "gridPos": {
+        "x": 0,
+        "y": 19,
+        "w": 12,
+        "h": 9
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "Deux réponses de 1 ms peuvent provenir de points d’accès différents. Si la somme est inférieure à 100 ms, cet exemple ne départage pas les régions.\n\nLe temps réseau exclut l’exécution des ordres. Chaque seuil inclut les serveurs comparables dont l’écart ne dépasse pas cette valeur."
+      }
+    },
+    {
+      "type": "text",
+      "title": "Dans la marge · 10 ms → 50 ms",
+      "id": 9,
+      "gridPos": {
+        "x": 12,
+        "y": 19,
+        "w": 12,
+        "h": 9
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "| Plateforme | ≤ 10 ms | ≤ 50 ms | Δ |\n| --- | ---: | ---: | ---: |\n| MT4 | 20 | 97 | +77 |\n| MT5 | 6 | 46 | +40 |\n| **MT4 + MT5** | **26** | **143** | **+117** |\n\n[Voir le ping vers tous les serveurs de courtiers (7311)](https://mrpc.pro/broker-ping?lang=fr&utm_source=grafana&utm_medium=referral&utm_campaign=latency_regions&utm_content=server_fr)"
+      }
+    }
+  ]
+}

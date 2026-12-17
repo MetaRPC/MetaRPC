@@ -1,0 +1,522 @@
+{
+  "__inputs": [
+    {
+      "name": "DS_COUNTS",
+      "label": "TestData",
+      "description": "Grafana TestData",
+      "type": "datasource",
+      "pluginId": "grafana-testdata-datasource",
+      "pluginName": "TestData"
+    }
+  ],
+  "title": "MT4・MT5 の遅延データ · 日本語",
+  "description": "測定日：2026-12-15 プラットフォームと応答時間の差（ミリ秒）ごとに集計したサーバー数で、ドイツとシンガポールを比較できます。ダウンロードにはサーバー名は含まれず、検索条件も反映されません。",
+  "schemaVersion": 41,
+  "version": 1,
+  "id": null,
+  "uid": null,
+  "editable": true,
+  "tags": [
+    "MetaRPC",
+    "MT4",
+    "MT5",
+    "latency"
+  ],
+  "timepicker": {
+    "hidden": true
+  },
+  "refresh": "",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "type": "text",
+      "title": "どちらの地域からの応答が速いか？",
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 5
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "**MetaRPC · 2026-12-15 · 7 311**  \n[Pingを確認](https://mrpc.pro/broker-ping?lang=ja&utm_source=grafana&utm_medium=referral&utm_campaign=latency_regions&utm_content=server_ja) · [MT4 / MT5 SDKs](https://mrpc.pro/api?lang=ja&utm_source=grafana&utm_medium=referral&utm_campaign=latency_regions&utm_content=sdk_ja#sdk-directory) · [MT4・MT5 トレードコピアー](https://mrpc.pro/tools/copier-sizing?lang=ja&utm_source=grafana&utm_medium=referral&utm_campaign=latency_regions&utm_content=sizing_ja)"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "ドイツ ↓",
+      "id": 2,
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "低遅延の地域",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#5794F2"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "n\n3097"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "シンガポール ↓",
+      "id": 3,
+      "gridPos": {
+        "x": 6,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "低遅延の地域",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#40C8AE"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "n\n1353"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "複数の接続先の可能性",
+      "id": 4,
+      "gridPos": {
+        "x": 12,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "両方の地域で 1 ミリ秒の応答があっても、接続先が異なる場合があります。合計が 100 ミリ秒未満なら、この例では地域を選びません。",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#B99BE9"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "n\n2805"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "片方のみ応答",
+      "id": 5,
+      "gridPos": {
+        "x": 18,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "56 台のサーバーは片方の地域でのみ応答しました。",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#FFB357"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "n\n56"
+        }
+      ]
+    },
+    {
+      "type": "barchart",
+      "title": "プラットフォーム · 低遅延の地域",
+      "id": 6,
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 10
+      },
+      "description": "両方の地域で 1 ミリ秒の応答があっても、接続先が異なる場合があります。合計が 100 ミリ秒未満なら、この例では地域を選びません。",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "platform,de,sg,multiple,missing\nMT4,1114,753,1660,47\nMT5,1983,600,1145,9"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 95,
+            "lineWidth": 0
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "de"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "ドイツ ↓"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sg"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "シンガポール ↓"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#40C8AE"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "multiple"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "複数の接続先の可能性"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B99BE9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "missing"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "片方のみ応答"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB357"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "orientation": "vertical",
+        "barRadius": 0.1,
+        "showValue": "always",
+        "groupWidth": 0.72,
+        "barWidth": 0.92,
+        "stacking": "none",
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list"
+        }
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "応答時間の差 · 許容差内",
+      "id": 7,
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 10
+      },
+      "description": "低遅延の地域 · 許容差内 ≤ 10 ms → 50 ms",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "margin,MT4,MT5\n1 ms,4,0\n5 ms,5,1\n10 ms,20,6\n20 ms,52,11\n50 ms,97,46\n100 ms,250,146"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 95,
+            "lineWidth": 0
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MT4"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "MT4"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MT5"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "MT5"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#40C8AE"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "orientation": "vertical",
+        "barRadius": 0.1,
+        "showValue": "never",
+        "groupWidth": 0.72,
+        "barWidth": 0.92,
+        "stacking": "normal",
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "title": "測定方法",
+      "id": 8,
+      "gridPos": {
+        "x": 0,
+        "y": 19,
+        "w": 12,
+        "h": 9
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "両方の地域で 1 ミリ秒の応答があっても、接続先が異なる場合があります。合計が 100 ミリ秒未満なら、この例では地域を選びません。\n\n注文の執行時間は含みません。各しきい値の棒は、比較可能なサーバーのうち、応答時間の差がその値以下の件数を示します。"
+      }
+    },
+    {
+      "type": "text",
+      "title": "許容差内 · 10 ms → 50 ms",
+      "id": 9,
+      "gridPos": {
+        "x": 12,
+        "y": 19,
+        "w": 12,
+        "h": 9
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "| プラットフォーム | ≤ 10 ms | ≤ 50 ms | Δ |\n| --- | ---: | ---: | ---: |\n| MT4 | 20 | 97 | +77 |\n| MT5 | 6 | 46 | +40 |\n| **MT4 + MT5** | **26** | **143** | **+117** |\n\n[全7311台のブローカーサーバーのPing値を見る](https://mrpc.pro/broker-ping?lang=ja&utm_source=grafana&utm_medium=referral&utm_campaign=latency_regions&utm_content=server_ja)"
+      }
+    }
+  ]
+}

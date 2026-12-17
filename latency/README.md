@@ -4,6 +4,10 @@ A broker server answers in **1 ms from both Germany and Singapore**. Should your
 
 These notebooks use a frozen summary of the [MetaRPC network measurements](https://mrpc.pro/broker-ping?lang=en&utm_source=github&utm_medium=referral&utm_campaign=broker_latency&utm_content=table_en) from **15 December 2026**. Each row represents a server listing. Brokers may have several listings. The 7,311 rows include 56 with just one response. Another 1,644 silent entries were excluded. Old addresses may have changed hands.
 
+## Prefer Grafana?
+
+[Import a broker latency dashboard in 16 languages](grafana/README.md). See the two platforms side by side, then compare how many listings fall within 10 ms and 50 ms. It uses the same fixed data and the built-in TestData source.
+
 ## Try changing one assumption
 
 1. Open a notebook below. You can read the tables on GitHub, download the file for Jupyter or run it in Colab with a Google account. Use only the bundled numbers. No broker account, API key, installation cell, file upload or network request is needed by the code.

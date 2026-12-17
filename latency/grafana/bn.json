@@ -1,0 +1,522 @@
+{
+  "__inputs": [
+    {
+      "name": "DS_COUNTS",
+      "label": "TestData",
+      "description": "Grafana TestData",
+      "type": "datasource",
+      "pluginId": "grafana-testdata-datasource",
+      "pluginName": "TestData"
+    }
+  ],
+  "title": "MT4 এবং MT5-এর ল্যাটেন্সির ডেটা · বাংলা",
+  "description": "পরিমাপের তারিখ: 2026-12-15। প্ল্যাটফর্ম এবং মিলিসেকেন্ডে পিংয়ের পার্থক্য অনুযায়ী সার্ভারের সংখ্যা দিয়ে জার্মানি ও সিঙ্গাপুরের তুলনা করুন। ফাইলে সার্ভারের নাম থাকে না এবং অনুসন্ধানের ফিল্টার প্রয়োগ করা হয় না।",
+  "schemaVersion": 41,
+  "version": 1,
+  "id": null,
+  "uid": null,
+  "editable": true,
+  "tags": [
+    "MetaRPC",
+    "MT4",
+    "MT5",
+    "latency"
+  ],
+  "timepicker": {
+    "hidden": true
+  },
+  "refresh": "",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "type": "text",
+      "title": "কোন অঞ্চল থেকে পিং কম?",
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 5
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "**MetaRPC · 2026-12-15 · 7 311**  \n[পিং দেখুন](https://mrpc.pro/broker-ping?lang=bn&utm_source=grafana&utm_medium=referral&utm_campaign=latency_regions&utm_content=server_bn) · [MT4 / MT5 SDKs](https://mrpc.pro/api?lang=bn&utm_source=grafana&utm_medium=referral&utm_campaign=latency_regions&utm_content=sdk_bn#sdk-directory) · [MT4 ও MT5 ট্রেড কপিয়ার](https://mrpc.pro/tools/copier-sizing?lang=bn&utm_source=grafana&utm_medium=referral&utm_campaign=latency_regions&utm_content=sizing_bn)"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "জার্মানি ↓",
+      "id": 2,
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "কম পিং",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#5794F2"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "n\n3097"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "সিঙ্গাপুর ↓",
+      "id": 3,
+      "gridPos": {
+        "x": 6,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "কম পিং",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#40C8AE"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "n\n1353"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "একাধিক গেটওয়ে থাকতে পারে",
+      "id": 4,
+      "gridPos": {
+        "x": 12,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "দুই অঞ্চলেই ১ মিলিসেকেন্ডে পাওয়া উত্তর দুটি আলাদা অ্যাক্সেস পয়েন্ট থেকে আসতে পারে। যোগফল ১০০ মিলিসেকেন্ডের কম হলে এই উদাহরণে কোনো অঞ্চল বেছে নেওয়া হয় না।",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#B99BE9"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "n\n2805"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "শুধু এক স্থান থেকে সাড়া",
+      "id": 5,
+      "gridPos": {
+        "x": 18,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "56টি সার্ভারের জন্য শুধু একটি স্থান থেকে উত্তর পাওয়া গেছে।",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#FFB357"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "n\n56"
+        }
+      ]
+    },
+    {
+      "type": "barchart",
+      "title": "প্ল্যাটফর্ম · কম পিং",
+      "id": 6,
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 10
+      },
+      "description": "দুই অঞ্চলেই ১ মিলিসেকেন্ডে পাওয়া উত্তর দুটি আলাদা অ্যাক্সেস পয়েন্ট থেকে আসতে পারে। যোগফল ১০০ মিলিসেকেন্ডের কম হলে এই উদাহরণে কোনো অঞ্চল বেছে নেওয়া হয় না।",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "platform,de,sg,multiple,missing\nMT4,1114,753,1660,47\nMT5,1983,600,1145,9"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 95,
+            "lineWidth": 0
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "de"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "জার্মানি ↓"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sg"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "সিঙ্গাপুর ↓"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#40C8AE"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "multiple"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "একাধিক গেটওয়ে থাকতে পারে"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B99BE9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "missing"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "শুধু এক স্থান থেকে সাড়া"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB357"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "orientation": "vertical",
+        "barRadius": 0.1,
+        "showValue": "always",
+        "groupWidth": 0.72,
+        "barWidth": 0.92,
+        "stacking": "none",
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list"
+        }
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "পিংয়ের পার্থক্য · সীমার মধ্যে",
+      "id": 7,
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 10
+      },
+      "description": "কম পিং · সীমার মধ্যে ≤ 10 ms → 50 ms",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "margin,MT4,MT5\n1 ms,4,0\n5 ms,5,1\n10 ms,20,6\n20 ms,52,11\n50 ms,97,46\n100 ms,250,146"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 95,
+            "lineWidth": 0
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MT4"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "MT4"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MT5"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "MT5"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#40C8AE"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "orientation": "vertical",
+        "barRadius": 0.1,
+        "showValue": "never",
+        "groupWidth": 0.72,
+        "barWidth": 0.92,
+        "stacking": "normal",
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "title": "আমরা কীভাবে মাপি",
+      "id": 8,
+      "gridPos": {
+        "x": 0,
+        "y": 19,
+        "w": 12,
+        "h": 9
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "দুই অঞ্চলেই ১ মিলিসেকেন্ডে পাওয়া উত্তর দুটি আলাদা অ্যাক্সেস পয়েন্ট থেকে আসতে পারে। যোগফল ১০০ মিলিসেকেন্ডের কম হলে এই উদাহরণে কোনো অঞ্চল বেছে নেওয়া হয় না।\n\nনেটওয়ার্ক সময়ে অর্ডার কার্যকরের সময় ধরা হয়নি। প্রতিটি সীমায় তুলনাযোগ্য সার্ভারগুলোর মধ্যে যাদের পার্থক্য ওই সীমার বেশি নয় তাদের সংখ্যা দেখানো হয়।"
+      }
+    },
+    {
+      "type": "text",
+      "title": "সীমার মধ্যে · 10 ms → 50 ms",
+      "id": 9,
+      "gridPos": {
+        "x": 12,
+        "y": 19,
+        "w": 12,
+        "h": 9
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "| প্ল্যাটফর্ম | ≤ 10 ms | ≤ 50 ms | Δ |\n| --- | ---: | ---: | ---: |\n| MT4 | 20 | 97 | +77 |\n| MT5 | 6 | 46 | +40 |\n| **MT4 + MT5** | **26** | **143** | **+117** |\n\n[সব 7311টি ব্রোকার সার্ভারের পিং দেখুন](https://mrpc.pro/broker-ping?lang=bn&utm_source=grafana&utm_medium=referral&utm_campaign=latency_regions&utm_content=server_bn)"
+      }
+    }
+  ]
+}

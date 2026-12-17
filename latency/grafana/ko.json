@@ -1,0 +1,522 @@
+{
+  "__inputs": [
+    {
+      "name": "DS_COUNTS",
+      "label": "TestData",
+      "description": "Grafana TestData",
+      "type": "datasource",
+      "pluginId": "grafana-testdata-datasource",
+      "pluginName": "TestData"
+    }
+  ],
+  "title": "MT4 및 MT5 지연 시간 데이터 · 한국어",
+  "description": "측정일: 2026-12-15 플랫폼과 지연 시간 차이(밀리초)별 서버 수로 독일과 싱가포르를 비교하세요. 다운로드 파일에는 서버 이름이 포함되지 않으며 검색 필터가 적용되지 않습니다.",
+  "schemaVersion": 41,
+  "version": 1,
+  "id": null,
+  "uid": null,
+  "editable": true,
+  "tags": [
+    "MetaRPC",
+    "MT4",
+    "MT5",
+    "latency"
+  ],
+  "timepicker": {
+    "hidden": true
+  },
+  "refresh": "",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "type": "text",
+      "title": "어느 지역에서 지연 시간이 더 짧을까요?",
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 5
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "**MetaRPC · 2026-12-15 · 7 311**  \n[핑 확인](https://mrpc.pro/broker-ping?lang=ko&utm_source=grafana&utm_medium=referral&utm_campaign=latency_regions&utm_content=server_ko) · [MT4 / MT5 SDKs](https://mrpc.pro/api?lang=ko&utm_source=grafana&utm_medium=referral&utm_campaign=latency_regions&utm_content=sdk_ko#sdk-directory) · [MT4 / MT5 거래 복사기](https://mrpc.pro/tools/copier-sizing?lang=ko&utm_source=grafana&utm_medium=referral&utm_campaign=latency_regions&utm_content=sizing_ko)"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "독일 ↓",
+      "id": 2,
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "더 짧은 지연 시간",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#5794F2"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "n\n3097"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "싱가포르 ↓",
+      "id": 3,
+      "gridPos": {
+        "x": 6,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "더 짧은 지연 시간",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#40C8AE"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "n\n1353"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "접속 지점이 여러 곳일 가능성",
+      "id": 4,
+      "gridPos": {
+        "x": 12,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "두 지역에서 각각 1밀리초 만에 도착한 응답은 서로 다른 접속 지점에서 왔을 수 있습니다. 합계가 100밀리초 미만이면 이 예제에서는 지역을 선택하지 않습니다.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#B99BE9"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "n\n2805"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "한 곳만 응답",
+      "id": 5,
+      "gridPos": {
+        "x": 18,
+        "y": 5,
+        "w": 6,
+        "h": 4
+      },
+      "description": "서버 56대는 한 지역에서만 응답했습니다.",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#FFB357"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "n\n56"
+        }
+      ]
+    },
+    {
+      "type": "barchart",
+      "title": "플랫폼 · 더 짧은 지연 시간",
+      "id": 6,
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 10
+      },
+      "description": "두 지역에서 각각 1밀리초 만에 도착한 응답은 서로 다른 접속 지점에서 왔을 수 있습니다. 합계가 100밀리초 미만이면 이 예제에서는 지역을 선택하지 않습니다.",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "platform,de,sg,multiple,missing\nMT4,1114,753,1660,47\nMT5,1983,600,1145,9"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 95,
+            "lineWidth": 0
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "de"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "독일 ↓"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sg"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "싱가포르 ↓"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#40C8AE"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "multiple"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "접속 지점이 여러 곳일 가능성"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B99BE9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "missing"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "한 곳만 응답"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB357"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "orientation": "vertical",
+        "barRadius": 0.1,
+        "showValue": "always",
+        "groupWidth": 0.72,
+        "barWidth": 0.92,
+        "stacking": "none",
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list"
+        }
+      }
+    },
+    {
+      "type": "barchart",
+      "title": "응답 시간 차이 · 허용 범위 내",
+      "id": 7,
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 10
+      },
+      "description": "더 짧은 지연 시간 · 허용 범위 내 ≤ 10 ms → 50 ms",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "${DS_COUNTS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "${DS_COUNTS}"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "margin,MT4,MT5\n1 ms,4,0\n5 ms,5,1\n10 ms,20,6\n20 ms,52,11\n50 ms,97,46\n100 ms,250,146"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 95,
+            "lineWidth": 0
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MT4"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "MT4"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "MT5"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "MT5"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#40C8AE"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "orientation": "vertical",
+        "barRadius": 0.1,
+        "showValue": "never",
+        "groupWidth": 0.72,
+        "barWidth": 0.92,
+        "stacking": "normal",
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "title": "측정 방법",
+      "id": 8,
+      "gridPos": {
+        "x": 0,
+        "y": 19,
+        "w": 12,
+        "h": 9
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "두 지역에서 각각 1밀리초 만에 도착한 응답은 서로 다른 접속 지점에서 왔을 수 있습니다. 합계가 100밀리초 미만이면 이 예제에서는 지역을 선택하지 않습니다.\n\n네트워크 응답 시간에는 주문 체결 시간이 포함되지 않습니다. 각 기준값의 막대는 비교 가능한 서버 중 응답 시간 차이가 해당 값 이하인 수를 나타냅니다."
+      }
+    },
+    {
+      "type": "text",
+      "title": "허용 범위 내 · 10 ms → 50 ms",
+      "id": 9,
+      "gridPos": {
+        "x": 12,
+        "y": 19,
+        "w": 12,
+        "h": 9
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "| 플랫폼 | ≤ 10 ms | ≤ 50 ms | Δ |\n| --- | ---: | ---: | ---: |\n| MT4 | 20 | 97 | +77 |\n| MT5 | 6 | 46 | +40 |\n| **MT4 + MT5** | **26** | **143** | **+117** |\n\n[브로커 서버 7311개의 핑 모두 보기](https://mrpc.pro/broker-ping?lang=ko&utm_source=grafana&utm_medium=referral&utm_campaign=latency_regions&utm_content=server_ko)"
+      }
+    }
+  ]
+}
