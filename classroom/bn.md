@@ -2,6 +2,8 @@
 
 [🌐 16](README.md) · [Moodle XML](metatrader-bn.xml) · [OpenAPI](../api-clients/guides/bn.md) · [MT5 · 10019](../copier-lab/review/bn.md)
 
+YouTube · [ভিডিও এম্বেড করুন](videos/bn.md) · HTML
+
 MT5 · [অনুরোধটি কি সম্পন্ন হয়েছে?](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/classroom/mt5/mt5-bn.pdf) (PDF)
 
 ## 1. MT4 / MT5 · GET /AccountSummary

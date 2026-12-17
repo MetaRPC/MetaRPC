@@ -2,6 +2,8 @@
 
 [🌐 16](README.md) · [Moodle XML](metatrader-id.xml) · [OpenAPI](../api-clients/guides/id.md) · [MT5 · 10019](../copier-lab/review/id.md)
 
+YouTube · [Sematkan video](videos/id.md) · HTML
+
 MT5 · [Apakah permintaan selesai?](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/classroom/mt5/mt5-id.pdf) (PDF)
 
 ## 1. MT4 / MT5 · GET /AccountSummary

@@ -2,6 +2,8 @@
 
 [🌐 16](README.md) · [Moodle XML](metatrader-vi.xml) · [OpenAPI](../api-clients/guides/vi.md) · [MT5 · 10019](../copier-lab/review/vi.md)
 
+YouTube · [Nhúng video](videos/vi.md) · HTML
+
 MT5 · [Yêu cầu đã hoàn tất chưa?](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/classroom/mt5/mt5-vi.pdf) (PDF)
 
 ## 1. MT4 / MT5 · GET /AccountSummary

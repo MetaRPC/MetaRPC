@@ -2,6 +2,8 @@
 
 [🌐 16](README.md) · [Moodle XML](metatrader-ja.xml) · [OpenAPI](../api-clients/guides/ja.md) · [MT5 · 10019](../copier-lab/review/ja.md)
 
+YouTube · [動画を埋め込む](videos/ja.md) · HTML
+
 MT5 · [リクエストは完了した？](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/classroom/mt5/mt5-ja.pdf) (PDF)
 
 ## 1. MT4 / MT5 · GET /AccountSummary

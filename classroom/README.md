@@ -1,5 +1,7 @@
 # MetaTrader API and copier quiz for Moodle
 
+[Embed a video lesson and its transcript in your course or blog](videos/README.md) · 16 languages, including the English MT4, MT5, EA and Trade Copier recordings.
+
 [MT5 return codes · Printable exercise in 16 languages](mt5/README.md) · Match three sample responses to their outcomes, then watch the position check in your language.
 
 Which headers go together on MT4 and MT5? What does a follower request of 100 lots mean when the master filled 0.01? Six questions cover these cases, cTrader, TradeLocker and Cloud EA. Read the questions here or import one language into a class. No terminal, keys or trading account needed.

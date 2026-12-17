@@ -2,6 +2,8 @@
 
 [🌐 16](README.md) · [Moodle XML](metatrader-ko.xml) · [OpenAPI](../api-clients/guides/ko.md) · [MT5 · 10019](../copier-lab/review/ko.md)
 
+YouTube · [동영상 삽입](videos/ko.md) · HTML
+
 MT5 · [요청이 완료됐나요?](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/classroom/mt5/mt5-ko.pdf) (PDF)
 
 ## 1. MT4 / MT5 · GET /AccountSummary
