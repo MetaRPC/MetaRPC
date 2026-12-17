@@ -2,6 +2,8 @@
 
 [🌐 16](README.md) · [Moodle XML](metatrader-hi.xml) · [OpenAPI](../api-clients/guides/hi.md) · [MT5 · 10019](../copier-lab/review/hi.md)
 
+MT5 · [क्या अनुरोध पूरा हुआ?](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/classroom/mt5/mt5-hi.pdf) (PDF)
+
 ## 1. MT4 / MT5 · GET /AccountSummary
 
 इस ऑपरेशन के लिए कौन से HTTP हेडर एक साथ देने ज़रूरी हैं?

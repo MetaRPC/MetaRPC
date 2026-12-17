@@ -2,6 +2,8 @@
 
 [🌐 16](README.md) · [Moodle XML](metatrader-en.xml) · [OpenAPI](../api-clients/guides/en.md) · [MT5 · 10019](../copier-lab/review/en.md)
 
+MT5 · [Did the request finish?](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/classroom/mt5/mt5-en.pdf) (PDF)
+
 ## 1. MT4 / MT5 · GET /AccountSummary
 
 Which HTTP headers does this operation require together?

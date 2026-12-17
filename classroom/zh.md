@@ -2,6 +2,8 @@
 
 [🌐 16](README.md) · [Moodle XML](metatrader-zh.xml) · [OpenAPI](../api-clients/guides/zh.md) · [MT5 · 10019](../copier-lab/review/zh.md)
 
+MT5 · [请求完成了吗？](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/classroom/mt5/mt5-zh.pdf) (PDF)
+
 ## 1. MT4 / MT5 · GET /AccountSummary
 
 此操作必须同时提供哪些 HTTP 请求头？

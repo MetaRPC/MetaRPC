@@ -2,6 +2,8 @@
 
 [🌐 16](README.md) · [Moodle XML](metatrader-ar.xml) · [OpenAPI](../api-clients/guides/ar.md) · [MT5 · 10019](../copier-lab/review/ar.md)
 
+MT5 · [هل اكتمل الطلب؟](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/classroom/mt5/mt5-ar.pdf) (PDF)
+
 ## 1. MT4 / MT5 · GET /AccountSummary
 
 ما ترويسات HTTP المطلوبة معًا لهذه العملية؟

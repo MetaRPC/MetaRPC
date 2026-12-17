@@ -68,6 +68,8 @@ This is the official MetaRPC developer account. We provide APIs, SDKs and softwa
 
 [Check the published headers with Hoppscotch](https://github.com/MetaRPC/MetaRPC/tree/main/api-clients/hoppscotch). Run 34 checks across six APIs and save a JUnit report without a key. [Try six practice questions or import them into Moodle](https://github.com/MetaRPC/MetaRPC/tree/main/classroom) in 16 languages.
 
+[Did the MT5 request finish?](https://github.com/MetaRPC/MetaRPC/tree/main/classroom/mt5) Compare three broker responses on one printable page, then check the result against the demo video.
+
 Choose a language in the [interactive header lab](https://github.com/MetaRPC/MetaRPC/tree/main/request-lab). Start with an MT5 account summary, then switch to the copier list. See why one needs a terminal ID and the other only needs an API key. The lab also covers cTrader, TradeLocker and Cloud EA.
 
 [Download the examples](https://github.com/MetaRPC/MetaRPC/archive/refs/heads/main.zip), extract the folder and open `request-lab/index.html`. The exercise runs offline without credentials or an installation. [Compare the live API documentation](https://mrpc.pro/api?lang=en&utm_source=github&utm_medium=referral&utm_campaign=api_header_lab&utm_content=profile).
