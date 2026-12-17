@@ -1,0 +1,149 @@
+{
+  "v": 12,
+  "name": "MetaRPC · ตรวจสอบ API ทั้งหกก่อนเชื่อมต่อ",
+  "_ref_id": "coll_574219e516042bbfedd8",
+  "folders": [],
+  "requests": [
+    {
+      "v": "17",
+      "name": "MT4 · GET /AccountSummary",
+      "_ref_id": "req_e0c1b71783307711a24e",
+      "endpoint": "https://mrpc.pro/openapi/mt4.json",
+      "method": "GET",
+      "auth": {
+        "authType": "none",
+        "authActive": false
+      },
+      "headers": [],
+      "params": [],
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "preRequestScript": "",
+      "testScript": "const check = (name, value) => pw.test(name, () => pw.expect(value).toBe(true));\ncheck(\"HTTP 200\", pw.response.status === 200);\nconst doc = pw.response.body;\ncheck(\"MetaRPC MT4 Client API\", doc.info.title === \"MetaRPC MT4 Client API\");\nconst operation = doc.paths[\"/AccountSummary\"].get;\ncheck(\"GET /AccountSummary\", typeof operation === \"object\");\nconst schemes = doc.components.securitySchemes;\nconst alternatives = operation.security === undefined ? doc.security : operation.security;\nconst names = {\"ApiKey\": \"APIKey\", \"TerminalId\": \"id\"};\nfor (const [scheme, name] of Object.entries(names)) {\n  const definition = schemes[scheme];\n  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&\n    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());\n}\nconst keys = Object.keys(names);\ncheck(\"GET /AccountSummary \" + Object.values(names).join(\" + \"), alternatives.some(group =>\n  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))\n));",
+      "responses": {},
+      "description": "คำขอ GET แต่ละรายการจะดาวน์โหลดเอกสาร OpenAPI สาธารณะ ไม่ต้องใช้คีย์หรือข้อมูลเข้าสู่ระบบของโบรกเกอร์ การทดสอบนี้จะไม่เปิดการเชื่อมต่อที่มีค่าใช้จ่ายหรือส่งคำสั่งซื้อขาย\n\n`GET /AccountSummary` → `APIKey` + `id`\n\n[เลือกภาษาโปรแกรมและ API](https://mrpc.pro/api?lang=th&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=mt4_th#sdks-mt4)"
+    },
+    {
+      "v": "17",
+      "name": "MT5 · GET /AccountSummary",
+      "_ref_id": "req_41a3ed60aba752d9bc2e",
+      "endpoint": "https://mrpc.pro/openapi/mt5.json",
+      "method": "GET",
+      "auth": {
+        "authType": "none",
+        "authActive": false
+      },
+      "headers": [],
+      "params": [],
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "preRequestScript": "",
+      "testScript": "const check = (name, value) => pw.test(name, () => pw.expect(value).toBe(true));\ncheck(\"HTTP 200\", pw.response.status === 200);\nconst doc = pw.response.body;\ncheck(\"MetaRPC MT5 Client API\", doc.info.title === \"MetaRPC MT5 Client API\");\nconst operation = doc.paths[\"/AccountSummary\"].get;\ncheck(\"GET /AccountSummary\", typeof operation === \"object\");\nconst schemes = doc.components.securitySchemes;\nconst alternatives = operation.security === undefined ? doc.security : operation.security;\nconst names = {\"ApiKey\": \"APIKey\", \"TerminalId\": \"id\"};\nfor (const [scheme, name] of Object.entries(names)) {\n  const definition = schemes[scheme];\n  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&\n    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());\n}\nconst keys = Object.keys(names);\ncheck(\"GET /AccountSummary \" + Object.values(names).join(\" + \"), alternatives.some(group =>\n  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))\n));",
+      "responses": {},
+      "description": "คำขอ GET แต่ละรายการจะดาวน์โหลดเอกสาร OpenAPI สาธารณะ ไม่ต้องใช้คีย์หรือข้อมูลเข้าสู่ระบบของโบรกเกอร์ การทดสอบนี้จะไม่เปิดการเชื่อมต่อที่มีค่าใช้จ่ายหรือส่งคำสั่งซื้อขาย\n\n`GET /AccountSummary` → `APIKey` + `id`\n\n[เลือกภาษาโปรแกรมและ API](https://mrpc.pro/api?lang=th&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=mt5_th#sdks-mt5)"
+    },
+    {
+      "v": "17",
+      "name": "Trade Copier · GET /CopiersByApiKey",
+      "_ref_id": "req_d7f45e852dcfcd300d07",
+      "endpoint": "https://mrpc.pro/openapi/copy.json",
+      "method": "GET",
+      "auth": {
+        "authType": "none",
+        "authActive": false
+      },
+      "headers": [],
+      "params": [],
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "preRequestScript": "",
+      "testScript": "const check = (name, value) => pw.test(name, () => pw.expect(value).toBe(true));\ncheck(\"HTTP 200\", pw.response.status === 200);\nconst doc = pw.response.body;\ncheck(\"TradeCopy\", doc.info.title === \"TradeCopy\");\nconst operation = doc.paths[\"/CopiersByApiKey\"].get;\ncheck(\"GET /CopiersByApiKey\", typeof operation === \"object\");\nconst schemes = doc.components.securitySchemes;\nconst alternatives = operation.security === undefined ? doc.security : operation.security;\nconst names = {\"ApiKey\": \"ApiKey\"};\nfor (const [scheme, name] of Object.entries(names)) {\n  const definition = schemes[scheme];\n  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&\n    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());\n}\nconst keys = Object.keys(names);\ncheck(\"GET /CopiersByApiKey \" + Object.values(names).join(\" + \"), alternatives.some(group =>\n  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))\n));",
+      "responses": {},
+      "description": "คำขอ GET แต่ละรายการจะดาวน์โหลดเอกสาร OpenAPI สาธารณะ ไม่ต้องใช้คีย์หรือข้อมูลเข้าสู่ระบบของโบรกเกอร์ การทดสอบนี้จะไม่เปิดการเชื่อมต่อที่มีค่าใช้จ่ายหรือส่งคำสั่งซื้อขาย\n\n`GET /CopiersByApiKey` → `ApiKey`\n\n[เครื่องคำนวณล็อตสำหรับตัวคัดลอกการซื้อขาย](https://mrpc.pro/tools/copier-sizing?lang=th&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=copy_th)"
+    },
+    {
+      "v": "17",
+      "name": "cTrader · GET /AccountSummary",
+      "_ref_id": "req_fc88462ad1b9b48572fc",
+      "endpoint": "https://mrpc.pro/openapi/ct.json",
+      "method": "GET",
+      "auth": {
+        "authType": "none",
+        "authActive": false
+      },
+      "headers": [],
+      "params": [],
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "preRequestScript": "",
+      "testScript": "const check = (name, value) => pw.test(name, () => pw.expect(value).toBe(true));\ncheck(\"HTTP 200\", pw.response.status === 200);\nconst doc = pw.response.body;\ncheck(\"MetaRPC cTrader Client API\", doc.info.title === \"MetaRPC cTrader Client API\");\nconst operation = doc.paths[\"/AccountSummary\"].get;\ncheck(\"GET /AccountSummary\", typeof operation === \"object\");\nconst schemes = doc.components.securitySchemes;\nconst alternatives = operation.security === undefined ? doc.security : operation.security;\nconst names = {\"ApiKey\": \"APIKey\", \"ConnectionId\": \"id\"};\nfor (const [scheme, name] of Object.entries(names)) {\n  const definition = schemes[scheme];\n  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&\n    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());\n}\nconst keys = Object.keys(names);\ncheck(\"GET /AccountSummary \" + Object.values(names).join(\" + \"), alternatives.some(group =>\n  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))\n));",
+      "responses": {},
+      "description": "คำขอ GET แต่ละรายการจะดาวน์โหลดเอกสาร OpenAPI สาธารณะ ไม่ต้องใช้คีย์หรือข้อมูลเข้าสู่ระบบของโบรกเกอร์ การทดสอบนี้จะไม่เปิดการเชื่อมต่อที่มีค่าใช้จ่ายหรือส่งคำสั่งซื้อขาย\n\n`GET /AccountSummary` → `APIKey` + `id`\n\n[เครื่องคำนวณค่าเทอร์มินัลที่โฮสต์](https://mrpc.pro/tools/terminal-cost?lang=th&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=ct_th)"
+    },
+    {
+      "v": "17",
+      "name": "TradeLocker · GET /AccountSummary",
+      "_ref_id": "req_4c3a8153fc825f0748cd",
+      "endpoint": "https://mrpc.pro/openapi/tl.json",
+      "method": "GET",
+      "auth": {
+        "authType": "none",
+        "authActive": false
+      },
+      "headers": [],
+      "params": [],
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "preRequestScript": "",
+      "testScript": "const check = (name, value) => pw.test(name, () => pw.expect(value).toBe(true));\ncheck(\"HTTP 200\", pw.response.status === 200);\nconst doc = pw.response.body;\ncheck(\"MetaRPC TradeLocker Client API\", doc.info.title === \"MetaRPC TradeLocker Client API\");\nconst operation = doc.paths[\"/AccountSummary\"].get;\ncheck(\"GET /AccountSummary\", typeof operation === \"object\");\nconst schemes = doc.components.securitySchemes;\nconst alternatives = operation.security === undefined ? doc.security : operation.security;\nconst names = {\"ApiKey\": \"APIKey\", \"ConnectionId\": \"id\"};\nfor (const [scheme, name] of Object.entries(names)) {\n  const definition = schemes[scheme];\n  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&\n    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());\n}\nconst keys = Object.keys(names);\ncheck(\"GET /AccountSummary \" + Object.values(names).join(\" + \"), alternatives.some(group =>\n  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))\n));",
+      "responses": {},
+      "description": "คำขอ GET แต่ละรายการจะดาวน์โหลดเอกสาร OpenAPI สาธารณะ ไม่ต้องใช้คีย์หรือข้อมูลเข้าสู่ระบบของโบรกเกอร์ การทดสอบนี้จะไม่เปิดการเชื่อมต่อที่มีค่าใช้จ่ายหรือส่งคำสั่งซื้อขาย\n\n`GET /AccountSummary` → `APIKey` + `id`\n\n[เครื่องคำนวณค่าเทอร์มินัลที่โฮสต์](https://mrpc.pro/tools/terminal-cost?lang=th&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=tl_th)"
+    },
+    {
+      "v": "17",
+      "name": "Cloud EA · GET /Ea/Accounts",
+      "_ref_id": "req_c7429efa061c0802d77b",
+      "endpoint": "https://mrpc.pro/openapi/ea.json",
+      "method": "GET",
+      "auth": {
+        "authType": "none",
+        "authActive": false
+      },
+      "headers": [],
+      "params": [],
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "preRequestScript": "",
+      "testScript": "const check = (name, value) => pw.test(name, () => pw.expect(value).toBe(true));\ncheck(\"HTTP 200\", pw.response.status === 200);\nconst doc = pw.response.body;\ncheck(\"MetaRPC Cloud EA API\", doc.info.title === \"MetaRPC Cloud EA API\");\nconst operation = doc.paths[\"/Ea/Accounts\"].get;\ncheck(\"GET /Ea/Accounts\", typeof operation === \"object\");\nconst schemes = doc.components.securitySchemes;\nconst alternatives = operation.security === undefined ? doc.security : operation.security;\nconst names = {\"ApiKey\": \"APIKey\"};\nfor (const [scheme, name] of Object.entries(names)) {\n  const definition = schemes[scheme];\n  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&\n    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());\n}\nconst keys = Object.keys(names);\ncheck(\"GET /Ea/Accounts \" + Object.values(names).join(\" + \"), alternatives.some(group =>\n  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))\n));",
+      "responses": {},
+      "description": "คำขอ GET แต่ละรายการจะดาวน์โหลดเอกสาร OpenAPI สาธารณะ ไม่ต้องใช้คีย์หรือข้อมูลเข้าสู่ระบบของโบรกเกอร์ การทดสอบนี้จะไม่เปิดการเชื่อมต่อที่มีค่าใช้จ่ายหรือส่งคำสั่งซื้อขาย\n\n`GET /Ea/Accounts` → `APIKey`\n\n[Cloud EA](https://mrpc.pro/start/ea?lang=th&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=ea_th)"
+    }
+  ],
+  "auth": {
+    "authType": "none",
+    "authActive": false
+  },
+  "headers": [],
+  "variables": [],
+  "description": "คำขอ GET แต่ละรายการจะดาวน์โหลดเอกสาร OpenAPI สาธารณะ ไม่ต้องใช้คีย์หรือข้อมูลเข้าสู่ระบบของโบรกเกอร์ การทดสอบนี้จะไม่เปิดการเชื่อมต่อที่มีค่าใช้จ่ายหรือส่งคำสั่งซื้อขาย\n\n[C#](https://mrpc.pro/sdks/csharp?lang=th&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_csharp_th) · [C++](https://mrpc.pro/sdks/cpp?lang=th&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_cpp_th) · [Go](https://mrpc.pro/sdks/go?lang=th&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_go_th) · [Java](https://mrpc.pro/sdks/java?lang=th&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_java_th) · [Node.js](https://mrpc.pro/sdks/node?lang=th&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_node_th) · [Python](https://mrpc.pro/sdks/python?lang=th&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_python_th) · [Ruby](https://mrpc.pro/sdks/ruby?lang=th&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_ruby_th) · [Rust](https://mrpc.pro/sdks/rust?lang=th&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_rust_th) · [Trade Copier (cURL)](https://mrpc.pro/sdks/curl?lang=th&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_curl_th#copier)",
+  "preRequestScript": "",
+  "testScript": ""
+}

@@ -1,0 +1,149 @@
+{
+  "v": 12,
+  "name": "MetaRPC · 接続前に6つのAPIを確認する",
+  "_ref_id": "coll_1c95192bd24fb2e5c394",
+  "folders": [],
+  "requests": [
+    {
+      "v": "17",
+      "name": "MT4 · GET /AccountSummary",
+      "_ref_id": "req_459e38a2ee54d4f75d49",
+      "endpoint": "https://mrpc.pro/openapi/mt4.json",
+      "method": "GET",
+      "auth": {
+        "authType": "none",
+        "authActive": false
+      },
+      "headers": [],
+      "params": [],
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "preRequestScript": "",
+      "testScript": "const check = (name, value) => pw.test(name, () => pw.expect(value).toBe(true));\ncheck(\"HTTP 200\", pw.response.status === 200);\nconst doc = pw.response.body;\ncheck(\"MetaRPC MT4 Client API\", doc.info.title === \"MetaRPC MT4 Client API\");\nconst operation = doc.paths[\"/AccountSummary\"].get;\ncheck(\"GET /AccountSummary\", typeof operation === \"object\");\nconst schemes = doc.components.securitySchemes;\nconst alternatives = operation.security === undefined ? doc.security : operation.security;\nconst names = {\"ApiKey\": \"APIKey\", \"TerminalId\": \"id\"};\nfor (const [scheme, name] of Object.entries(names)) {\n  const definition = schemes[scheme];\n  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&\n    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());\n}\nconst keys = Object.keys(names);\ncheck(\"GET /AccountSummary \" + Object.values(names).join(\" + \"), alternatives.some(group =>\n  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))\n));",
+      "responses": {},
+      "description": "各 GET リクエストは公開の OpenAPI 仕様書を取得します。API キーやブローカーのログイン情報は不要です。有料の接続や発注は行いません。\n\n`GET /AccountSummary` → `APIKey` + `id`\n\n[言語とAPIを選ぶ](https://mrpc.pro/api?lang=ja&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=mt4_ja#sdks-mt4)"
+    },
+    {
+      "v": "17",
+      "name": "MT5 · GET /AccountSummary",
+      "_ref_id": "req_c285921407c7e621de90",
+      "endpoint": "https://mrpc.pro/openapi/mt5.json",
+      "method": "GET",
+      "auth": {
+        "authType": "none",
+        "authActive": false
+      },
+      "headers": [],
+      "params": [],
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "preRequestScript": "",
+      "testScript": "const check = (name, value) => pw.test(name, () => pw.expect(value).toBe(true));\ncheck(\"HTTP 200\", pw.response.status === 200);\nconst doc = pw.response.body;\ncheck(\"MetaRPC MT5 Client API\", doc.info.title === \"MetaRPC MT5 Client API\");\nconst operation = doc.paths[\"/AccountSummary\"].get;\ncheck(\"GET /AccountSummary\", typeof operation === \"object\");\nconst schemes = doc.components.securitySchemes;\nconst alternatives = operation.security === undefined ? doc.security : operation.security;\nconst names = {\"ApiKey\": \"APIKey\", \"TerminalId\": \"id\"};\nfor (const [scheme, name] of Object.entries(names)) {\n  const definition = schemes[scheme];\n  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&\n    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());\n}\nconst keys = Object.keys(names);\ncheck(\"GET /AccountSummary \" + Object.values(names).join(\" + \"), alternatives.some(group =>\n  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))\n));",
+      "responses": {},
+      "description": "各 GET リクエストは公開の OpenAPI 仕様書を取得します。API キーやブローカーのログイン情報は不要です。有料の接続や発注は行いません。\n\n`GET /AccountSummary` → `APIKey` + `id`\n\n[言語とAPIを選ぶ](https://mrpc.pro/api?lang=ja&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=mt5_ja#sdks-mt5)"
+    },
+    {
+      "v": "17",
+      "name": "Trade Copier · GET /CopiersByApiKey",
+      "_ref_id": "req_c63c8199f6ca0fdb6912",
+      "endpoint": "https://mrpc.pro/openapi/copy.json",
+      "method": "GET",
+      "auth": {
+        "authType": "none",
+        "authActive": false
+      },
+      "headers": [],
+      "params": [],
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "preRequestScript": "",
+      "testScript": "const check = (name, value) => pw.test(name, () => pw.expect(value).toBe(true));\ncheck(\"HTTP 200\", pw.response.status === 200);\nconst doc = pw.response.body;\ncheck(\"TradeCopy\", doc.info.title === \"TradeCopy\");\nconst operation = doc.paths[\"/CopiersByApiKey\"].get;\ncheck(\"GET /CopiersByApiKey\", typeof operation === \"object\");\nconst schemes = doc.components.securitySchemes;\nconst alternatives = operation.security === undefined ? doc.security : operation.security;\nconst names = {\"ApiKey\": \"ApiKey\"};\nfor (const [scheme, name] of Object.entries(names)) {\n  const definition = schemes[scheme];\n  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&\n    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());\n}\nconst keys = Object.keys(names);\ncheck(\"GET /CopiersByApiKey \" + Object.values(names).join(\" + \"), alternatives.some(group =>\n  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))\n));",
+      "responses": {},
+      "description": "各 GET リクエストは公開の OpenAPI 仕様書を取得します。API キーやブローカーのログイン情報は不要です。有料の接続や発注は行いません。\n\n`GET /CopiersByApiKey` → `ApiKey`\n\n[取引コピーのロット計算ツール](https://mrpc.pro/tools/copier-sizing?lang=ja&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=copy_ja)"
+    },
+    {
+      "v": "17",
+      "name": "cTrader · GET /AccountSummary",
+      "_ref_id": "req_22f1aa5abf4d4752df1c",
+      "endpoint": "https://mrpc.pro/openapi/ct.json",
+      "method": "GET",
+      "auth": {
+        "authType": "none",
+        "authActive": false
+      },
+      "headers": [],
+      "params": [],
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "preRequestScript": "",
+      "testScript": "const check = (name, value) => pw.test(name, () => pw.expect(value).toBe(true));\ncheck(\"HTTP 200\", pw.response.status === 200);\nconst doc = pw.response.body;\ncheck(\"MetaRPC cTrader Client API\", doc.info.title === \"MetaRPC cTrader Client API\");\nconst operation = doc.paths[\"/AccountSummary\"].get;\ncheck(\"GET /AccountSummary\", typeof operation === \"object\");\nconst schemes = doc.components.securitySchemes;\nconst alternatives = operation.security === undefined ? doc.security : operation.security;\nconst names = {\"ApiKey\": \"APIKey\", \"ConnectionId\": \"id\"};\nfor (const [scheme, name] of Object.entries(names)) {\n  const definition = schemes[scheme];\n  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&\n    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());\n}\nconst keys = Object.keys(names);\ncheck(\"GET /AccountSummary \" + Object.values(names).join(\" + \"), alternatives.some(group =>\n  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))\n));",
+      "responses": {},
+      "description": "各 GET リクエストは公開の OpenAPI 仕様書を取得します。API キーやブローカーのログイン情報は不要です。有料の接続や発注は行いません。\n\n`GET /AccountSummary` → `APIKey` + `id`\n\n[ホスト型ターミナル費用計算ツール](https://mrpc.pro/tools/terminal-cost?lang=ja&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=ct_ja)"
+    },
+    {
+      "v": "17",
+      "name": "TradeLocker · GET /AccountSummary",
+      "_ref_id": "req_8bd645309ad39f561425",
+      "endpoint": "https://mrpc.pro/openapi/tl.json",
+      "method": "GET",
+      "auth": {
+        "authType": "none",
+        "authActive": false
+      },
+      "headers": [],
+      "params": [],
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "preRequestScript": "",
+      "testScript": "const check = (name, value) => pw.test(name, () => pw.expect(value).toBe(true));\ncheck(\"HTTP 200\", pw.response.status === 200);\nconst doc = pw.response.body;\ncheck(\"MetaRPC TradeLocker Client API\", doc.info.title === \"MetaRPC TradeLocker Client API\");\nconst operation = doc.paths[\"/AccountSummary\"].get;\ncheck(\"GET /AccountSummary\", typeof operation === \"object\");\nconst schemes = doc.components.securitySchemes;\nconst alternatives = operation.security === undefined ? doc.security : operation.security;\nconst names = {\"ApiKey\": \"APIKey\", \"ConnectionId\": \"id\"};\nfor (const [scheme, name] of Object.entries(names)) {\n  const definition = schemes[scheme];\n  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&\n    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());\n}\nconst keys = Object.keys(names);\ncheck(\"GET /AccountSummary \" + Object.values(names).join(\" + \"), alternatives.some(group =>\n  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))\n));",
+      "responses": {},
+      "description": "各 GET リクエストは公開の OpenAPI 仕様書を取得します。API キーやブローカーのログイン情報は不要です。有料の接続や発注は行いません。\n\n`GET /AccountSummary` → `APIKey` + `id`\n\n[ホスト型ターミナル費用計算ツール](https://mrpc.pro/tools/terminal-cost?lang=ja&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=tl_ja)"
+    },
+    {
+      "v": "17",
+      "name": "Cloud EA · GET /Ea/Accounts",
+      "_ref_id": "req_5ca2a4fdfc810021bd84",
+      "endpoint": "https://mrpc.pro/openapi/ea.json",
+      "method": "GET",
+      "auth": {
+        "authType": "none",
+        "authActive": false
+      },
+      "headers": [],
+      "params": [],
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "preRequestScript": "",
+      "testScript": "const check = (name, value) => pw.test(name, () => pw.expect(value).toBe(true));\ncheck(\"HTTP 200\", pw.response.status === 200);\nconst doc = pw.response.body;\ncheck(\"MetaRPC Cloud EA API\", doc.info.title === \"MetaRPC Cloud EA API\");\nconst operation = doc.paths[\"/Ea/Accounts\"].get;\ncheck(\"GET /Ea/Accounts\", typeof operation === \"object\");\nconst schemes = doc.components.securitySchemes;\nconst alternatives = operation.security === undefined ? doc.security : operation.security;\nconst names = {\"ApiKey\": \"APIKey\"};\nfor (const [scheme, name] of Object.entries(names)) {\n  const definition = schemes[scheme];\n  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&\n    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());\n}\nconst keys = Object.keys(names);\ncheck(\"GET /Ea/Accounts \" + Object.values(names).join(\" + \"), alternatives.some(group =>\n  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))\n));",
+      "responses": {},
+      "description": "各 GET リクエストは公開の OpenAPI 仕様書を取得します。API キーやブローカーのログイン情報は不要です。有料の接続や発注は行いません。\n\n`GET /Ea/Accounts` → `APIKey`\n\n[Cloud EA](https://mrpc.pro/start/ea?lang=ja&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=ea_ja)"
+    }
+  ],
+  "auth": {
+    "authType": "none",
+    "authActive": false
+  },
+  "headers": [],
+  "variables": [],
+  "description": "各 GET リクエストは公開の OpenAPI 仕様書を取得します。API キーやブローカーのログイン情報は不要です。有料の接続や発注は行いません。\n\n[C#](https://mrpc.pro/sdks/csharp?lang=ja&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_csharp_ja) · [C++](https://mrpc.pro/sdks/cpp?lang=ja&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_cpp_ja) · [Go](https://mrpc.pro/sdks/go?lang=ja&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_go_ja) · [Java](https://mrpc.pro/sdks/java?lang=ja&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_java_ja) · [Node.js](https://mrpc.pro/sdks/node?lang=ja&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_node_ja) · [Python](https://mrpc.pro/sdks/python?lang=ja&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_python_ja) · [Ruby](https://mrpc.pro/sdks/ruby?lang=ja&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_ruby_ja) · [Rust](https://mrpc.pro/sdks/rust?lang=ja&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_rust_ja) · [Trade Copier (cURL)](https://mrpc.pro/sdks/curl?lang=ja&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_curl_ja#copier)",
+  "preRequestScript": "",
+  "testScript": ""
+}

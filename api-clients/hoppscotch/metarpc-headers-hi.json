@@ -1,0 +1,149 @@
+{
+  "v": 12,
+  "name": "MetaRPC · कनेक्ट करने से पहले छह API जाँचें",
+  "_ref_id": "coll_448b8bb7f7e1dc7612a6",
+  "folders": [],
+  "requests": [
+    {
+      "v": "17",
+      "name": "MT4 · GET /AccountSummary",
+      "_ref_id": "req_684ef9c7b7c51a90944a",
+      "endpoint": "https://mrpc.pro/openapi/mt4.json",
+      "method": "GET",
+      "auth": {
+        "authType": "none",
+        "authActive": false
+      },
+      "headers": [],
+      "params": [],
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "preRequestScript": "",
+      "testScript": "const check = (name, value) => pw.test(name, () => pw.expect(value).toBe(true));\ncheck(\"HTTP 200\", pw.response.status === 200);\nconst doc = pw.response.body;\ncheck(\"MetaRPC MT4 Client API\", doc.info.title === \"MetaRPC MT4 Client API\");\nconst operation = doc.paths[\"/AccountSummary\"].get;\ncheck(\"GET /AccountSummary\", typeof operation === \"object\");\nconst schemes = doc.components.securitySchemes;\nconst alternatives = operation.security === undefined ? doc.security : operation.security;\nconst names = {\"ApiKey\": \"APIKey\", \"TerminalId\": \"id\"};\nfor (const [scheme, name] of Object.entries(names)) {\n  const definition = schemes[scheme];\n  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&\n    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());\n}\nconst keys = Object.keys(names);\ncheck(\"GET /AccountSummary \" + Object.values(names).join(\" + \"), alternatives.some(group =>\n  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))\n));",
+      "responses": {},
+      "description": "हर GET अनुरोध एक सार्वजनिक OpenAPI दस्तावेज़ डाउनलोड करता है। कुंजी या ब्रोकर लॉगिन की ज़रूरत नहीं है। इन जाँचों से कोई सशुल्क कनेक्शन नहीं खुलता और कोई ऑर्डर नहीं भेजा जाता।\n\n`GET /AccountSummary` → `APIKey` + `id`\n\n[अपनी प्रोग्रामिंग भाषा और API चुनें](https://mrpc.pro/api?lang=hi&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=mt4_hi#sdks-mt4)"
+    },
+    {
+      "v": "17",
+      "name": "MT5 · GET /AccountSummary",
+      "_ref_id": "req_00b323e6b081c526a6c2",
+      "endpoint": "https://mrpc.pro/openapi/mt5.json",
+      "method": "GET",
+      "auth": {
+        "authType": "none",
+        "authActive": false
+      },
+      "headers": [],
+      "params": [],
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "preRequestScript": "",
+      "testScript": "const check = (name, value) => pw.test(name, () => pw.expect(value).toBe(true));\ncheck(\"HTTP 200\", pw.response.status === 200);\nconst doc = pw.response.body;\ncheck(\"MetaRPC MT5 Client API\", doc.info.title === \"MetaRPC MT5 Client API\");\nconst operation = doc.paths[\"/AccountSummary\"].get;\ncheck(\"GET /AccountSummary\", typeof operation === \"object\");\nconst schemes = doc.components.securitySchemes;\nconst alternatives = operation.security === undefined ? doc.security : operation.security;\nconst names = {\"ApiKey\": \"APIKey\", \"TerminalId\": \"id\"};\nfor (const [scheme, name] of Object.entries(names)) {\n  const definition = schemes[scheme];\n  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&\n    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());\n}\nconst keys = Object.keys(names);\ncheck(\"GET /AccountSummary \" + Object.values(names).join(\" + \"), alternatives.some(group =>\n  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))\n));",
+      "responses": {},
+      "description": "हर GET अनुरोध एक सार्वजनिक OpenAPI दस्तावेज़ डाउनलोड करता है। कुंजी या ब्रोकर लॉगिन की ज़रूरत नहीं है। इन जाँचों से कोई सशुल्क कनेक्शन नहीं खुलता और कोई ऑर्डर नहीं भेजा जाता।\n\n`GET /AccountSummary` → `APIKey` + `id`\n\n[अपनी प्रोग्रामिंग भाषा और API चुनें](https://mrpc.pro/api?lang=hi&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=mt5_hi#sdks-mt5)"
+    },
+    {
+      "v": "17",
+      "name": "Trade Copier · GET /CopiersByApiKey",
+      "_ref_id": "req_ff3ee9f1ad408a7bc81f",
+      "endpoint": "https://mrpc.pro/openapi/copy.json",
+      "method": "GET",
+      "auth": {
+        "authType": "none",
+        "authActive": false
+      },
+      "headers": [],
+      "params": [],
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "preRequestScript": "",
+      "testScript": "const check = (name, value) => pw.test(name, () => pw.expect(value).toBe(true));\ncheck(\"HTTP 200\", pw.response.status === 200);\nconst doc = pw.response.body;\ncheck(\"TradeCopy\", doc.info.title === \"TradeCopy\");\nconst operation = doc.paths[\"/CopiersByApiKey\"].get;\ncheck(\"GET /CopiersByApiKey\", typeof operation === \"object\");\nconst schemes = doc.components.securitySchemes;\nconst alternatives = operation.security === undefined ? doc.security : operation.security;\nconst names = {\"ApiKey\": \"ApiKey\"};\nfor (const [scheme, name] of Object.entries(names)) {\n  const definition = schemes[scheme];\n  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&\n    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());\n}\nconst keys = Object.keys(names);\ncheck(\"GET /CopiersByApiKey \" + Object.values(names).join(\" + \"), alternatives.some(group =>\n  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))\n));",
+      "responses": {},
+      "description": "हर GET अनुरोध एक सार्वजनिक OpenAPI दस्तावेज़ डाउनलोड करता है। कुंजी या ब्रोकर लॉगिन की ज़रूरत नहीं है। इन जाँचों से कोई सशुल्क कनेक्शन नहीं खुलता और कोई ऑर्डर नहीं भेजा जाता।\n\n`GET /CopiersByApiKey` → `ApiKey`\n\n[ट्रेड कॉपियर लॉट कैलकुलेटर](https://mrpc.pro/tools/copier-sizing?lang=hi&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=copy_hi)"
+    },
+    {
+      "v": "17",
+      "name": "cTrader · GET /AccountSummary",
+      "_ref_id": "req_b52f90c135e4bb3d17a2",
+      "endpoint": "https://mrpc.pro/openapi/ct.json",
+      "method": "GET",
+      "auth": {
+        "authType": "none",
+        "authActive": false
+      },
+      "headers": [],
+      "params": [],
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "preRequestScript": "",
+      "testScript": "const check = (name, value) => pw.test(name, () => pw.expect(value).toBe(true));\ncheck(\"HTTP 200\", pw.response.status === 200);\nconst doc = pw.response.body;\ncheck(\"MetaRPC cTrader Client API\", doc.info.title === \"MetaRPC cTrader Client API\");\nconst operation = doc.paths[\"/AccountSummary\"].get;\ncheck(\"GET /AccountSummary\", typeof operation === \"object\");\nconst schemes = doc.components.securitySchemes;\nconst alternatives = operation.security === undefined ? doc.security : operation.security;\nconst names = {\"ApiKey\": \"APIKey\", \"ConnectionId\": \"id\"};\nfor (const [scheme, name] of Object.entries(names)) {\n  const definition = schemes[scheme];\n  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&\n    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());\n}\nconst keys = Object.keys(names);\ncheck(\"GET /AccountSummary \" + Object.values(names).join(\" + \"), alternatives.some(group =>\n  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))\n));",
+      "responses": {},
+      "description": "हर GET अनुरोध एक सार्वजनिक OpenAPI दस्तावेज़ डाउनलोड करता है। कुंजी या ब्रोकर लॉगिन की ज़रूरत नहीं है। इन जाँचों से कोई सशुल्क कनेक्शन नहीं खुलता और कोई ऑर्डर नहीं भेजा जाता।\n\n`GET /AccountSummary` → `APIKey` + `id`\n\n[होस्टेड टर्मिनल लागत कैलकुलेटर](https://mrpc.pro/tools/terminal-cost?lang=hi&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=ct_hi)"
+    },
+    {
+      "v": "17",
+      "name": "TradeLocker · GET /AccountSummary",
+      "_ref_id": "req_c62989a98886013f6b05",
+      "endpoint": "https://mrpc.pro/openapi/tl.json",
+      "method": "GET",
+      "auth": {
+        "authType": "none",
+        "authActive": false
+      },
+      "headers": [],
+      "params": [],
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "preRequestScript": "",
+      "testScript": "const check = (name, value) => pw.test(name, () => pw.expect(value).toBe(true));\ncheck(\"HTTP 200\", pw.response.status === 200);\nconst doc = pw.response.body;\ncheck(\"MetaRPC TradeLocker Client API\", doc.info.title === \"MetaRPC TradeLocker Client API\");\nconst operation = doc.paths[\"/AccountSummary\"].get;\ncheck(\"GET /AccountSummary\", typeof operation === \"object\");\nconst schemes = doc.components.securitySchemes;\nconst alternatives = operation.security === undefined ? doc.security : operation.security;\nconst names = {\"ApiKey\": \"APIKey\", \"ConnectionId\": \"id\"};\nfor (const [scheme, name] of Object.entries(names)) {\n  const definition = schemes[scheme];\n  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&\n    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());\n}\nconst keys = Object.keys(names);\ncheck(\"GET /AccountSummary \" + Object.values(names).join(\" + \"), alternatives.some(group =>\n  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))\n));",
+      "responses": {},
+      "description": "हर GET अनुरोध एक सार्वजनिक OpenAPI दस्तावेज़ डाउनलोड करता है। कुंजी या ब्रोकर लॉगिन की ज़रूरत नहीं है। इन जाँचों से कोई सशुल्क कनेक्शन नहीं खुलता और कोई ऑर्डर नहीं भेजा जाता।\n\n`GET /AccountSummary` → `APIKey` + `id`\n\n[होस्टेड टर्मिनल लागत कैलकुलेटर](https://mrpc.pro/tools/terminal-cost?lang=hi&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=tl_hi)"
+    },
+    {
+      "v": "17",
+      "name": "Cloud EA · GET /Ea/Accounts",
+      "_ref_id": "req_4003b39037d332b7d756",
+      "endpoint": "https://mrpc.pro/openapi/ea.json",
+      "method": "GET",
+      "auth": {
+        "authType": "none",
+        "authActive": false
+      },
+      "headers": [],
+      "params": [],
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "preRequestScript": "",
+      "testScript": "const check = (name, value) => pw.test(name, () => pw.expect(value).toBe(true));\ncheck(\"HTTP 200\", pw.response.status === 200);\nconst doc = pw.response.body;\ncheck(\"MetaRPC Cloud EA API\", doc.info.title === \"MetaRPC Cloud EA API\");\nconst operation = doc.paths[\"/Ea/Accounts\"].get;\ncheck(\"GET /Ea/Accounts\", typeof operation === \"object\");\nconst schemes = doc.components.securitySchemes;\nconst alternatives = operation.security === undefined ? doc.security : operation.security;\nconst names = {\"ApiKey\": \"APIKey\"};\nfor (const [scheme, name] of Object.entries(names)) {\n  const definition = schemes[scheme];\n  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&\n    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());\n}\nconst keys = Object.keys(names);\ncheck(\"GET /Ea/Accounts \" + Object.values(names).join(\" + \"), alternatives.some(group =>\n  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))\n));",
+      "responses": {},
+      "description": "हर GET अनुरोध एक सार्वजनिक OpenAPI दस्तावेज़ डाउनलोड करता है। कुंजी या ब्रोकर लॉगिन की ज़रूरत नहीं है। इन जाँचों से कोई सशुल्क कनेक्शन नहीं खुलता और कोई ऑर्डर नहीं भेजा जाता।\n\n`GET /Ea/Accounts` → `APIKey`\n\n[Cloud EA](https://mrpc.pro/start/ea?lang=hi&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=ea_hi)"
+    }
+  ],
+  "auth": {
+    "authType": "none",
+    "authActive": false
+  },
+  "headers": [],
+  "variables": [],
+  "description": "हर GET अनुरोध एक सार्वजनिक OpenAPI दस्तावेज़ डाउनलोड करता है। कुंजी या ब्रोकर लॉगिन की ज़रूरत नहीं है। इन जाँचों से कोई सशुल्क कनेक्शन नहीं खुलता और कोई ऑर्डर नहीं भेजा जाता।\n\n[C#](https://mrpc.pro/sdks/csharp?lang=hi&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_csharp_hi) · [C++](https://mrpc.pro/sdks/cpp?lang=hi&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_cpp_hi) · [Go](https://mrpc.pro/sdks/go?lang=hi&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_go_hi) · [Java](https://mrpc.pro/sdks/java?lang=hi&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_java_hi) · [Node.js](https://mrpc.pro/sdks/node?lang=hi&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_node_hi) · [Python](https://mrpc.pro/sdks/python?lang=hi&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_python_hi) · [Ruby](https://mrpc.pro/sdks/ruby?lang=hi&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_ruby_hi) · [Rust](https://mrpc.pro/sdks/rust?lang=hi&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_rust_hi) · [Trade Copier (cURL)](https://mrpc.pro/sdks/curl?lang=hi&utm_source=hoppscotch&utm_medium=referral&utm_campaign=header_check&utm_content=sdk_curl_hi#copier)",
+  "preRequestScript": "",
+  "testScript": ""
+}
