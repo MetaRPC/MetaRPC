@@ -60,3 +60,26 @@ python lookup.py --product copy --sdk rust --lang ko
 MT5에는 터미널 식별자를 담은 `id` 헤더도 필요합니다. 복사기 목록을 가져올 때는 `ApiKey`만 있으면 됩니다. 대소문자를 바꿔도 누락된 헤더는 추가되지 않습니다.
 
 [MT5 · C#](https://mrpc.pro/sdks/csharp?lang=ko&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_ko#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=ko&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_ko#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)
+
+## Gemini CLI
+
+### Gemini CLI에서 시세 처리 확인하기
+
+[설치 및 검토](../../GEMINI-CLI.md) · [TOML](../../commands/metarpc/quotes.toml)
+
+제품 이름만 입력하세요. Gemini가 원격 서버에서 요청을 처리할 수 있습니다. 인증 정보는 입력하지 마세요.
+
+```text
+/metarpc:quotes MT4 MT5 한국어
+/metarpc:headers MT5 Trade Copier 한국어
+/metarpc:sdk ct rust 한국어
+```
+
+| Bid | Ask | Ask − Bid |
+| ---: | ---: | ---: |
+| 1.1000 | 1.1002 | 0.0002 |
+| 1.1000 | — | — |
+
+첫 호가의 스프레드는 0.0002입니다. 두 번째 호가에는 매도 호가(ask)가 없으므로 0을 넣지 말고 스프레드를 미확정으로 처리하세요.
+
+[MT4 · MT5 · cTrader · TradeLocker](https://mrpc.pro/api?lang=ko&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=products_ko#sdk-directory) · [Trade Copier](https://mrpc.pro/start/copier?lang=ko&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=copier_ko) · [Cloud EA](https://mrpc.pro/start/ea?lang=ko&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=ea_ko)

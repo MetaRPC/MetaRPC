@@ -60,3 +60,26 @@ Tinjau isi plugin sebelum memasangnya. Hapus data pribadi dari permintaan. Asist
 MT5 juga memerlukan header `id` untuk mengidentifikasi terminal. Untuk daftar penyalin, `ApiKey` saja sudah cukup. Mengubah huruf besar atau kecil tidak menambahkan header yang hilang.
 
 [MT5 · C#](https://mrpc.pro/sdks/csharp?lang=id&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_id#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=id&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_id#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)
+
+## Gemini CLI
+
+### Periksa pembacaan harga di Gemini CLI
+
+[Pemasangan dan pemeriksaan](../../GEMINI-CLI.md) · [TOML](../../commands/metarpc/quotes.toml)
+
+Gunakan nama produk saja. Gemini dapat memproses permintaan di server jarak jauh. Jangan masukkan kredensial.
+
+```text
+/metarpc:quotes MT4 MT5 Bahasa Indonesia
+/metarpc:headers MT5 Trade Copier Bahasa Indonesia
+/metarpc:sdk ct rust Bahasa Indonesia
+```
+
+| Bid | Ask | Ask − Bid |
+| ---: | ---: | ---: |
+| 1.1000 | 1.1002 | 0.0002 |
+| 1.1000 | — | — |
+
+Selisih harga pertama adalah 0,0002. Harga kedua tidak memiliki nilai ask. Biarkan selisihnya tidak diketahui dan jangan isi dengan nol.
+
+[MT4 · MT5 · cTrader · TradeLocker](https://mrpc.pro/api?lang=id&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=products_id#sdk-directory) · [Trade Copier](https://mrpc.pro/start/copier?lang=id&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=copier_id) · [Cloud EA](https://mrpc.pro/start/ea?lang=id&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=ea_id)

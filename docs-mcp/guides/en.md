@@ -60,3 +60,26 @@ Review the plugin before installation. Use a redacted request. Your assistant ma
 MT5 also needs the terminal `id` header. For the copier list, `ApiKey` alone is enough. Changing the capitalization will not add the missing header.
 
 [MT5 · C#](https://mrpc.pro/sdks/csharp?lang=en&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_en#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=en&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_en#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)
+
+## Gemini CLI
+
+### Check a quote reader in Gemini CLI
+
+[Install and review](../../GEMINI-CLI.md) · [TOML](../../commands/metarpc/quotes.toml)
+
+Use product names only. Gemini may process your prompt remotely. Leave credentials out.
+
+```text
+/metarpc:quotes MT4 MT5 English
+/metarpc:headers MT5 Trade Copier English
+/metarpc:sdk ct rust English
+```
+
+| Bid | Ask | Ask − Bid |
+| ---: | ---: | ---: |
+| 1.1000 | 1.1002 | 0.0002 |
+| 1.1000 | — | — |
+
+The first quote has a spread of 0.0002. The second lacks an ask price. Keep the spread unknown instead of substituting zero.
+
+[MT4 · MT5 · cTrader · TradeLocker](https://mrpc.pro/api?lang=en&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=products_en#sdk-directory) · [Trade Copier](https://mrpc.pro/start/copier?lang=en&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=copier_en) · [Cloud EA](https://mrpc.pro/start/ea?lang=en&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=ea_en)

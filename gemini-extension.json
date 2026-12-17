@@ -1,0 +1,5 @@
+{
+  "name": "metarpc-api-reference",
+  "version": "1.0.0",
+  "description": "Compare MT4 and MT5 quote methods, check Trade Copier headers and find SDKs for MetaRPC, cTrader and TradeLocker. Includes Cloud EA examples."
+}

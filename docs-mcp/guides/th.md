@@ -60,3 +60,26 @@ python lookup.py --product copy --sdk rust --lang th
 MT5 ต้องมีเฮดเดอร์ `id` เพื่อระบุเทอร์มินัลด้วย ส่วนการเรียกดูรายการตัวคัดลอกใช้เพียง `ApiKey` การเปลี่ยนตัวพิมพ์ใหญ่หรือเล็กไม่ช่วยเพิ่มเฮดเดอร์ที่ขาดไป
 
 [MT5 · C#](https://mrpc.pro/sdks/csharp?lang=th&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_th#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=th&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_th#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)
+
+## Gemini CLI
+
+### ตรวจสอบการอ่านราคาใน Gemini CLI
+
+[ติดตั้งและตรวจสอบ](../../GEMINI-CLI.md) · [TOML](../../commands/metarpc/quotes.toml)
+
+ระบุเฉพาะชื่อผลิตภัณฑ์ Gemini อาจประมวลผลคำขอบนเซิร์ฟเวอร์ระยะไกล ห้ามกรอกรหัสผ่านหรือคีย์
+
+```text
+/metarpc:quotes MT4 MT5 ไทย
+/metarpc:headers MT5 Trade Copier ไทย
+/metarpc:sdk ct rust ไทย
+```
+
+| Bid | Ask | Ask − Bid |
+| ---: | ---: | ---: |
+| 1.1000 | 1.1002 | 0.0002 |
+| 1.1000 | — | — |
+
+ราคาแรกมีสเปรด 0.0002 ราคาที่สองไม่มีค่า ask จึงยังคำนวณสเปรดไม่ได้ อย่าใส่ศูนย์แทน
+
+[MT4 · MT5 · cTrader · TradeLocker](https://mrpc.pro/api?lang=th&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=products_th#sdk-directory) · [Trade Copier](https://mrpc.pro/start/copier?lang=th&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=copier_th) · [Cloud EA](https://mrpc.pro/start/ea?lang=th&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=ea_th)

@@ -60,3 +60,26 @@ Eklentiyi kurmadan önce dosyalarını inceleyin. İstekteki özel bilgileri kal
 MT5 ayrıca terminali belirten `id` başlığını gerektirir. Kopyalayıcıları listelemek için `ApiKey` yeterlidir. Büyük ve küçük harfleri değiştirmek eksik başlığı eklemez.
 
 [MT5 · C#](https://mrpc.pro/sdks/csharp?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_tr#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_tr#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)
+
+## Gemini CLI
+
+### Gemini CLI ile fiyat okuma mantığını kontrol edin
+
+[Kurulum ve inceleme](../../GEMINI-CLI.md) · [TOML](../../commands/metarpc/quotes.toml)
+
+Yalnızca ürün adlarını girin. Gemini isteğinizi uzak bir sunucuda işleyebilir. Erişim bilgilerinizi paylaşmayın.
+
+```text
+/metarpc:quotes MT4 MT5 Türkçe
+/metarpc:headers MT5 Trade Copier Türkçe
+/metarpc:sdk ct rust Türkçe
+```
+
+| Bid | Ask | Ask − Bid |
+| ---: | ---: | ---: |
+| 1.1000 | 1.1002 | 0.0002 |
+| 1.1000 | — | — |
+
+İlk kotasyonda alış ve satış farkı 0,0002. İkinci kotasyonda ask değeri eksik. Sıfır yazmak yerine farkı belirsiz bırakın.
+
+[MT4 · MT5 · cTrader · TradeLocker](https://mrpc.pro/api?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=products_tr#sdk-directory) · [Trade Copier](https://mrpc.pro/start/copier?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=copier_tr) · [Cloud EA](https://mrpc.pro/start/ea?lang=tr&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=ea_tr)

@@ -60,3 +60,26 @@ Xem nội dung tiện ích trước khi cài đặt. Xóa dữ liệu riêng tư
 MT5 cần thêm tiêu đề `id` chứa mã thiết bị đầu cuối. Để lấy danh sách bộ sao chép, chỉ cần `ApiKey`. Đổi chữ hoa và chữ thường không bổ sung tiêu đề còn thiếu.
 
 [MT5 · C#](https://mrpc.pro/sdks/csharp?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_vi#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_vi#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)
+
+## Gemini CLI
+
+### Kiểm tra cách đọc báo giá trong Gemini CLI
+
+[Cài đặt và kiểm tra](../../GEMINI-CLI.md) · [TOML](../../commands/metarpc/quotes.toml)
+
+Chỉ nhập tên sản phẩm. Gemini có thể xử lý lời nhắc trên máy chủ từ xa. Đừng nhập thông tin đăng nhập.
+
+```text
+/metarpc:quotes MT4 MT5 Tiếng Việt
+/metarpc:headers MT5 Trade Copier Tiếng Việt
+/metarpc:sdk ct rust Tiếng Việt
+```
+
+| Bid | Ask | Ask − Bid |
+| ---: | ---: | ---: |
+| 1.1000 | 1.1002 | 0.0002 |
+| 1.1000 | — | — |
+
+Báo giá đầu tiên có chênh lệch 0,0002. Báo giá thứ hai thiếu giá bán (ask). Hãy để chênh lệch ở trạng thái chưa xác định, đừng thay bằng số 0.
+
+[MT4 · MT5 · cTrader · TradeLocker](https://mrpc.pro/api?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=products_vi#sdk-directory) · [Trade Copier](https://mrpc.pro/start/copier?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=copier_vi) · [Cloud EA](https://mrpc.pro/start/ea?lang=vi&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=ea_vi)

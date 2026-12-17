@@ -60,3 +60,26 @@ python lookup.py --product copy --sdk rust --lang ar
 يتطلب MT5 أيضًا ترويسة `id` لتحديد المنصة. تكفي ترويسة `ApiKey` لعرض قائمة النُسّاخ. لن تؤدي كتابة الأحرف بحالة مختلفة إلى إضافة الترويسة الناقصة.
 
 [MT5 · C#](https://mrpc.pro/sdks/csharp?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_ar#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_ar#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)
+
+## Gemini CLI
+
+### اختبار قراءة الأسعار في Gemini CLI
+
+[التثبيت والمراجعة](../../GEMINI-CLI.md) · [TOML](../../commands/metarpc/quotes.toml)
+
+استخدم أسماء المنتجات فقط. قد يعالج Gemini طلبك على خادم بعيد. لا تُدخل مفاتيح الوصول أو كلمات المرور.
+
+```text
+/metarpc:quotes MT4 MT5 العربية
+/metarpc:headers MT5 Trade Copier العربية
+/metarpc:sdk ct rust العربية
+```
+
+| Bid | Ask | Ask − Bid |
+| ---: | ---: | ---: |
+| 1.1000 | 1.1002 | 0.0002 |
+| 1.1000 | — | — |
+
+فارق السعر الأول يساوي 0.0002. لا يتوفر سعر الطلب (ask) في المثال الثاني، لذا اترك الفارق غير محدد ولا تضع صفراً مكانه.
+
+[MT4 · MT5 · cTrader · TradeLocker](https://mrpc.pro/api?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=products_ar#sdk-directory) · [Trade Copier](https://mrpc.pro/start/copier?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=copier_ar) · [Cloud EA](https://mrpc.pro/start/ea?lang=ar&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=ea_ar)

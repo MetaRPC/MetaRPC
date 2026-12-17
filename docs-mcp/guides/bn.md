@@ -60,3 +60,26 @@ python lookup.py --product copy --sdk rust --lang bn
 MT5-এর জন্য টার্মিনাল শনাক্ত করতে `id` হেডারও লাগে। কপিয়ারের তালিকার জন্য শুধু `ApiKey` যথেষ্ট। বড় বা ছোট হাতের অক্ষর বদলালে অনুপস্থিত হেডার যোগ হয় না।
 
 [MT5 · C#](https://mrpc.pro/sdks/csharp?lang=bn&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_bn#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=bn&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_bn#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)
+
+## Gemini CLI
+
+### Gemini CLI দিয়ে দর পড়ার পদ্ধতি যাচাই করুন
+
+[ইনস্টল ও যাচাই](../../GEMINI-CLI.md) · [TOML](../../commands/metarpc/quotes.toml)
+
+শুধু পণ্যের নাম দিন। Gemini দূরবর্তী সার্ভারে আপনার অনুরোধ প্রক্রিয়া করতে পারে। পাসওয়ার্ড বা কী দেবেন না।
+
+```text
+/metarpc:quotes MT4 MT5 বাংলা
+/metarpc:headers MT5 Trade Copier বাংলা
+/metarpc:sdk ct rust বাংলা
+```
+
+| Bid | Ask | Ask − Bid |
+| ---: | ---: | ---: |
+| 1.1000 | 1.1002 | 0.0002 |
+| 1.1000 | — | — |
+
+প্রথম দরের স্প্রেড 0.0002। দ্বিতীয়টিতে ask মূল্য নেই। স্প্রেড অজানা রাখুন, শূন্য বসাবেন না।
+
+[MT4 · MT5 · cTrader · TradeLocker](https://mrpc.pro/api?lang=bn&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=products_bn#sdk-directory) · [Trade Copier](https://mrpc.pro/start/copier?lang=bn&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=copier_bn) · [Cloud EA](https://mrpc.pro/start/ea?lang=bn&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=ea_bn)

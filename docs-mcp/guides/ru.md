@@ -60,3 +60,26 @@ python lookup.py --product copy --sdk rust --lang ru
 Для MT5 нужен ещё заголовок `id` с идентификатором терминала. Для списка копировщиков достаточно `ApiKey`. Смена регистра букв не добавит недостающий заголовок.
 
 [MT5 · C#](https://mrpc.pro/sdks/csharp?lang=ru&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_ru#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=ru&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_ru#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)
+
+## Gemini CLI
+
+### Проверка чтения котировок в Gemini CLI
+
+[Установка и проверка](../../GEMINI-CLI.md) · [TOML](../../commands/metarpc/quotes.toml)
+
+Укажите только названия продуктов. Gemini может обработать запрос на удалённом сервере. Не вводите ключи и пароли.
+
+```text
+/metarpc:quotes MT4 MT5 Русский
+/metarpc:headers MT5 Trade Copier Русский
+/metarpc:sdk ct rust Русский
+```
+
+| Bid | Ask | Ask − Bid |
+| ---: | ---: | ---: |
+| 1.1000 | 1.1002 | 0.0002 |
+| 1.1000 | — | — |
+
+В первой котировке спред равен 0,0002. Во второй нет цены ask. Оставьте спред неопределённым, не подставляйте ноль.
+
+[MT4 · MT5 · cTrader · TradeLocker](https://mrpc.pro/api?lang=ru&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=products_ru#sdk-directory) · [Trade Copier](https://mrpc.pro/start/copier?lang=ru&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=copier_ru) · [Cloud EA](https://mrpc.pro/start/ea?lang=ru&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=ea_ru)

@@ -60,3 +60,26 @@ Revisa el complemento antes de instalarlo. Elimina los datos privados de la soli
 MT5 también requiere la cabecera `id` del terminal. Para listar los copiadores basta con `ApiKey`. Cambiar las mayúsculas no añade la cabecera que falta.
 
 [MT5 · C#](https://mrpc.pro/sdks/csharp?lang=es&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_es#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=es&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_es#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)
+
+## Gemini CLI
+
+### Comprueba un lector de cotizaciones en Gemini CLI
+
+[Instalación y revisión](../../GEMINI-CLI.md) · [TOML](../../commands/metarpc/quotes.toml)
+
+Usa solo los nombres de los productos. Gemini puede procesar la consulta en un servidor externo. No incluyas credenciales.
+
+```text
+/metarpc:quotes MT4 MT5 Español
+/metarpc:headers MT5 Trade Copier Español
+/metarpc:sdk ct rust Español
+```
+
+| Bid | Ask | Ask − Bid |
+| ---: | ---: | ---: |
+| 1.1000 | 1.1002 | 0.0002 |
+| 1.1000 | — | — |
+
+En la primera cotización, el diferencial es 0,0002. En la segunda falta el precio de venta del bróker (ask). Deja el diferencial sin calcular.
+
+[MT4 · MT5 · cTrader · TradeLocker](https://mrpc.pro/api?lang=es&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=products_es#sdk-directory) · [Trade Copier](https://mrpc.pro/start/copier?lang=es&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=copier_es) · [Cloud EA](https://mrpc.pro/start/ea?lang=es&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=ea_es)

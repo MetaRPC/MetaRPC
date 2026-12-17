@@ -60,3 +60,26 @@ python lookup.py --product copy --sdk rust --lang zh
 MT5 还需要包含终端标识符的 `id` 请求头。获取复制器列表只需 `ApiKey`。更改大小写无法补上缺失的请求头。
 
 [MT5 · C#](https://mrpc.pro/sdks/csharp?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_zh#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_zh#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)
+
+## Gemini CLI
+
+### 在 Gemini CLI 中检查报价读取逻辑
+
+[安装与检查](../../GEMINI-CLI.md) · [TOML](../../commands/metarpc/quotes.toml)
+
+只填写产品名称。Gemini 可能会在远程服务器上处理提示词。请勿输入密钥或密码。
+
+```text
+/metarpc:quotes MT4 MT5 中文
+/metarpc:headers MT5 Trade Copier 中文
+/metarpc:sdk ct rust 中文
+```
+
+| Bid | Ask | Ask − Bid |
+| ---: | ---: | ---: |
+| 1.1000 | 1.1002 | 0.0002 |
+| 1.1000 | — | — |
+
+第一条报价的点差为 0.0002。第二条报价缺少卖价（ask），无法计算点差，不能用零代替。
+
+[MT4 · MT5 · cTrader · TradeLocker](https://mrpc.pro/api?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=products_zh#sdk-directory) · [Trade Copier](https://mrpc.pro/start/copier?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=copier_zh) · [Cloud EA](https://mrpc.pro/start/ea?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=ea_zh)

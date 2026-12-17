@@ -60,3 +60,26 @@ Examinez le module avant de l’installer. Retirez les données privées de la r
 MT5 exige aussi l’en-tête `id` du terminal. Pour lister les copieurs, `ApiKey` suffit. Changer les majuscules ne remplace pas l’en-tête manquant.
 
 [MT5 · C#](https://mrpc.pro/sdks/csharp?lang=fr&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_fr#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=fr&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_fr#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)
+
+## Gemini CLI
+
+### Vérifier la lecture des cotations dans Gemini CLI
+
+[Installation et vérification](../../GEMINI-CLI.md) · [TOML](../../commands/metarpc/quotes.toml)
+
+Indiquez uniquement les noms des produits. Gemini peut traiter votre demande à distance. Ne saisissez aucun identifiant secret.
+
+```text
+/metarpc:quotes MT4 MT5 Français
+/metarpc:headers MT5 Trade Copier Français
+/metarpc:sdk ct rust Français
+```
+
+| Bid | Ask | Ask − Bid |
+| ---: | ---: | ---: |
+| 1.1000 | 1.1002 | 0.0002 |
+| 1.1000 | — | — |
+
+L’écart de la première cotation vaut 0,0002. La seconde n’a pas de prix vendeur (ask). Laissez l’écart indéterminé au lieu de saisir zéro.
+
+[MT4 · MT5 · cTrader · TradeLocker](https://mrpc.pro/api?lang=fr&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=products_fr#sdk-directory) · [Trade Copier](https://mrpc.pro/start/copier?lang=fr&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=copier_fr) · [Cloud EA](https://mrpc.pro/start/ea?lang=fr&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=ea_fr)

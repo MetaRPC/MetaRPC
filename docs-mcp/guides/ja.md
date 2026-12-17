@@ -60,3 +60,26 @@ python lookup.py --product copy --sdk rust --lang ja
 MT5 では端末を識別する `id` ヘッダーも必要です。コピアーの一覧取得には `ApiKey` だけで十分です。大文字と小文字を変えても不足しているヘッダーは追加されません。
 
 [MT5 · C#](https://mrpc.pro/sdks/csharp?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_ja#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_ja#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)
+
+## Gemini CLI
+
+### Gemini CLI でレートの読み取りを確認する
+
+[インストールと確認](../../GEMINI-CLI.md) · [TOML](../../commands/metarpc/quotes.toml)
+
+製品名だけを指定してください。Gemini はリモートで入力を処理する場合があります。認証情報は入力しないでください。
+
+```text
+/metarpc:quotes MT4 MT5 日本語
+/metarpc:headers MT5 Trade Copier 日本語
+/metarpc:sdk ct rust 日本語
+```
+
+| Bid | Ask | Ask − Bid |
+| ---: | ---: | ---: |
+| 1.1000 | 1.1002 | 0.0002 |
+| 1.1000 | — | — |
+
+最初のレートのスプレッドは 0.0002 です。次のレートには Ask がないため、ゼロで補わず、スプレッドは不明として扱います。
+
+[MT4 · MT5 · cTrader · TradeLocker](https://mrpc.pro/api?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=products_ja#sdk-directory) · [Trade Copier](https://mrpc.pro/start/copier?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=copier_ja) · [Cloud EA](https://mrpc.pro/start/ea?lang=ja&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=ea_ja)

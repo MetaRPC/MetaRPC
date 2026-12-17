@@ -60,3 +60,26 @@ python lookup.py --product copy --sdk rust --lang ur
 MT5 میں ٹرمینل کی شناخت کے لیے `id` ہیڈر بھی ضروری ہے۔ کاپیئرز کی فہرست کے لیے صرف `ApiKey` کافی ہے۔ حروف کی شکل بدلنے سے غائب ہیڈر شامل نہیں ہوتا۔
 
 [MT5 · C#](https://mrpc.pro/sdks/csharp?lang=ur&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=request_ur#request) · [Trade Copier · C#](https://mrpc.pro/sdks/csharp?lang=ur&utm_source=github&utm_medium=referral&utm_campaign=request_review&utm_content=copier_ur#copier) · [C++ / Go / Java / Node.js / Python / Ruby / Rust / cURL](../../plugins/metarpc/README.md#examples)
+
+## Gemini CLI
+
+### Gemini CLI میں قیمتیں پڑھنے کا طریقہ جانچیں
+
+[تنصیب اور جانچ](../../GEMINI-CLI.md) · [TOML](../../commands/metarpc/quotes.toml)
+
+صرف مصنوعات کے نام لکھیں۔ Gemini آپ کی درخواست کسی دور دراز سرور پر بھیج سکتا ہے۔ پاس ورڈ یا کلید درج نہ کریں۔
+
+```text
+/metarpc:quotes MT4 MT5 اردو
+/metarpc:headers MT5 Trade Copier اردو
+/metarpc:sdk ct rust اردو
+```
+
+| Bid | Ask | Ask − Bid |
+| ---: | ---: | ---: |
+| 1.1000 | 1.1002 | 0.0002 |
+| 1.1000 | — | — |
+
+پہلی قیمت کا اسپریڈ 0.0002 ہے۔ دوسری میں ask موجود نہیں۔ اسپریڈ کو نامعلوم رہنے دیں اور صفر درج نہ کریں۔
+
+[MT4 · MT5 · cTrader · TradeLocker](https://mrpc.pro/api?lang=ur&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=products_ur#sdk-directory) · [Trade Copier](https://mrpc.pro/start/copier?lang=ur&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=copier_ur) · [Cloud EA](https://mrpc.pro/start/ea?lang=ur&utm_source=github&utm_medium=referral&utm_campaign=gemini_cli_examples&utm_content=ea_ur)

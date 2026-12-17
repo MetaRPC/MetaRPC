@@ -54,6 +54,8 @@ This is the official MetaRPC developer account. We provide APIs, SDKs and softwa
 
 [Install the offline Dash or Zeal reference](docsets/README.md) in 16 languages. Search 337 HTTP methods and 41 SDK entries, or open the HTML files in any browser.
 
+[Try the Gemini CLI extension](GEMINI-CLI.md). Compare MT4 and MT5 quote methods, spot a missing terminal header and find the right client among 41 repositories. Examples are available in 16 languages.
+
 [Check a request in Codex, Claude Code or GitHub Copilot CLI](https://github.com/MetaRPC/MetaRPC/tree/main/plugins/metarpc). Compare a redacted MT5 request with the copier API in your editor. The plugin includes 54 HTTP examples and has no execution tools.
 
 [Use the MetaRPC reference skill](https://github.com/MetaRPC/MetaRPC/tree/main/skills/metarpc-api-reference) with a coding assistant that supports `SKILL.md`. Try “Compare the headers for MT5 and Trade Copier on GET /AccountSummary.” The reference consists of local text files. [Setup and examples in 16 languages](docs-mcp/README.md).
