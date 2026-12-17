@@ -1,5 +1,7 @@
 # MetaRPC — MT4, MT5, cTrader, TradeLocker and Trade Copier APIs
 
+[**A trade is missing from history**](docs-mcp/history/) · Compare MT4 orders, MT5 deals and copier logs in Claude Code or a local MCP client. Four read-only documentation checks in 16 languages.
+
 Build MT4 and MT5 integrations in **C#, Python, Go, Java, JavaScript / Node.js, C++, Rust or Ruby**. Your client can run on Windows, macOS, Linux or a cloud server; MetaRPC hosts the terminal infrastructure separately.
 
 This is the official MetaRPC developer account. We provide APIs, SDKs and software infrastructure. We do not invest, manage customer trading funds or make trading decisions for customers.

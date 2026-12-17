@@ -1,5 +1,7 @@
 # MetaRPC documentation MCP server for MT4, MT5 and Trade Copier
 
+[**A trade is missing from history**](history/) · Compare MT4 orders, MT5 deals and copier logs in Claude Code or a local MCP client. Four read-only documentation checks in 16 languages.
+
 Find the headers for `AccountSummary`, compare two API paths or open a matching SDK example. The local index covers **337 operations** across MT4, MT5, cTrader, TradeLocker, Trade Copier and Cloud EA, plus **41 SDK repositories**.
 
 [English](guides/en.md) · [Español](guides/es.md) · [Português](guides/pt.md) · [Français](guides/fr.md) · [Русский](guides/ru.md) · [中文](guides/zh.md) · [日本語](guides/ja.md) · [한국어](guides/ko.md) · [Tiếng Việt](guides/vi.md) · [Bahasa Indonesia](guides/id.md) · [ไทย](guides/th.md) · [Türkçe](guides/tr.md) · [العربية](guides/ar.md) · [हिन्दी](guides/hi.md) · [বাংলা](guides/bn.md) · [اردو](guides/ur.md)
