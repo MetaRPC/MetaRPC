@@ -1,0 +1,244 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "MetaRPC · Bağlanmadan önce altı API’yi kontrol edin",
+    "version": "1.0.0",
+    "description": "Bağlanmadan önce altı API’yi kontrol edin\n\nHer GET isteği herkese açık bir OpenAPI belgesi indirir. Anahtar veya aracı kurum giriş bilgileri gerekmez. Bu testler ücretli bağlantı açmaz ve emir göndermez.\n\n[C#](https://mrpc.pro/sdks/csharp?lang=tr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_csharp_tr) · [C++](https://mrpc.pro/sdks/cpp?lang=tr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_cpp_tr) · [Go](https://mrpc.pro/sdks/go?lang=tr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_go_tr) · [Java](https://mrpc.pro/sdks/java?lang=tr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_java_tr) · [Node.js](https://mrpc.pro/sdks/node?lang=tr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_node_tr) · [Python](https://mrpc.pro/sdks/python?lang=tr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_python_tr) · [Ruby](https://mrpc.pro/sdks/ruby?lang=tr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_ruby_tr) · [Rust](https://mrpc.pro/sdks/rust?lang=tr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_rust_tr) · [Trade Copier (cURL)](https://mrpc.pro/sdks/curl?lang=tr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_curl_tr#copier)",
+    "contact": {
+      "name": "MetaRPC",
+      "url": "https://mrpc.pro/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://mrpc.pro"
+    }
+  ],
+  "security": [],
+  "paths": {
+    "/openapi/mt4.json": {
+      "get": {
+        "operationId": "read_mt4_definition",
+        "summary": "GET /openapi/mt4.json",
+        "description": "Her GET isteği herkese açık bir OpenAPI belgesi indirir. Anahtar veya aracı kurum giriş bilgileri gerekmez. Bu testler ücretli bağlantı açmaz ve emir göndermez.\n\n`paths` → `/AccountSummary` → `get`\n\n[Dilinizi ve API’nizi seçin](https://mrpc.pro/api?lang=tr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=mt4_tr#sdks-mt4)\n\n`GET /Quote` · `GET /OnSymbolTick`",
+        "responses": {
+          "200": {
+            "description": "MetaRPC MT4 Client API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "MT4"
+        ]
+      }
+    },
+    "/openapi/mt5.json": {
+      "get": {
+        "operationId": "read_mt5_definition",
+        "summary": "GET /openapi/mt5.json",
+        "description": "Her GET isteği herkese açık bir OpenAPI belgesi indirir. Anahtar veya aracı kurum giriş bilgileri gerekmez. Bu testler ücretli bağlantı açmaz ve emir göndermez.\n\n`paths` → `/AccountSummary` → `get`\n\n[Dilinizi ve API’nizi seçin](https://mrpc.pro/api?lang=tr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=mt5_tr#sdks-mt5)\n\n`GET /SymbolInfoTick` · `GET /OnSymbolTick`",
+        "responses": {
+          "200": {
+            "description": "MetaRPC MT5 Client API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "MT5"
+        ]
+      }
+    },
+    "/openapi/copy.json": {
+      "get": {
+        "operationId": "read_copy_definition",
+        "summary": "GET /openapi/copy.json",
+        "description": "Her GET isteği herkese açık bir OpenAPI belgesi indirir. Anahtar veya aracı kurum giriş bilgileri gerekmez. Bu testler ücretli bağlantı açmaz ve emir göndermez.\n\n`paths` → `/GetCopier` → `get`\n\n[İşlem kopyalayıcı lot hesaplayıcısı](https://mrpc.pro/tools/copier-sizing?lang=tr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=copy_tr)",
+        "responses": {
+          "200": {
+            "description": "TradeCopy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Trade Copier"
+        ]
+      }
+    },
+    "/openapi/ct.json": {
+      "get": {
+        "operationId": "read_ct_definition",
+        "summary": "GET /openapi/ct.json",
+        "description": "Her GET isteği herkese açık bir OpenAPI belgesi indirir. Anahtar veya aracı kurum giriş bilgileri gerekmez. Bu testler ücretli bağlantı açmaz ve emir göndermez.\n\n`paths` → `/AccountSummary` → `get`\n\n[cTrader API](https://mrpc.pro/api?lang=tr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=ct_tr#explorer-ct)",
+        "responses": {
+          "200": {
+            "description": "MetaRPC cTrader Client API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "cTrader"
+        ]
+      }
+    },
+    "/openapi/tl.json": {
+      "get": {
+        "operationId": "read_tl_definition",
+        "summary": "GET /openapi/tl.json",
+        "description": "Her GET isteği herkese açık bir OpenAPI belgesi indirir. Anahtar veya aracı kurum giriş bilgileri gerekmez. Bu testler ücretli bağlantı açmaz ve emir göndermez.\n\n`paths` → `/AccountSummary` → `get`\n\n[TradeLocker API](https://mrpc.pro/api?lang=tr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=tl_tr#explorer-tl)",
+        "responses": {
+          "200": {
+            "description": "MetaRPC TradeLocker Client API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "TradeLocker"
+        ]
+      }
+    },
+    "/openapi/ea.json": {
+      "get": {
+        "operationId": "read_ea_definition",
+        "summary": "GET /openapi/ea.json",
+        "description": "Her GET isteği herkese açık bir OpenAPI belgesi indirir. Anahtar veya aracı kurum giriş bilgileri gerekmez. Bu testler ücretli bağlantı açmaz ve emir göndermez.\n\n`paths` → `/Account/Terminals` → `get`\n\n[Cloud EA](https://mrpc.pro/start/ea?lang=tr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=ea_tr)",
+        "responses": {
+          "200": {
+            "description": "MetaRPC Cloud EA API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Cloud EA"
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "MT4"
+    },
+    {
+      "name": "MT5"
+    },
+    {
+      "name": "Trade Copier"
+    },
+    {
+      "name": "cTrader"
+    },
+    {
+      "name": "TradeLocker"
+    },
+    {
+      "name": "Cloud EA"
+    }
+  ]
+}

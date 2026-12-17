@@ -1,0 +1,244 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "MetaRPC · 연결하기 전에 API 6개 확인하기",
+    "version": "1.0.0",
+    "description": "연결하기 전에 API 6개 확인하기\n\n각 GET 요청은 공개 OpenAPI 명세를 다운로드합니다. 키나 브로커 로그인 정보가 필요 없으며 유료 연결을 열거나 주문을 내지 않습니다.\n\n[C#](https://mrpc.pro/sdks/csharp?lang=ko&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_csharp_ko) · [C++](https://mrpc.pro/sdks/cpp?lang=ko&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_cpp_ko) · [Go](https://mrpc.pro/sdks/go?lang=ko&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_go_ko) · [Java](https://mrpc.pro/sdks/java?lang=ko&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_java_ko) · [Node.js](https://mrpc.pro/sdks/node?lang=ko&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_node_ko) · [Python](https://mrpc.pro/sdks/python?lang=ko&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_python_ko) · [Ruby](https://mrpc.pro/sdks/ruby?lang=ko&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_ruby_ko) · [Rust](https://mrpc.pro/sdks/rust?lang=ko&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_rust_ko) · [Trade Copier (cURL)](https://mrpc.pro/sdks/curl?lang=ko&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_curl_ko#copier)",
+    "contact": {
+      "name": "MetaRPC",
+      "url": "https://mrpc.pro/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://mrpc.pro"
+    }
+  ],
+  "security": [],
+  "paths": {
+    "/openapi/mt4.json": {
+      "get": {
+        "operationId": "read_mt4_definition",
+        "summary": "GET /openapi/mt4.json",
+        "description": "각 GET 요청은 공개 OpenAPI 명세를 다운로드합니다. 키나 브로커 로그인 정보가 필요 없으며 유료 연결을 열거나 주문을 내지 않습니다.\n\n`paths` → `/AccountSummary` → `get`\n\n[프로그래밍 언어와 API 선택](https://mrpc.pro/api?lang=ko&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=mt4_ko#sdks-mt4)\n\n`GET /Quote` · `GET /OnSymbolTick`",
+        "responses": {
+          "200": {
+            "description": "MetaRPC MT4 Client API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "MT4"
+        ]
+      }
+    },
+    "/openapi/mt5.json": {
+      "get": {
+        "operationId": "read_mt5_definition",
+        "summary": "GET /openapi/mt5.json",
+        "description": "각 GET 요청은 공개 OpenAPI 명세를 다운로드합니다. 키나 브로커 로그인 정보가 필요 없으며 유료 연결을 열거나 주문을 내지 않습니다.\n\n`paths` → `/AccountSummary` → `get`\n\n[프로그래밍 언어와 API 선택](https://mrpc.pro/api?lang=ko&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=mt5_ko#sdks-mt5)\n\n`GET /SymbolInfoTick` · `GET /OnSymbolTick`",
+        "responses": {
+          "200": {
+            "description": "MetaRPC MT5 Client API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "MT5"
+        ]
+      }
+    },
+    "/openapi/copy.json": {
+      "get": {
+        "operationId": "read_copy_definition",
+        "summary": "GET /openapi/copy.json",
+        "description": "각 GET 요청은 공개 OpenAPI 명세를 다운로드합니다. 키나 브로커 로그인 정보가 필요 없으며 유료 연결을 열거나 주문을 내지 않습니다.\n\n`paths` → `/GetCopier` → `get`\n\n[거래 복사기 랏 계산기](https://mrpc.pro/tools/copier-sizing?lang=ko&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=copy_ko)",
+        "responses": {
+          "200": {
+            "description": "TradeCopy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Trade Copier"
+        ]
+      }
+    },
+    "/openapi/ct.json": {
+      "get": {
+        "operationId": "read_ct_definition",
+        "summary": "GET /openapi/ct.json",
+        "description": "각 GET 요청은 공개 OpenAPI 명세를 다운로드합니다. 키나 브로커 로그인 정보가 필요 없으며 유료 연결을 열거나 주문을 내지 않습니다.\n\n`paths` → `/AccountSummary` → `get`\n\n[cTrader API](https://mrpc.pro/api?lang=ko&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=ct_ko#explorer-ct)",
+        "responses": {
+          "200": {
+            "description": "MetaRPC cTrader Client API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "cTrader"
+        ]
+      }
+    },
+    "/openapi/tl.json": {
+      "get": {
+        "operationId": "read_tl_definition",
+        "summary": "GET /openapi/tl.json",
+        "description": "각 GET 요청은 공개 OpenAPI 명세를 다운로드합니다. 키나 브로커 로그인 정보가 필요 없으며 유료 연결을 열거나 주문을 내지 않습니다.\n\n`paths` → `/AccountSummary` → `get`\n\n[TradeLocker API](https://mrpc.pro/api?lang=ko&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=tl_ko#explorer-tl)",
+        "responses": {
+          "200": {
+            "description": "MetaRPC TradeLocker Client API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "TradeLocker"
+        ]
+      }
+    },
+    "/openapi/ea.json": {
+      "get": {
+        "operationId": "read_ea_definition",
+        "summary": "GET /openapi/ea.json",
+        "description": "각 GET 요청은 공개 OpenAPI 명세를 다운로드합니다. 키나 브로커 로그인 정보가 필요 없으며 유료 연결을 열거나 주문을 내지 않습니다.\n\n`paths` → `/Account/Terminals` → `get`\n\n[Cloud EA](https://mrpc.pro/start/ea?lang=ko&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=ea_ko)",
+        "responses": {
+          "200": {
+            "description": "MetaRPC Cloud EA API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Cloud EA"
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "MT4"
+    },
+    {
+      "name": "MT5"
+    },
+    {
+      "name": "Trade Copier"
+    },
+    {
+      "name": "cTrader"
+    },
+    {
+      "name": "TradeLocker"
+    },
+    {
+      "name": "Cloud EA"
+    }
+  ]
+}

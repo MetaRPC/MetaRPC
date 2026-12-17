@@ -1,0 +1,244 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "MetaRPC · Periksa enam API sebelum terhubung",
+    "version": "1.0.0",
+    "description": "Periksa enam API sebelum terhubung\n\nSetiap GET mengunduh dokumen OpenAPI publik. Anda tidak memerlukan kunci atau login broker. Pengujian ini tidak membuka koneksi berbayar atau mengirim order.\n\n[C#](https://mrpc.pro/sdks/csharp?lang=id&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_csharp_id) · [C++](https://mrpc.pro/sdks/cpp?lang=id&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_cpp_id) · [Go](https://mrpc.pro/sdks/go?lang=id&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_go_id) · [Java](https://mrpc.pro/sdks/java?lang=id&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_java_id) · [Node.js](https://mrpc.pro/sdks/node?lang=id&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_node_id) · [Python](https://mrpc.pro/sdks/python?lang=id&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_python_id) · [Ruby](https://mrpc.pro/sdks/ruby?lang=id&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_ruby_id) · [Rust](https://mrpc.pro/sdks/rust?lang=id&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_rust_id) · [Trade Copier (cURL)](https://mrpc.pro/sdks/curl?lang=id&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_curl_id#copier)",
+    "contact": {
+      "name": "MetaRPC",
+      "url": "https://mrpc.pro/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://mrpc.pro"
+    }
+  ],
+  "security": [],
+  "paths": {
+    "/openapi/mt4.json": {
+      "get": {
+        "operationId": "read_mt4_definition",
+        "summary": "GET /openapi/mt4.json",
+        "description": "Setiap GET mengunduh dokumen OpenAPI publik. Anda tidak memerlukan kunci atau login broker. Pengujian ini tidak membuka koneksi berbayar atau mengirim order.\n\n`paths` → `/AccountSummary` → `get`\n\n[Pilih bahasa pemrograman dan API](https://mrpc.pro/api?lang=id&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=mt4_id#sdks-mt4)\n\n`GET /Quote` · `GET /OnSymbolTick`",
+        "responses": {
+          "200": {
+            "description": "MetaRPC MT4 Client API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "MT4"
+        ]
+      }
+    },
+    "/openapi/mt5.json": {
+      "get": {
+        "operationId": "read_mt5_definition",
+        "summary": "GET /openapi/mt5.json",
+        "description": "Setiap GET mengunduh dokumen OpenAPI publik. Anda tidak memerlukan kunci atau login broker. Pengujian ini tidak membuka koneksi berbayar atau mengirim order.\n\n`paths` → `/AccountSummary` → `get`\n\n[Pilih bahasa pemrograman dan API](https://mrpc.pro/api?lang=id&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=mt5_id#sdks-mt5)\n\n`GET /SymbolInfoTick` · `GET /OnSymbolTick`",
+        "responses": {
+          "200": {
+            "description": "MetaRPC MT5 Client API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "MT5"
+        ]
+      }
+    },
+    "/openapi/copy.json": {
+      "get": {
+        "operationId": "read_copy_definition",
+        "summary": "GET /openapi/copy.json",
+        "description": "Setiap GET mengunduh dokumen OpenAPI publik. Anda tidak memerlukan kunci atau login broker. Pengujian ini tidak membuka koneksi berbayar atau mengirim order.\n\n`paths` → `/GetCopier` → `get`\n\n[Kalkulator ukuran lot penyalin transaksi](https://mrpc.pro/tools/copier-sizing?lang=id&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=copy_id)",
+        "responses": {
+          "200": {
+            "description": "TradeCopy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Trade Copier"
+        ]
+      }
+    },
+    "/openapi/ct.json": {
+      "get": {
+        "operationId": "read_ct_definition",
+        "summary": "GET /openapi/ct.json",
+        "description": "Setiap GET mengunduh dokumen OpenAPI publik. Anda tidak memerlukan kunci atau login broker. Pengujian ini tidak membuka koneksi berbayar atau mengirim order.\n\n`paths` → `/AccountSummary` → `get`\n\n[cTrader API](https://mrpc.pro/api?lang=id&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=ct_id#explorer-ct)",
+        "responses": {
+          "200": {
+            "description": "MetaRPC cTrader Client API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "cTrader"
+        ]
+      }
+    },
+    "/openapi/tl.json": {
+      "get": {
+        "operationId": "read_tl_definition",
+        "summary": "GET /openapi/tl.json",
+        "description": "Setiap GET mengunduh dokumen OpenAPI publik. Anda tidak memerlukan kunci atau login broker. Pengujian ini tidak membuka koneksi berbayar atau mengirim order.\n\n`paths` → `/AccountSummary` → `get`\n\n[TradeLocker API](https://mrpc.pro/api?lang=id&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=tl_id#explorer-tl)",
+        "responses": {
+          "200": {
+            "description": "MetaRPC TradeLocker Client API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "TradeLocker"
+        ]
+      }
+    },
+    "/openapi/ea.json": {
+      "get": {
+        "operationId": "read_ea_definition",
+        "summary": "GET /openapi/ea.json",
+        "description": "Setiap GET mengunduh dokumen OpenAPI publik. Anda tidak memerlukan kunci atau login broker. Pengujian ini tidak membuka koneksi berbayar atau mengirim order.\n\n`paths` → `/Account/Terminals` → `get`\n\n[Cloud EA](https://mrpc.pro/start/ea?lang=id&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=ea_id)",
+        "responses": {
+          "200": {
+            "description": "MetaRPC Cloud EA API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Cloud EA"
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "MT4"
+    },
+    {
+      "name": "MT5"
+    },
+    {
+      "name": "Trade Copier"
+    },
+    {
+      "name": "cTrader"
+    },
+    {
+      "name": "TradeLocker"
+    },
+    {
+      "name": "Cloud EA"
+    }
+  ]
+}

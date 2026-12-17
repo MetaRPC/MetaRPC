@@ -1,0 +1,244 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "MetaRPC · Check six APIs before connecting",
+    "version": "1.0.0",
+    "description": "Check six APIs before connecting\n\nEach GET downloads a public OpenAPI document. You need no key or broker login. These checks never open a paid connection or place an order.\n\n[C#](https://mrpc.pro/sdks/csharp?lang=en&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_csharp_en) · [C++](https://mrpc.pro/sdks/cpp?lang=en&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_cpp_en) · [Go](https://mrpc.pro/sdks/go?lang=en&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_go_en) · [Java](https://mrpc.pro/sdks/java?lang=en&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_java_en) · [Node.js](https://mrpc.pro/sdks/node?lang=en&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_node_en) · [Python](https://mrpc.pro/sdks/python?lang=en&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_python_en) · [Ruby](https://mrpc.pro/sdks/ruby?lang=en&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_ruby_en) · [Rust](https://mrpc.pro/sdks/rust?lang=en&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_rust_en) · [Trade Copier (cURL)](https://mrpc.pro/sdks/curl?lang=en&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_curl_en#copier)",
+    "contact": {
+      "name": "MetaRPC",
+      "url": "https://mrpc.pro/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://mrpc.pro"
+    }
+  ],
+  "security": [],
+  "paths": {
+    "/openapi/mt4.json": {
+      "get": {
+        "operationId": "read_mt4_definition",
+        "summary": "GET /openapi/mt4.json",
+        "description": "Each GET downloads a public OpenAPI document. You need no key or broker login. These checks never open a paid connection or place an order.\n\n`paths` → `/AccountSummary` → `get`\n\n[Choose your language and API](https://mrpc.pro/api?lang=en&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=mt4_en#sdks-mt4)\n\n`GET /Quote` · `GET /OnSymbolTick`",
+        "responses": {
+          "200": {
+            "description": "MetaRPC MT4 Client API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "MT4"
+        ]
+      }
+    },
+    "/openapi/mt5.json": {
+      "get": {
+        "operationId": "read_mt5_definition",
+        "summary": "GET /openapi/mt5.json",
+        "description": "Each GET downloads a public OpenAPI document. You need no key or broker login. These checks never open a paid connection or place an order.\n\n`paths` → `/AccountSummary` → `get`\n\n[Choose your language and API](https://mrpc.pro/api?lang=en&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=mt5_en#sdks-mt5)\n\n`GET /SymbolInfoTick` · `GET /OnSymbolTick`",
+        "responses": {
+          "200": {
+            "description": "MetaRPC MT5 Client API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "MT5"
+        ]
+      }
+    },
+    "/openapi/copy.json": {
+      "get": {
+        "operationId": "read_copy_definition",
+        "summary": "GET /openapi/copy.json",
+        "description": "Each GET downloads a public OpenAPI document. You need no key or broker login. These checks never open a paid connection or place an order.\n\n`paths` → `/GetCopier` → `get`\n\n[Trade copier lot-sizing calculator](https://mrpc.pro/tools/copier-sizing?lang=en&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=copy_en)",
+        "responses": {
+          "200": {
+            "description": "TradeCopy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Trade Copier"
+        ]
+      }
+    },
+    "/openapi/ct.json": {
+      "get": {
+        "operationId": "read_ct_definition",
+        "summary": "GET /openapi/ct.json",
+        "description": "Each GET downloads a public OpenAPI document. You need no key or broker login. These checks never open a paid connection or place an order.\n\n`paths` → `/AccountSummary` → `get`\n\n[cTrader API](https://mrpc.pro/api?lang=en&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=ct_en#explorer-ct)",
+        "responses": {
+          "200": {
+            "description": "MetaRPC cTrader Client API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "cTrader"
+        ]
+      }
+    },
+    "/openapi/tl.json": {
+      "get": {
+        "operationId": "read_tl_definition",
+        "summary": "GET /openapi/tl.json",
+        "description": "Each GET downloads a public OpenAPI document. You need no key or broker login. These checks never open a paid connection or place an order.\n\n`paths` → `/AccountSummary` → `get`\n\n[TradeLocker API](https://mrpc.pro/api?lang=en&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=tl_en#explorer-tl)",
+        "responses": {
+          "200": {
+            "description": "MetaRPC TradeLocker Client API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "TradeLocker"
+        ]
+      }
+    },
+    "/openapi/ea.json": {
+      "get": {
+        "operationId": "read_ea_definition",
+        "summary": "GET /openapi/ea.json",
+        "description": "Each GET downloads a public OpenAPI document. You need no key or broker login. These checks never open a paid connection or place an order.\n\n`paths` → `/Account/Terminals` → `get`\n\n[Cloud EA](https://mrpc.pro/start/ea?lang=en&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=ea_en)",
+        "responses": {
+          "200": {
+            "description": "MetaRPC Cloud EA API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Cloud EA"
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "MT4"
+    },
+    {
+      "name": "MT5"
+    },
+    {
+      "name": "Trade Copier"
+    },
+    {
+      "name": "cTrader"
+    },
+    {
+      "name": "TradeLocker"
+    },
+    {
+      "name": "Cloud EA"
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+type: collection.insomnia.rest/5.0
+name: MetaRPC · Vérifier six API avant la connexion
+meta:
+  id: wrk_e08e10528b95a52403c95abc9907791e
+  created: 1797465600000
+  modified: 1797465600000
+  description: 'Vérifier six API avant la connexion
+
+
+    Chaque requête GET télécharge un document OpenAPI public. Aucune clé ni aucun identifiant de courtier ne sont nécessaires. Ces tests n’ouvrent aucune connexion payante et ne passent aucun ordre.
+
+
+    [C#](https://mrpc.pro/sdks/csharp?lang=fr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_csharp_fr) · [C++](https://mrpc.pro/sdks/cpp?lang=fr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_cpp_fr) · [Go](https://mrpc.pro/sdks/go?lang=fr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_go_fr) · [Java](https://mrpc.pro/sdks/java?lang=fr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_java_fr) · [Node.js](https://mrpc.pro/sdks/node?lang=fr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_node_fr) · [Python](https://mrpc.pro/sdks/python?lang=fr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_python_fr) · [Ruby](https://mrpc.pro/sdks/ruby?lang=fr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_ruby_fr) · [Rust](https://mrpc.pro/sdks/rust?lang=fr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_rust_fr)
+    · [Trade Copier (cURL)](https://mrpc.pro/sdks/curl?lang=fr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_curl_fr#copier)'
+collection:
+- url: https://mrpc.pro/openapi/mt4.json
+  name: GET /openapi/mt4.json
+  meta:
+    id: req_6df48b780911fbdc9abe0661d73f2dbc
+    created: 1797465600000
+    modified: 1797465600000
+    description: 'Chaque requête GET télécharge un document OpenAPI public. Aucune clé ni aucun identifiant de courtier ne sont nécessaires. Ces tests n’ouvrent aucune connexion payante et ne passent aucun ordre.
+
+
+      `paths` → `/AccountSummary` → `get`
+
+
+      [Choisissez votre langage et votre API](https://mrpc.pro/api?lang=fr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=mt4_fr#sdks-mt4)
+
+
+      `GET /Quote` · `GET /OnSymbolTick`'
+    sortKey: 100
+  method: GET
+  headers:
+  - name: Accept
+    value: application/json
+  scripts:
+    afterResponse: 'insomnia.test("HTTP 200", () => { insomnia.expect(insomnia.response.code).to.equal(200); });
+
+      const spec = insomnia.response.json();
+
+      insomnia.test("MT4 · mt4", () => { insomnia.expect(spec.info.title).to.equal("MetaRPC MT4 Client API"); });
+
+      insomnia.test("GET /AccountSummary", () => { insomnia.expect(spec.paths["/AccountSummary"].get).to.be.an("object"); });
+
+      insomnia.test("GET /Quote", () => { insomnia.expect(spec.paths["/Quote"].get).to.be.an("object"); });
+
+      insomnia.test("GET /OnSymbolTick", () => { insomnia.expect(spec.paths["/OnSymbolTick"].get).to.be.an("object"); });'
+  settings:
+    followRedirects: 'off'
+    cookies:
+      send: false
+      store: false
+- url: https://mrpc.pro/openapi/mt5.json
+  name: GET /openapi/mt5.json
+  meta:
+    id: req_1e43d631ce75776aefa462715e816f42
+    created: 1797465600000
+    modified: 1797465600000
+    description: 'Chaque requête GET télécharge un document OpenAPI public. Aucune clé ni aucun identifiant de courtier ne sont nécessaires. Ces tests n’ouvrent aucune connexion payante et ne passent aucun ordre.
+
+
+      `paths` → `/AccountSummary` → `get`
+
+
+      [Choisissez votre langage et votre API](https://mrpc.pro/api?lang=fr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=mt5_fr#sdks-mt5)
+
+
+      `GET /SymbolInfoTick` · `GET /OnSymbolTick`'
+    sortKey: 200
+  method: GET
+  headers:
+  - name: Accept
+    value: application/json
+  scripts:
+    afterResponse: 'insomnia.test("HTTP 200", () => { insomnia.expect(insomnia.response.code).to.equal(200); });
+
+      const spec = insomnia.response.json();
+
+      insomnia.test("MT5 · mt5", () => { insomnia.expect(spec.info.title).to.equal("MetaRPC MT5 Client API"); });
+
+      insomnia.test("GET /AccountSummary", () => { insomnia.expect(spec.paths["/AccountSummary"].get).to.be.an("object"); });
+
+      insomnia.test("GET /SymbolInfoTick", () => { insomnia.expect(spec.paths["/SymbolInfoTick"].get).to.be.an("object"); });
+
+      insomnia.test("GET /OnSymbolTick", () => { insomnia.expect(spec.paths["/OnSymbolTick"].get).to.be.an("object"); });'
+  settings:
+    followRedirects: 'off'
+    cookies:
+      send: false
+      store: false
+- url: https://mrpc.pro/openapi/copy.json
+  name: GET /openapi/copy.json
+  meta:
+    id: req_35fe6ab6f65fd725bd7438e84d64e530
+    created: 1797465600000
+    modified: 1797465600000
+    description: 'Chaque requête GET télécharge un document OpenAPI public. Aucune clé ni aucun identifiant de courtier ne sont nécessaires. Ces tests n’ouvrent aucune connexion payante et ne passent aucun ordre.
+
+
+      `paths` → `/GetCopier` → `get`
+
+
+      [Calculateur de lots pour copieur de trades](https://mrpc.pro/tools/copier-sizing?lang=fr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=copy_fr)'
+    sortKey: 300
+  method: GET
+  headers:
+  - name: Accept
+    value: application/json
+  scripts:
+    afterResponse: 'insomnia.test("HTTP 200", () => { insomnia.expect(insomnia.response.code).to.equal(200); });
+
+      const spec = insomnia.response.json();
+
+      insomnia.test("Trade Copier · copy", () => { insomnia.expect(spec.info.title).to.equal("TradeCopy"); });
+
+      insomnia.test("GET /GetCopier", () => { insomnia.expect(spec.paths["/GetCopier"].get).to.be.an("object"); });'
+  settings:
+    followRedirects: 'off'
+    cookies:
+      send: false
+      store: false
+- url: https://mrpc.pro/openapi/ct.json
+  name: GET /openapi/ct.json
+  meta:
+    id: req_631093c52d00fb60a4cfad1a80b9ee3f
+    created: 1797465600000
+    modified: 1797465600000
+    description: 'Chaque requête GET télécharge un document OpenAPI public. Aucune clé ni aucun identifiant de courtier ne sont nécessaires. Ces tests n’ouvrent aucune connexion payante et ne passent aucun ordre.
+
+
+      `paths` → `/AccountSummary` → `get`
+
+
+      [cTrader API](https://mrpc.pro/api?lang=fr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=ct_fr#explorer-ct)'
+    sortKey: 400
+  method: GET
+  headers:
+  - name: Accept
+    value: application/json
+  scripts:
+    afterResponse: 'insomnia.test("HTTP 200", () => { insomnia.expect(insomnia.response.code).to.equal(200); });
+
+      const spec = insomnia.response.json();
+
+      insomnia.test("cTrader · ct", () => { insomnia.expect(spec.info.title).to.equal("MetaRPC cTrader Client API"); });
+
+      insomnia.test("GET /AccountSummary", () => { insomnia.expect(spec.paths["/AccountSummary"].get).to.be.an("object"); });'
+  settings:
+    followRedirects: 'off'
+    cookies:
+      send: false
+      store: false
+- url: https://mrpc.pro/openapi/tl.json
+  name: GET /openapi/tl.json
+  meta:
+    id: req_7f3e788a5fdec1e7677a333b4a6db943
+    created: 1797465600000
+    modified: 1797465600000
+    description: 'Chaque requête GET télécharge un document OpenAPI public. Aucune clé ni aucun identifiant de courtier ne sont nécessaires. Ces tests n’ouvrent aucune connexion payante et ne passent aucun ordre.
+
+
+      `paths` → `/AccountSummary` → `get`
+
+
+      [TradeLocker API](https://mrpc.pro/api?lang=fr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=tl_fr#explorer-tl)'
+    sortKey: 500
+  method: GET
+  headers:
+  - name: Accept
+    value: application/json
+  scripts:
+    afterResponse: 'insomnia.test("HTTP 200", () => { insomnia.expect(insomnia.response.code).to.equal(200); });
+
+      const spec = insomnia.response.json();
+
+      insomnia.test("TradeLocker · tl", () => { insomnia.expect(spec.info.title).to.equal("MetaRPC TradeLocker Client API"); });
+
+      insomnia.test("GET /AccountSummary", () => { insomnia.expect(spec.paths["/AccountSummary"].get).to.be.an("object"); });'
+  settings:
+    followRedirects: 'off'
+    cookies:
+      send: false
+      store: false
+- url: https://mrpc.pro/openapi/ea.json
+  name: GET /openapi/ea.json
+  meta:
+    id: req_aa642828c921726941e1c62e2b00906a
+    created: 1797465600000
+    modified: 1797465600000
+    description: 'Chaque requête GET télécharge un document OpenAPI public. Aucune clé ni aucun identifiant de courtier ne sont nécessaires. Ces tests n’ouvrent aucune connexion payante et ne passent aucun ordre.
+
+
+      `paths` → `/Account/Terminals` → `get`
+
+
+      [Cloud EA](https://mrpc.pro/start/ea?lang=fr&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=ea_fr)'
+    sortKey: 600
+  method: GET
+  headers:
+  - name: Accept
+    value: application/json
+  scripts:
+    afterResponse: 'insomnia.test("HTTP 200", () => { insomnia.expect(insomnia.response.code).to.equal(200); });
+
+      const spec = insomnia.response.json();
+
+      insomnia.test("Cloud EA · ea", () => { insomnia.expect(spec.info.title).to.equal("MetaRPC Cloud EA API"); });
+
+      insomnia.test("GET /Account/Terminals", () => { insomnia.expect(spec.paths["/Account/Terminals"].get).to.be.an("object"); });'
+  settings:
+    followRedirects: 'off'
+    cookies:
+      send: false
+      store: false
+environments:
+  name: Base Environment
+  meta:
+    id: env_e08e10528b95a52403c95abc9907791e
+    created: 1797465600000
+    modified: 1797465600000
+    description: ''
+  data: {}
+  subEnvironments:
+  - name: Public
+    meta:
+      id: env_07e02f9ac4b12c5a53b8ded34b1f9a9d
+      created: 1797465600000
+      modified: 1797465600000
+      description: ''
+    data: {}

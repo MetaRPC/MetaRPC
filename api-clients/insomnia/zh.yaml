@@ -1,0 +1,231 @@
+type: collection.insomnia.rest/5.0
+name: MetaRPC · 连接前检查六个 API
+meta:
+  id: wrk_64b5f76f543f9793297e7f5f686f1c68
+  created: 1797465600000
+  modified: 1797465600000
+  description: '连接前检查六个 API
+
+
+    每个 GET 请求只下载一份公开的 OpenAPI 文档。无需密钥或经纪商登录信息。检查不会建立付费连接，也不会下单。
+
+
+    [C#](https://mrpc.pro/sdks/csharp?lang=zh&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_csharp_zh) · [C++](https://mrpc.pro/sdks/cpp?lang=zh&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_cpp_zh) · [Go](https://mrpc.pro/sdks/go?lang=zh&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_go_zh) · [Java](https://mrpc.pro/sdks/java?lang=zh&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_java_zh) · [Node.js](https://mrpc.pro/sdks/node?lang=zh&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_node_zh) · [Python](https://mrpc.pro/sdks/python?lang=zh&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_python_zh) · [Ruby](https://mrpc.pro/sdks/ruby?lang=zh&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_ruby_zh) · [Rust](https://mrpc.pro/sdks/rust?lang=zh&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_rust_zh)
+    · [Trade Copier (cURL)](https://mrpc.pro/sdks/curl?lang=zh&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_curl_zh#copier)'
+collection:
+- url: https://mrpc.pro/openapi/mt4.json
+  name: GET /openapi/mt4.json
+  meta:
+    id: req_fa41e58c6e8b9f60d74f55dc5a657117
+    created: 1797465600000
+    modified: 1797465600000
+    description: '每个 GET 请求只下载一份公开的 OpenAPI 文档。无需密钥或经纪商登录信息。检查不会建立付费连接，也不会下单。
+
+
+      `paths` → `/AccountSummary` → `get`
+
+
+      [选择编程语言和 API](https://mrpc.pro/api?lang=zh&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=mt4_zh#sdks-mt4)
+
+
+      `GET /Quote` · `GET /OnSymbolTick`'
+    sortKey: 100
+  method: GET
+  headers:
+  - name: Accept
+    value: application/json
+  scripts:
+    afterResponse: 'insomnia.test("HTTP 200", () => { insomnia.expect(insomnia.response.code).to.equal(200); });
+
+      const spec = insomnia.response.json();
+
+      insomnia.test("MT4 · mt4", () => { insomnia.expect(spec.info.title).to.equal("MetaRPC MT4 Client API"); });
+
+      insomnia.test("GET /AccountSummary", () => { insomnia.expect(spec.paths["/AccountSummary"].get).to.be.an("object"); });
+
+      insomnia.test("GET /Quote", () => { insomnia.expect(spec.paths["/Quote"].get).to.be.an("object"); });
+
+      insomnia.test("GET /OnSymbolTick", () => { insomnia.expect(spec.paths["/OnSymbolTick"].get).to.be.an("object"); });'
+  settings:
+    followRedirects: 'off'
+    cookies:
+      send: false
+      store: false
+- url: https://mrpc.pro/openapi/mt5.json
+  name: GET /openapi/mt5.json
+  meta:
+    id: req_88f9587a5bd0dc469b14abf2054f3fe0
+    created: 1797465600000
+    modified: 1797465600000
+    description: '每个 GET 请求只下载一份公开的 OpenAPI 文档。无需密钥或经纪商登录信息。检查不会建立付费连接，也不会下单。
+
+
+      `paths` → `/AccountSummary` → `get`
+
+
+      [选择编程语言和 API](https://mrpc.pro/api?lang=zh&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=mt5_zh#sdks-mt5)
+
+
+      `GET /SymbolInfoTick` · `GET /OnSymbolTick`'
+    sortKey: 200
+  method: GET
+  headers:
+  - name: Accept
+    value: application/json
+  scripts:
+    afterResponse: 'insomnia.test("HTTP 200", () => { insomnia.expect(insomnia.response.code).to.equal(200); });
+
+      const spec = insomnia.response.json();
+
+      insomnia.test("MT5 · mt5", () => { insomnia.expect(spec.info.title).to.equal("MetaRPC MT5 Client API"); });
+
+      insomnia.test("GET /AccountSummary", () => { insomnia.expect(spec.paths["/AccountSummary"].get).to.be.an("object"); });
+
+      insomnia.test("GET /SymbolInfoTick", () => { insomnia.expect(spec.paths["/SymbolInfoTick"].get).to.be.an("object"); });
+
+      insomnia.test("GET /OnSymbolTick", () => { insomnia.expect(spec.paths["/OnSymbolTick"].get).to.be.an("object"); });'
+  settings:
+    followRedirects: 'off'
+    cookies:
+      send: false
+      store: false
+- url: https://mrpc.pro/openapi/copy.json
+  name: GET /openapi/copy.json
+  meta:
+    id: req_c13faad72dddb162f655c6ada3b7d22d
+    created: 1797465600000
+    modified: 1797465600000
+    description: '每个 GET 请求只下载一份公开的 OpenAPI 文档。无需密钥或经纪商登录信息。检查不会建立付费连接，也不会下单。
+
+
+      `paths` → `/GetCopier` → `get`
+
+
+      [交易复制器手数计算器](https://mrpc.pro/tools/copier-sizing?lang=zh&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=copy_zh)'
+    sortKey: 300
+  method: GET
+  headers:
+  - name: Accept
+    value: application/json
+  scripts:
+    afterResponse: 'insomnia.test("HTTP 200", () => { insomnia.expect(insomnia.response.code).to.equal(200); });
+
+      const spec = insomnia.response.json();
+
+      insomnia.test("Trade Copier · copy", () => { insomnia.expect(spec.info.title).to.equal("TradeCopy"); });
+
+      insomnia.test("GET /GetCopier", () => { insomnia.expect(spec.paths["/GetCopier"].get).to.be.an("object"); });'
+  settings:
+    followRedirects: 'off'
+    cookies:
+      send: false
+      store: false
+- url: https://mrpc.pro/openapi/ct.json
+  name: GET /openapi/ct.json
+  meta:
+    id: req_996edb4f2ef84ceb77eda9a9c73ca9ce
+    created: 1797465600000
+    modified: 1797465600000
+    description: '每个 GET 请求只下载一份公开的 OpenAPI 文档。无需密钥或经纪商登录信息。检查不会建立付费连接，也不会下单。
+
+
+      `paths` → `/AccountSummary` → `get`
+
+
+      [cTrader API](https://mrpc.pro/api?lang=zh&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=ct_zh#explorer-ct)'
+    sortKey: 400
+  method: GET
+  headers:
+  - name: Accept
+    value: application/json
+  scripts:
+    afterResponse: 'insomnia.test("HTTP 200", () => { insomnia.expect(insomnia.response.code).to.equal(200); });
+
+      const spec = insomnia.response.json();
+
+      insomnia.test("cTrader · ct", () => { insomnia.expect(spec.info.title).to.equal("MetaRPC cTrader Client API"); });
+
+      insomnia.test("GET /AccountSummary", () => { insomnia.expect(spec.paths["/AccountSummary"].get).to.be.an("object"); });'
+  settings:
+    followRedirects: 'off'
+    cookies:
+      send: false
+      store: false
+- url: https://mrpc.pro/openapi/tl.json
+  name: GET /openapi/tl.json
+  meta:
+    id: req_057315544b4fb28d39e71bec5c866889
+    created: 1797465600000
+    modified: 1797465600000
+    description: '每个 GET 请求只下载一份公开的 OpenAPI 文档。无需密钥或经纪商登录信息。检查不会建立付费连接，也不会下单。
+
+
+      `paths` → `/AccountSummary` → `get`
+
+
+      [TradeLocker API](https://mrpc.pro/api?lang=zh&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=tl_zh#explorer-tl)'
+    sortKey: 500
+  method: GET
+  headers:
+  - name: Accept
+    value: application/json
+  scripts:
+    afterResponse: 'insomnia.test("HTTP 200", () => { insomnia.expect(insomnia.response.code).to.equal(200); });
+
+      const spec = insomnia.response.json();
+
+      insomnia.test("TradeLocker · tl", () => { insomnia.expect(spec.info.title).to.equal("MetaRPC TradeLocker Client API"); });
+
+      insomnia.test("GET /AccountSummary", () => { insomnia.expect(spec.paths["/AccountSummary"].get).to.be.an("object"); });'
+  settings:
+    followRedirects: 'off'
+    cookies:
+      send: false
+      store: false
+- url: https://mrpc.pro/openapi/ea.json
+  name: GET /openapi/ea.json
+  meta:
+    id: req_da73f34e3a89841fa5641acc83393563
+    created: 1797465600000
+    modified: 1797465600000
+    description: '每个 GET 请求只下载一份公开的 OpenAPI 文档。无需密钥或经纪商登录信息。检查不会建立付费连接，也不会下单。
+
+
+      `paths` → `/Account/Terminals` → `get`
+
+
+      [Cloud EA](https://mrpc.pro/start/ea?lang=zh&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=ea_zh)'
+    sortKey: 600
+  method: GET
+  headers:
+  - name: Accept
+    value: application/json
+  scripts:
+    afterResponse: 'insomnia.test("HTTP 200", () => { insomnia.expect(insomnia.response.code).to.equal(200); });
+
+      const spec = insomnia.response.json();
+
+      insomnia.test("Cloud EA · ea", () => { insomnia.expect(spec.info.title).to.equal("MetaRPC Cloud EA API"); });
+
+      insomnia.test("GET /Account/Terminals", () => { insomnia.expect(spec.paths["/Account/Terminals"].get).to.be.an("object"); });'
+  settings:
+    followRedirects: 'off'
+    cookies:
+      send: false
+      store: false
+environments:
+  name: Base Environment
+  meta:
+    id: env_64b5f76f543f9793297e7f5f686f1c68
+    created: 1797465600000
+    modified: 1797465600000
+    description: ''
+  data: {}
+  subEnvironments:
+  - name: Public
+    meta:
+      id: env_439a9f773907df65d592fe319917ffc7
+      created: 1797465600000
+      modified: 1797465600000
+      description: ''
+    data: {}

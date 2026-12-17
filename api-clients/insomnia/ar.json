@@ -1,0 +1,244 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "MetaRPC · اختبر ست واجهات برمجية قبل الاتصال",
+    "version": "1.0.0",
+    "description": "اختبر ست واجهات برمجية قبل الاتصال\n\nينزّل كل طلب GET مستند OpenAPI عامًا. لا تحتاج إلى مفتاح أو بيانات دخول الوسيط. لا تفتح هذه الاختبارات اتصالًا مدفوعًا ولا ترسل أوامر تداول.\n\n[C#](https://mrpc.pro/sdks/csharp?lang=ar&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_csharp_ar) · [C++](https://mrpc.pro/sdks/cpp?lang=ar&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_cpp_ar) · [Go](https://mrpc.pro/sdks/go?lang=ar&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_go_ar) · [Java](https://mrpc.pro/sdks/java?lang=ar&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_java_ar) · [Node.js](https://mrpc.pro/sdks/node?lang=ar&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_node_ar) · [Python](https://mrpc.pro/sdks/python?lang=ar&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_python_ar) · [Ruby](https://mrpc.pro/sdks/ruby?lang=ar&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_ruby_ar) · [Rust](https://mrpc.pro/sdks/rust?lang=ar&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_rust_ar) · [Trade Copier (cURL)](https://mrpc.pro/sdks/curl?lang=ar&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=sdk_curl_ar#copier)",
+    "contact": {
+      "name": "MetaRPC",
+      "url": "https://mrpc.pro/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://mrpc.pro"
+    }
+  ],
+  "security": [],
+  "paths": {
+    "/openapi/mt4.json": {
+      "get": {
+        "operationId": "read_mt4_definition",
+        "summary": "GET /openapi/mt4.json",
+        "description": "ينزّل كل طلب GET مستند OpenAPI عامًا. لا تحتاج إلى مفتاح أو بيانات دخول الوسيط. لا تفتح هذه الاختبارات اتصالًا مدفوعًا ولا ترسل أوامر تداول.\n\n`paths` → `/AccountSummary` → `get`\n\n[اختر لغة البرمجة وواجهة API](https://mrpc.pro/api?lang=ar&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=mt4_ar#sdks-mt4)\n\n`GET /Quote` · `GET /OnSymbolTick`",
+        "responses": {
+          "200": {
+            "description": "MetaRPC MT4 Client API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "MT4"
+        ]
+      }
+    },
+    "/openapi/mt5.json": {
+      "get": {
+        "operationId": "read_mt5_definition",
+        "summary": "GET /openapi/mt5.json",
+        "description": "ينزّل كل طلب GET مستند OpenAPI عامًا. لا تحتاج إلى مفتاح أو بيانات دخول الوسيط. لا تفتح هذه الاختبارات اتصالًا مدفوعًا ولا ترسل أوامر تداول.\n\n`paths` → `/AccountSummary` → `get`\n\n[اختر لغة البرمجة وواجهة API](https://mrpc.pro/api?lang=ar&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=mt5_ar#sdks-mt5)\n\n`GET /SymbolInfoTick` · `GET /OnSymbolTick`",
+        "responses": {
+          "200": {
+            "description": "MetaRPC MT5 Client API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "MT5"
+        ]
+      }
+    },
+    "/openapi/copy.json": {
+      "get": {
+        "operationId": "read_copy_definition",
+        "summary": "GET /openapi/copy.json",
+        "description": "ينزّل كل طلب GET مستند OpenAPI عامًا. لا تحتاج إلى مفتاح أو بيانات دخول الوسيط. لا تفتح هذه الاختبارات اتصالًا مدفوعًا ولا ترسل أوامر تداول.\n\n`paths` → `/GetCopier` → `get`\n\n[حاسبة حجم اللوت لناسخ الصفقات](https://mrpc.pro/tools/copier-sizing?lang=ar&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=copy_ar)",
+        "responses": {
+          "200": {
+            "description": "TradeCopy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Trade Copier"
+        ]
+      }
+    },
+    "/openapi/ct.json": {
+      "get": {
+        "operationId": "read_ct_definition",
+        "summary": "GET /openapi/ct.json",
+        "description": "ينزّل كل طلب GET مستند OpenAPI عامًا. لا تحتاج إلى مفتاح أو بيانات دخول الوسيط. لا تفتح هذه الاختبارات اتصالًا مدفوعًا ولا ترسل أوامر تداول.\n\n`paths` → `/AccountSummary` → `get`\n\n[cTrader API](https://mrpc.pro/api?lang=ar&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=ct_ar#explorer-ct)",
+        "responses": {
+          "200": {
+            "description": "MetaRPC cTrader Client API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "cTrader"
+        ]
+      }
+    },
+    "/openapi/tl.json": {
+      "get": {
+        "operationId": "read_tl_definition",
+        "summary": "GET /openapi/tl.json",
+        "description": "ينزّل كل طلب GET مستند OpenAPI عامًا. لا تحتاج إلى مفتاح أو بيانات دخول الوسيط. لا تفتح هذه الاختبارات اتصالًا مدفوعًا ولا ترسل أوامر تداول.\n\n`paths` → `/AccountSummary` → `get`\n\n[TradeLocker API](https://mrpc.pro/api?lang=ar&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=tl_ar#explorer-tl)",
+        "responses": {
+          "200": {
+            "description": "MetaRPC TradeLocker Client API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "TradeLocker"
+        ]
+      }
+    },
+    "/openapi/ea.json": {
+      "get": {
+        "operationId": "read_ea_definition",
+        "summary": "GET /openapi/ea.json",
+        "description": "ينزّل كل طلب GET مستند OpenAPI عامًا. لا تحتاج إلى مفتاح أو بيانات دخول الوسيط. لا تفتح هذه الاختبارات اتصالًا مدفوعًا ولا ترسل أوامر تداول.\n\n`paths` → `/Account/Terminals` → `get`\n\n[Cloud EA](https://mrpc.pro/start/ea?lang=ar&utm_source=insomnia&utm_medium=referral&utm_campaign=insomnia_contracts&utm_content=ea_ar)",
+        "responses": {
+          "200": {
+            "description": "MetaRPC Cloud EA API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Cloud EA"
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "MT4"
+    },
+    {
+      "name": "MT5"
+    },
+    {
+      "name": "Trade Copier"
+    },
+    {
+      "name": "cTrader"
+    },
+    {
+      "name": "TradeLocker"
+    },
+    {
+      "name": "Cloud EA"
+    }
+  ]
+}
