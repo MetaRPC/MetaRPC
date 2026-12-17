@@ -1,0 +1,117 @@
+# MetaRPC · ไทย
+
+[🌐 16](README.md) · [Moodle XML](metatrader-th.xml) · [OpenAPI](../api-clients/guides/th.md) · [MT5 · 10019](../copier-lab/review/th.md)
+
+## 1. MT4 / MT5 · GET /AccountSummary
+
+การดำเนินการนี้ต้องใช้ส่วนหัว HTTP ใดร่วมกันบ้าง
+
+- `APIKey`
+- `id`
+- `APIKey + id`
+
+<details>
+<summary>✓ 1</summary>
+
+**`APIKey + id`**
+
+security → {ApiKey, TerminalId} → APIKey + id
+
+[เลือกภาษาโปรแกรมและ API](https://mrpc.pro/api?lang=th&utm_source=github&utm_medium=referral&utm_campaign=developer_quiz&utm_content=th_q1_0#sdks-mt4)
+
+</details>
+
+## 2. Trade Copier · GET /CopiersByApiKey
+
+ตามเอกสาร ส่วนหัว HTTP ใดใช้เพียงตัวเดียวได้สำหรับการดำเนินการนี้
+
+- `Authorization: Bearer …`
+- `ApiKey`
+- `id`
+
+<details>
+<summary>✓ 2</summary>
+
+**`ApiKey`**
+
+security → {ApiKey} → in: header → ApiKey
+
+[Trade Copier (cURL)](https://mrpc.pro/sdks/curl?lang=th&utm_source=github&utm_medium=referral&utm_campaign=developer_quiz&utm_content=th_q2_0#copier)
+
+</details>
+
+## 3. cTrader / TradeLocker · GET /AccountSummary
+
+รูปแบบความปลอดภัยใดใน OpenAPI อธิบายส่วนหัว id
+
+- `ConnectionId`
+- `TerminalId`
+- `ApiKey`
+
+<details>
+<summary>✓ 3</summary>
+
+**`ConnectionId`**
+
+security → {ApiKey, ConnectionId} → ConnectionId → in: header → id
+
+[เครื่องคำนวณค่าเทอร์มินัลที่โฮสต์](https://mrpc.pro/tools/terminal-cost?lang=th&utm_source=github&utm_medium=referral&utm_campaign=developer_quiz&utm_content=th_q3_0)
+
+</details>
+
+## 4. Cloud EA · platform = MT5
+
+เมธอดใดแสดงรายการบัญชี EA
+
+- `GET /Account/Balance`
+- `GET /Ea/Experts`
+- `GET /Ea/Accounts`
+
+<details>
+<summary>✓ 4</summary>
+
+**`GET /Ea/Accounts`**
+
+GET /Ea/Accounts → platform → accounts
+
+[Cloud EA](https://mrpc.pro/start/ea?lang=th&utm_source=github&utm_medium=referral&utm_campaign=developer_quiz&utm_content=th_q4_0)
+
+</details>
+
+## 5. MT5
+
+ข้อผิดพลาด 10019 ใน MT5 หมายถึงอะไร
+
+- `TRADE_RETCODE_INVALID_STOPS`
+- `TRADE_RETCODE_NO_MONEY`
+- `TRADE_RETCODE_MARKET_CLOSED`
+
+<details>
+<summary>✓ 5</summary>
+
+**`TRADE_RETCODE_NO_MONEY`**
+
+เงินไม่เพียงพอสำหรับรายการนี้ ตรวจสอบมาร์จิ้นที่ใช้ได้ของผู้ติดตามและปริมาณที่ขอ TRADE_RETCODE_NO_MONEY
+
+[ดูวิดีโอภาษาไทย · 2:07](https://mrpc.pro/tutorials/console/copier-troubleshooting?lang=th&t=127&utm_source=github&utm_medium=referral&utm_campaign=developer_quiz&utm_content=th_q5_0)
+
+</details>
+
+## 6. MT5
+
+ปริมาณที่ขอในบัญชีผู้ติดตามเป็นกี่เท่าของรายการต้นฉบับ  (0.01 → 100)
+
+- `10 000 ×`
+- `100 ×`
+- `1 000 ×`
+
+<details>
+<summary>✓ 6</summary>
+
+**`10 000 ×`**
+
+100 ÷ 0.01 = 10 000 ×  โบรกเกอร์ปฏิเสธคำขอ จึงไม่มีการเปิดสถานะ 100 ล็อตในบัญชีผู้ติดตาม
+
+[ดูวิดีโอภาษาไทย · 2:39](https://mrpc.pro/tutorials/console/copier-troubleshooting?lang=th&t=159&utm_source=github&utm_medium=referral&utm_campaign=developer_quiz&utm_content=th_q6_0) · [เครื่องคำนวณล็อตสำหรับตัวคัดลอกการซื้อขาย](https://mrpc.pro/tools/copier-sizing?lang=th&utm_source=github&utm_medium=referral&utm_campaign=developer_quiz&utm_content=th_q6_1)
+
+</details>

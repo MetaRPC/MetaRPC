@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="multichoice">
+    <name>
+      <text>MetaRPC · ur · 01 · MT4 / MT5 · GET /AccountSummary</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<div lang="ur" dir="rtl"><p><code dir="ltr">MT4 / MT5 · GET /AccountSummary</code></p><p>اس عمل کے لیے کون سے HTTP ہیڈر ایک ساتھ ضروری ہیں؟</p></div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<div lang="ur" dir="rtl"><p><code dir="ltr">security → {ApiKey, TerminalId} → APIKey + id</code></p><p><a href="https://mrpc.pro/api?lang=ur&amp;utm_source=moodle&amp;utm_medium=referral&amp;utm_campaign=developer_quiz&amp;utm_content=ur_q1_0#sdks-mt4">اپنی پروگرامنگ زبان اور API منتخب کریں</a></p></div>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">APIKey</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">id</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="100">
+      <text><![CDATA[<p><code dir="ltr">APIKey + id</code></p>]]></text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MetaRPC · ur · 02 · Trade Copier · GET /CopiersByApiKey</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<div lang="ur" dir="rtl"><p><code dir="ltr">Trade Copier · GET /CopiersByApiKey</code></p><p>دستاویز کے مطابق اس عمل کے لیے کون سا HTTP ہیڈر اکیلا استعمال کیا جا سکتا ہے؟</p></div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<div lang="ur" dir="rtl"><p><code dir="ltr">security → {ApiKey} → in: header → ApiKey</code></p><p><a href="https://mrpc.pro/sdks/curl?lang=ur&amp;utm_source=moodle&amp;utm_medium=referral&amp;utm_campaign=developer_quiz&amp;utm_content=ur_q2_0#copier">Trade Copier (cURL)</a></p></div>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">Authorization: Bearer …</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="100">
+      <text><![CDATA[<p><code dir="ltr">ApiKey</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">id</code></p>]]></text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MetaRPC · ur · 03 · cTrader / TradeLocker · GET /AccountSummary</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<div lang="ur" dir="rtl"><p><code dir="ltr">cTrader / TradeLocker · GET /AccountSummary</code></p><p>کون سی OpenAPI سیکیورٹی اسکیم id ہیڈر کی وضاحت کرتی ہے؟</p></div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<div lang="ur" dir="rtl"><p><code dir="ltr">security → {ApiKey, ConnectionId} → ConnectionId → in: header → id</code></p><p><a href="https://mrpc.pro/tools/terminal-cost?lang=ur&amp;utm_source=moodle&amp;utm_medium=referral&amp;utm_campaign=developer_quiz&amp;utm_content=ur_q3_0">ہوسٹڈ ٹرمینل لاگت کیلکولیٹر</a></p></div>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer format="html" fraction="100">
+      <text><![CDATA[<p><code dir="ltr">ConnectionId</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">TerminalId</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">ApiKey</code></p>]]></text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MetaRPC · ur · 04 · Cloud EA · platform = MT5</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<div lang="ur" dir="rtl"><p><code dir="ltr">Cloud EA · platform = MT5</code></p><p>کون سا طریقہ EA اکاؤنٹس کی فہرست دکھاتا ہے؟</p></div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<div lang="ur" dir="rtl"><p><code dir="ltr">GET /Ea/Accounts → platform → accounts</code></p><p><a href="https://mrpc.pro/start/ea?lang=ur&amp;utm_source=moodle&amp;utm_medium=referral&amp;utm_campaign=developer_quiz&amp;utm_content=ur_q4_0">Cloud EA</a></p></div>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">GET /Account/Balance</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">GET /Ea/Experts</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="100">
+      <text><![CDATA[<p><code dir="ltr">GET /Ea/Accounts</code></p>]]></text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MetaRPC · ur · 05 · MT5 · 10019</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<div lang="ur" dir="rtl"><p><code dir="ltr">MT5</code></p><p>MT5 میں خرابی 10019 کا کیا مطلب ہے؟</p></div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<div lang="ur" dir="rtl"><p>اس ٹریڈ کے لیے رقم ناکافی ہے۔ فالوور کا دستیاب مارجن اور مطلوبہ حجم دیکھیں۔ TRADE_RETCODE_NO_MONEY</p><p><a href="https://mrpc.pro/tutorials/console/copier-troubleshooting?lang=ur&amp;t=138&amp;utm_source=moodle&amp;utm_medium=referral&amp;utm_campaign=developer_quiz&amp;utm_content=ur_q5_0">اردو میں دیکھیں · 2:18</a></p></div>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">TRADE_RETCODE_INVALID_STOPS</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="100">
+      <text><![CDATA[<p><code dir="ltr">TRADE_RETCODE_NO_MONEY</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">TRADE_RETCODE_MARKET_CLOSED</code></p>]]></text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MetaRPC · ur · 06 · MT5 · 0.01 → 100</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<div lang="ur" dir="rtl"><p><code dir="ltr">MT5</code></p><p>فالوور کے لیے مانگا گیا حجم اصل ٹریڈ سے کتنے گنا تھا؟  (0.01 → 100)</p></div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<div lang="ur" dir="rtl"><p>100 ÷ 0.01 = 10 000 ×  بروکر نے درخواست مسترد کی۔ فالوور کے اکاؤنٹ میں 100 لاٹ کی پوزیشن نہیں کھلی۔</p><p><a href="https://mrpc.pro/tutorials/console/copier-troubleshooting?lang=ur&amp;t=173&amp;utm_source=moodle&amp;utm_medium=referral&amp;utm_campaign=developer_quiz&amp;utm_content=ur_q6_0">اردو میں دیکھیں · 2:53</a> · <a href="https://mrpc.pro/tools/copier-sizing?lang=ur&amp;utm_source=moodle&amp;utm_medium=referral&amp;utm_campaign=developer_quiz&amp;utm_content=ur_q6_1">ٹریڈ کاپیئر لاٹ کیلکولیٹر</a></p></div>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer format="html" fraction="100">
+      <text><![CDATA[<p><code dir="ltr">10 000 ×</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">100 ×</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">1 000 ×</code></p>]]></text>
+    </answer>
+  </question>
+</quiz>

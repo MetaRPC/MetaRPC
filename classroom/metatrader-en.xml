@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="multichoice">
+    <name>
+      <text>MetaRPC · en · 01 · MT4 / MT5 · GET /AccountSummary</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<div lang="en" dir="ltr"><p><code dir="ltr">MT4 / MT5 · GET /AccountSummary</code></p><p>Which HTTP headers does this operation require together?</p></div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<div lang="en" dir="ltr"><p><code dir="ltr">security → {ApiKey, TerminalId} → APIKey + id</code></p><p><a href="https://mrpc.pro/api?lang=en&amp;utm_source=moodle&amp;utm_medium=referral&amp;utm_campaign=developer_quiz&amp;utm_content=en_q1_0#sdks-mt4">Choose your language and API</a></p></div>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">APIKey</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">id</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="100">
+      <text><![CDATA[<p><code dir="ltr">APIKey + id</code></p>]]></text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MetaRPC · en · 02 · Trade Copier · GET /CopiersByApiKey</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<div lang="en" dir="ltr"><p><code dir="ltr">Trade Copier · GET /CopiersByApiKey</code></p><p>Which single HTTP header is a documented option for this operation?</p></div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<div lang="en" dir="ltr"><p><code dir="ltr">security → {ApiKey} → in: header → ApiKey</code></p><p><a href="https://mrpc.pro/sdks/curl?lang=en&amp;utm_source=moodle&amp;utm_medium=referral&amp;utm_campaign=developer_quiz&amp;utm_content=en_q2_0#copier">Trade Copier (cURL)</a></p></div>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">Authorization: Bearer …</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="100">
+      <text><![CDATA[<p><code dir="ltr">ApiKey</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">id</code></p>]]></text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MetaRPC · en · 03 · cTrader / TradeLocker · GET /AccountSummary</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<div lang="en" dir="ltr"><p><code dir="ltr">cTrader / TradeLocker · GET /AccountSummary</code></p><p>Which OpenAPI scheme describes the id header?</p></div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<div lang="en" dir="ltr"><p><code dir="ltr">security → {ApiKey, ConnectionId} → ConnectionId → in: header → id</code></p><p><a href="https://mrpc.pro/tools/terminal-cost?lang=en&amp;utm_source=moodle&amp;utm_medium=referral&amp;utm_campaign=developer_quiz&amp;utm_content=en_q3_0">Hosted terminal cost calculator</a></p></div>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer format="html" fraction="100">
+      <text><![CDATA[<p><code dir="ltr">ConnectionId</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">TerminalId</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">ApiKey</code></p>]]></text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MetaRPC · en · 04 · Cloud EA · platform = MT5</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<div lang="en" dir="ltr"><p><code dir="ltr">Cloud EA · platform = MT5</code></p><p>Which method lists EA accounts?</p></div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<div lang="en" dir="ltr"><p><code dir="ltr">GET /Ea/Accounts → platform → accounts</code></p><p><a href="https://mrpc.pro/start/ea?lang=en&amp;utm_source=moodle&amp;utm_medium=referral&amp;utm_campaign=developer_quiz&amp;utm_content=en_q4_0">Cloud EA</a></p></div>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">GET /Account/Balance</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">GET /Ea/Experts</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="100">
+      <text><![CDATA[<p><code dir="ltr">GET /Ea/Accounts</code></p>]]></text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MetaRPC · en · 05 · MT5 · 10019</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<div lang="en" dir="ltr"><p><code dir="ltr">MT5</code></p><p>What does MT5 error 10019 mean?</p></div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<div lang="en" dir="ltr"><p>Insufficient funds for the requested trade. Check the follower’s available margin and requested volume. TRADE_RETCODE_NO_MONEY</p><p><a href="https://mrpc.pro/tutorials/console/copier-troubleshooting?lang=en&amp;t=96&amp;utm_source=moodle&amp;utm_medium=referral&amp;utm_campaign=developer_quiz&amp;utm_content=en_q5_0">Watch in English · 1:36</a></p></div>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">TRADE_RETCODE_INVALID_STOPS</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="100">
+      <text><![CDATA[<p><code dir="ltr">TRADE_RETCODE_NO_MONEY</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">TRADE_RETCODE_MARKET_CLOSED</code></p>]]></text>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>MetaRPC · en · 06 · MT5 · 0.01 → 100</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<div lang="en" dir="ltr"><p><code dir="ltr">MT5</code></p><p>How many times larger was the follower request than the master trade?  (0.01 → 100)</p></div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<div lang="en" dir="ltr"><p>100 ÷ 0.01 = 10 000 ×  The broker rejected the request. The follower did not open a 100-lot position.</p><p><a href="https://mrpc.pro/tutorials/console/copier-troubleshooting?lang=en&amp;t=117&amp;utm_source=moodle&amp;utm_medium=referral&amp;utm_campaign=developer_quiz&amp;utm_content=en_q6_0">Watch in English · 1:57</a> · <a href="https://mrpc.pro/tools/copier-sizing?lang=en&amp;utm_source=moodle&amp;utm_medium=referral&amp;utm_campaign=developer_quiz&amp;utm_content=en_q6_1">Trade copier lot-sizing calculator</a></p></div>]]></text>
+    </generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer format="html" fraction="100">
+      <text><![CDATA[<p><code dir="ltr">10 000 ×</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">100 ×</code></p>]]></text>
+    </answer>
+    <answer format="html" fraction="0">
+      <text><![CDATA[<p><code dir="ltr">1 000 ×</code></p>]]></text>
+    </answer>
+  </question>
+</quiz>

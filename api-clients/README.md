@@ -4,6 +4,8 @@ Does the platform you want document the operation you need? Check the six public
 
 [English](guides/en.md) · [Español](guides/es.md) · [Português](guides/pt.md) · [Français](guides/fr.md) · [Русский](guides/ru.md) · [中文](guides/zh.md) · [日本語](guides/ja.md) · [한국어](guides/ko.md) · [العربية](guides/ar.md) · [हिन्दी](guides/hi.md) · [Bahasa Indonesia](guides/id.md) · [Türkçe](guides/tr.md) · [Tiếng Việt](guides/vi.md) · [ไทย](guides/th.md) · [বাংলা](guides/bn.md) · [اردو](guides/ur.md)
 
+[Practice with six questions on headers, Cloud EA and copier errors](../classroom/README.md) · 16 languages · Moodle XML and GitHub
+
 ## Check request headers in Hoppscotch
 
 [Run 34 checks in your language](hoppscotch/README.md). See why an account summary uses two headers and a copier list can use one. The collection only fetches the public definitions. It supports a JUnit report for CI.

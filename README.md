@@ -62,7 +62,7 @@ This is the official MetaRPC developer account. We provide APIs, SDKs and softwa
 
 ## Which headers do I need for MT4, MT5 or Trade Copier?
 
-[Check the published headers with Hoppscotch](https://github.com/MetaRPC/MetaRPC/tree/main/api-clients/hoppscotch). Run 34 checks across six APIs and save a JUnit report without a key. Choose from 16 languages.
+[Check the published headers with Hoppscotch](https://github.com/MetaRPC/MetaRPC/tree/main/api-clients/hoppscotch). Run 34 checks across six APIs and save a JUnit report without a key. [Try six practice questions or import them into Moodle](https://github.com/MetaRPC/MetaRPC/tree/main/classroom) in 16 languages.
 
 Choose a language in the [interactive header lab](https://github.com/MetaRPC/MetaRPC/tree/main/request-lab). Start with an MT5 account summary, then switch to the copier list. See why one needs a terminal ID and the other only needs an API key. The lab also covers cTrader, TradeLocker and Cloud EA.
 

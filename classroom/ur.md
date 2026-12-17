@@ -1,0 +1,117 @@
+# MetaRPC · اردو
+
+[🌐 16](README.md) · [Moodle XML](metatrader-ur.xml) · [OpenAPI](../api-clients/guides/ur.md) · [MT5 · 10019](../copier-lab/review/ur.md)
+
+## 1. MT4 / MT5 · GET /AccountSummary
+
+اس عمل کے لیے کون سے HTTP ہیڈر ایک ساتھ ضروری ہیں؟
+
+- `APIKey`
+- `id`
+- `APIKey + id`
+
+<details>
+<summary>✓ 1</summary>
+
+**`APIKey + id`**
+
+security → {ApiKey, TerminalId} → APIKey + id
+
+[اپنی پروگرامنگ زبان اور API منتخب کریں](https://mrpc.pro/api?lang=ur&utm_source=github&utm_medium=referral&utm_campaign=developer_quiz&utm_content=ur_q1_0#sdks-mt4)
+
+</details>
+
+## 2. Trade Copier · GET /CopiersByApiKey
+
+دستاویز کے مطابق اس عمل کے لیے کون سا HTTP ہیڈر اکیلا استعمال کیا جا سکتا ہے؟
+
+- `Authorization: Bearer …`
+- `ApiKey`
+- `id`
+
+<details>
+<summary>✓ 2</summary>
+
+**`ApiKey`**
+
+security → {ApiKey} → in: header → ApiKey
+
+[Trade Copier (cURL)](https://mrpc.pro/sdks/curl?lang=ur&utm_source=github&utm_medium=referral&utm_campaign=developer_quiz&utm_content=ur_q2_0#copier)
+
+</details>
+
+## 3. cTrader / TradeLocker · GET /AccountSummary
+
+کون سی OpenAPI سیکیورٹی اسکیم id ہیڈر کی وضاحت کرتی ہے؟
+
+- `ConnectionId`
+- `TerminalId`
+- `ApiKey`
+
+<details>
+<summary>✓ 3</summary>
+
+**`ConnectionId`**
+
+security → {ApiKey, ConnectionId} → ConnectionId → in: header → id
+
+[ہوسٹڈ ٹرمینل لاگت کیلکولیٹر](https://mrpc.pro/tools/terminal-cost?lang=ur&utm_source=github&utm_medium=referral&utm_campaign=developer_quiz&utm_content=ur_q3_0)
+
+</details>
+
+## 4. Cloud EA · platform = MT5
+
+کون سا طریقہ EA اکاؤنٹس کی فہرست دکھاتا ہے؟
+
+- `GET /Account/Balance`
+- `GET /Ea/Experts`
+- `GET /Ea/Accounts`
+
+<details>
+<summary>✓ 4</summary>
+
+**`GET /Ea/Accounts`**
+
+GET /Ea/Accounts → platform → accounts
+
+[Cloud EA](https://mrpc.pro/start/ea?lang=ur&utm_source=github&utm_medium=referral&utm_campaign=developer_quiz&utm_content=ur_q4_0)
+
+</details>
+
+## 5. MT5
+
+MT5 میں خرابی 10019 کا کیا مطلب ہے؟
+
+- `TRADE_RETCODE_INVALID_STOPS`
+- `TRADE_RETCODE_NO_MONEY`
+- `TRADE_RETCODE_MARKET_CLOSED`
+
+<details>
+<summary>✓ 5</summary>
+
+**`TRADE_RETCODE_NO_MONEY`**
+
+اس ٹریڈ کے لیے رقم ناکافی ہے۔ فالوور کا دستیاب مارجن اور مطلوبہ حجم دیکھیں۔ TRADE_RETCODE_NO_MONEY
+
+[اردو میں دیکھیں · 2:18](https://mrpc.pro/tutorials/console/copier-troubleshooting?lang=ur&t=138&utm_source=github&utm_medium=referral&utm_campaign=developer_quiz&utm_content=ur_q5_0)
+
+</details>
+
+## 6. MT5
+
+فالوور کے لیے مانگا گیا حجم اصل ٹریڈ سے کتنے گنا تھا؟  (0.01 → 100)
+
+- `10 000 ×`
+- `100 ×`
+- `1 000 ×`
+
+<details>
+<summary>✓ 6</summary>
+
+**`10 000 ×`**
+
+100 ÷ 0.01 = 10 000 ×  بروکر نے درخواست مسترد کی۔ فالوور کے اکاؤنٹ میں 100 لاٹ کی پوزیشن نہیں کھلی۔
+
+[اردو میں دیکھیں · 2:53](https://mrpc.pro/tutorials/console/copier-troubleshooting?lang=ur&t=173&utm_source=github&utm_medium=referral&utm_campaign=developer_quiz&utm_content=ur_q6_0) · [ٹریڈ کاپیئر لاٹ کیلکولیٹر](https://mrpc.pro/tools/copier-sizing?lang=ur&utm_source=github&utm_medium=referral&utm_campaign=developer_quiz&utm_content=ur_q6_1)
+
+</details>
