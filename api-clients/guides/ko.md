@@ -7,6 +7,14 @@
 1. Postman으로 JSON 파일을 가져오거나 Bruno에서 `bruno` 폴더를 열거나 IDE에서 .http 파일을 엽니다. 요청 6개를 전송합니다.
 2. `paths` 객체에서 표에 나온 경로를 찾아 `get` 작업을 확인합니다. HTTP 200은 명세에 접근할 수 있다는 뜻입니다. 비용을 계산하려면 cTrader / TradeLocker를 선택하고 API만 쓰는 경우 복사기 수를 0으로 설정하세요.
 
+### Postman · Newman · 이 요청에는 어떤 헤더가 필요할까요?
+
+[API 정의 6개 확인 · Postman](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/postman/metarpc-ko.postman_collection.json) · [Newman 6.2.3](../postman/README.md) · 34 ✓
+
+```sh
+newman run metarpc-ko.postman_collection.json
+```
+
 ### Hoppscotch · 이 요청에는 어떤 헤더가 필요할까요?
 
 JSON 파일을 저장하고 아래 명령을 실행하세요. 공개 API 정의 6개를 대상으로 34개 항목을 검사합니다. MT4와 MT5의 `GET /AccountSummary`에서는 `APIKey`와 `id`를 함께 사용합니다. Trade Copier의 `GET /CopiersByApiKey`에서는 `ApiKey` 헤더만 사용하는 방법도 있습니다. 이 테스트에서는 인증 정보를 비워 두세요.

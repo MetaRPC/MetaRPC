@@ -7,6 +7,14 @@
 1. Postman-এ JSON ফাইলটি আমদানি করুন, Bruno-তে `bruno` ফোল্ডার খুলুন অথবা আপনার IDE-তে .http ফাইল খুলুন। ছয়টি অনুরোধ পাঠান।
 2. `paths` অবজেক্টে সারণির পথটি খুঁজুন এবং `get` অপারেশনটি যাচাই করুন। HTTP 200 শুধু নথিতে প্রবেশের সুবিধা নিশ্চিত করে। খরচ হিসাব করতে cTrader / TradeLocker বেছে নিন এবং শুধু API ব্যবহার করলে কপিয়ারের সংখ্যা শূন্য রাখুন।
 
+### Postman · Newman · এই অনুরোধে কোন হেডার লাগে?
+
+[ছয়টি API সংজ্ঞা যাচাই করুন · Postman](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/postman/metarpc-bn.postman_collection.json) · [Newman 6.2.3](../postman/README.md) · 34 ✓
+
+```sh
+newman run metarpc-bn.postman_collection.json
+```
+
 ### Hoppscotch · এই অনুরোধে কোন হেডার লাগে?
 
 JSON ফাইলটি সংরক্ষণ করে নিচের কমান্ড চালান। ৩৪টি পরীক্ষায় ছয়টি প্রকাশ্য API সংজ্ঞা পড়া হয়। MT4 ও MT5-এ `GET /AccountSummary`-এর জন্য `APIKey` ও `id` একসঙ্গে ব্যবহার করা হয়। Trade Copier-এ `GET /CopiersByApiKey`-এর জন্য শুধু `ApiKey` হেডার ব্যবহারের বিকল্পও আছে। এই পরীক্ষায় লগইন ও কী-এর ঘর খালি রাখুন।

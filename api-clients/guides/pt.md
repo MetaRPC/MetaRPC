@@ -7,6 +7,14 @@ Cada GET baixa um documento OpenAPI público. Você não precisa de chave nem de
 1. Importe o arquivo JSON no Postman, abra a pasta `bruno` no Bruno ou abra o arquivo .http na sua IDE. Envie as seis solicitações.
 2. Localize o caminho indicado no objeto `paths` e confira a operação get. HTTP 200 só confirma acesso à especificação. Para estimar o custo, escolha cTrader / TradeLocker e defina zero copiadores se usar apenas a API.
 
+### Postman · Newman · Quais cabeçalhos esta requisição usa?
+
+[Confira seis definições de API com Postman](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/postman/metarpc-pt.postman_collection.json) · [Newman 6.2.3](../postman/README.md) · 34 ✓
+
+```sh
+newman run metarpc-pt.postman_collection.json
+```
+
 ### Hoppscotch · Quais cabeçalhos esta requisição usa?
 
 Salve o arquivo JSON e execute o comando abaixo. As 34 verificações leem seis definições públicas de API. No MT4 e no MT5, `GET /AccountSummary` indica `APIKey` e `id` em conjunto. No Trade Copier, `GET /CopiersByApiKey` aceita apenas o cabeçalho `ApiKey` como uma das opções. Deixe as credenciais em branco durante o teste.

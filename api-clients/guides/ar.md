@@ -7,6 +7,14 @@
 1. استورد ملف JSON في Postman أو افتح مجلد `bruno` في Bruno أو ملف .http في بيئة التطوير. أرسل الطلبات الستة.
 2. ابحث عن المسار الموضح في الجدول داخل الكائن `paths` وتحقق من وجود العملية get. تؤكد حالة HTTP 200 إمكانية الوصول إلى المواصفات فقط. لتقدير التكلفة اختر cTrader / TradeLocker واضبط عدد الناسخات على صفر إذا كنت تستخدم الواجهة البرمجية فقط.
 
+### Postman · Newman · ما الترويسات التي يستخدمها هذا الطلب؟
+
+[تحقق من ستة تعريفات لواجهات API باستخدام Postman](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/postman/metarpc-ar.postman_collection.json) · [Newman 6.2.3](../postman/README.md) · 34 ✓
+
+```sh
+newman run metarpc-ar.postman_collection.json
+```
+
 ### Hoppscotch · ما الترويسات التي يستخدمها هذا الطلب؟
 
 احفظ ملف JSON وشغّل الأمر أدناه. تقرأ الاختبارات البالغ عددها 34 ستة تعريفات عامة لواجهات API. في MT4 وMT5 يستخدم `GET /AccountSummary` الترويستين `APIKey` و`id` معًا. يتيح Trade Copier استخدام ترويسة `ApiKey` وحدها مع `GET /CopiersByApiKey` كأحد الخيارات. اترك حقول بيانات الاعتماد فارغة أثناء الاختبار.

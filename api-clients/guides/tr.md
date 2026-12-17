@@ -7,6 +7,14 @@ Her GET isteği herkese açık bir OpenAPI belgesi indirir. Anahtar veya aracı 
 1. JSON dosyasını Postman’a aktarın, Bruno’da `bruno` klasörünü veya IDE’nizde .http dosyasını açın. Altı isteği de gönderin.
 2. Tablodaki yolu `paths` nesnesinde bulun ve `get` işlemini kontrol edin. HTTP 200 yalnızca belgeye erişildiğini doğrular. Maliyeti hesaplarken cTrader / TradeLocker seçeneğini belirleyin ve yalnızca API kullanıyorsanız kopyalayıcı sayısını sıfır yapın.
 
+### Postman · Newman · Bu istek hangi başlıkları kullanıyor?
+
+[Altı API tanımını kontrol et · Postman](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/postman/metarpc-tr.postman_collection.json) · [Newman 6.2.3](../postman/README.md) · 34 ✓
+
+```sh
+newman run metarpc-tr.postman_collection.json
+```
+
 ### Hoppscotch · Bu istek hangi başlıkları kullanıyor?
 
 JSON dosyasını kaydedip aşağıdaki komutu çalıştırın. 34 kontrol, herkese açık altı API tanımını okur. MT4 ve MT5 için `GET /AccountSummary` işleminde `APIKey` ve `id` birlikte kullanılır. Trade Copier için `GET /CopiersByApiKey` işleminde yalnızca `ApiKey` başlığı da kullanılabilir. Bu testte kimlik bilgilerini boş bırakın.

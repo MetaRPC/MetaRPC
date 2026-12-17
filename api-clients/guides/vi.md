@@ -7,6 +7,14 @@ Mỗi yêu cầu GET tải xuống một tài liệu OpenAPI công khai. Bạn k
 1. Nhập tệp JSON vào Postman, mở thư mục `bruno` trong Bruno hoặc mở tệp .http trong IDE. Gửi cả sáu yêu cầu.
 2. Tìm đường dẫn trong bảng ở đối tượng `paths` và kiểm tra thao tác get. HTTP 200 chỉ xác nhận quyền truy cập tài liệu. Để ước tính chi phí, hãy chọn cTrader / TradeLocker và đặt số bộ sao chép bằng 0 nếu bạn chỉ dùng API.
 
+### Postman · Newman · Yêu cầu này dùng những tiêu đề HTTP nào?
+
+[Kiểm tra sáu định nghĩa API bằng Postman](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/postman/metarpc-vi.postman_collection.json) · [Newman 6.2.3](../postman/README.md) · 34 ✓
+
+```sh
+newman run metarpc-vi.postman_collection.json
+```
+
 ### Hoppscotch · Yêu cầu này dùng những tiêu đề HTTP nào?
 
 Lưu tệp JSON và chạy lệnh bên dưới. 34 phép kiểm tra đọc sáu định nghĩa API công khai. Với MT4 và MT5, `GET /AccountSummary` dùng đồng thời `APIKey` và `id`. Với Trade Copier, `GET /CopiersByApiKey` có tùy chọn chỉ dùng tiêu đề `ApiKey`. Hãy để trống thông tin xác thực khi chạy kiểm tra này.

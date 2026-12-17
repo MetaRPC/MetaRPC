@@ -6,6 +6,10 @@ Does the platform you want document the operation you need? Check the six public
 
 [Practice with six questions on headers, Cloud EA and copier errors](../classroom/README.md) · 16 languages · Moodle XML and GitHub
 
+## Check API headers with Postman or Newman
+
+[Choose a collection in your language](postman/README.md). The six requests run 34 checks on the public definitions. Compare the headers for an MT5 account summary with those for listing copiers. Leave credentials empty.
+
 ## Check request headers in Hoppscotch
 
 [Run 34 checks in your language](hoppscotch/README.md). See why an account summary uses two headers and a copier list can use one. The collection only fetches the public definitions. It supports a JUnit report for CI.

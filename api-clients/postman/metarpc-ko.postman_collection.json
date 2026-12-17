@@ -1,0 +1,279 @@
+{
+  "info": {
+    "name": "MetaRPC · 연결하기 전에 API 6개 확인하기 · KO",
+    "description": "각 GET 요청은 공개 OpenAPI 명세를 다운로드합니다. 키나 브로커 로그인 정보가 필요 없으며 유료 연결을 열거나 주문을 내지 않습니다.\n\n[연결하기 전에 API 6개 확인하기](https://github.com/MetaRPC/MetaRPC/blob/main/api-clients/guides/ko.md)\n\n[C#](https://mrpc.pro/sdks/csharp?lang=ko&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=sdk_csharp_ko) · [C++](https://mrpc.pro/sdks/cpp?lang=ko&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=sdk_cpp_ko) · [Go](https://mrpc.pro/sdks/go?lang=ko&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=sdk_go_ko) · [Java](https://mrpc.pro/sdks/java?lang=ko&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=sdk_java_ko) · [Node.js](https://mrpc.pro/sdks/node?lang=ko&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=sdk_node_ko) · [Python](https://mrpc.pro/sdks/python?lang=ko&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=sdk_python_ko) · [Ruby](https://mrpc.pro/sdks/ruby?lang=ko&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=sdk_ruby_ko) · [Rust](https://mrpc.pro/sdks/rust?lang=ko&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=sdk_rust_ko) · [Trade Copier (cURL)](https://mrpc.pro/sdks/curl?lang=ko&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=sdk_curl_ko#copier)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "MT4 · GET /AccountSummary",
+      "request": {
+        "url": "https://mrpc.pro/openapi/mt4.json",
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "description": "각 GET 요청은 공개 OpenAPI 명세를 다운로드합니다. 키나 브로커 로그인 정보가 필요 없으며 유료 연결을 열거나 주문을 내지 않습니다.\n\nMT4 · GET /AccountSummary\n\n[프로그래밍 언어와 API 선택](https://mrpc.pro/api?lang=ko&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=mt4_ko#sdks-mt4)"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const check = (name, value) => pm.test(name, () => pm.expect(value).to.equal(true));",
+              "check(\"HTTP 200\", pm.response.code === 200);",
+              "const doc = pm.response.json();",
+              "check(\"MetaRPC MT4 Client API\", doc.info.title === \"MetaRPC MT4 Client API\");",
+              "const operation = doc.paths[\"/AccountSummary\"].get;",
+              "check(\"GET /AccountSummary\", typeof operation === \"object\");",
+              "const schemes = doc.components.securitySchemes;",
+              "const alternatives = operation.security === undefined ? doc.security : operation.security;",
+              "const names = {\"ApiKey\": \"APIKey\", \"TerminalId\": \"id\"};",
+              "for (const [scheme, name] of Object.entries(names)) {",
+              "  const definition = schemes[scheme];",
+              "  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&",
+              "    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());",
+              "}",
+              "const keys = Object.keys(names);",
+              "check(\"GET /AccountSummary \" + Object.values(names).join(\" + \"), alternatives.some(group =>",
+              "  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))",
+              "));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "MT5 · GET /AccountSummary",
+      "request": {
+        "url": "https://mrpc.pro/openapi/mt5.json",
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "description": "각 GET 요청은 공개 OpenAPI 명세를 다운로드합니다. 키나 브로커 로그인 정보가 필요 없으며 유료 연결을 열거나 주문을 내지 않습니다.\n\nMT5 · GET /AccountSummary\n\n[프로그래밍 언어와 API 선택](https://mrpc.pro/api?lang=ko&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=mt5_ko#sdks-mt5)"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const check = (name, value) => pm.test(name, () => pm.expect(value).to.equal(true));",
+              "check(\"HTTP 200\", pm.response.code === 200);",
+              "const doc = pm.response.json();",
+              "check(\"MetaRPC MT5 Client API\", doc.info.title === \"MetaRPC MT5 Client API\");",
+              "const operation = doc.paths[\"/AccountSummary\"].get;",
+              "check(\"GET /AccountSummary\", typeof operation === \"object\");",
+              "const schemes = doc.components.securitySchemes;",
+              "const alternatives = operation.security === undefined ? doc.security : operation.security;",
+              "const names = {\"ApiKey\": \"APIKey\", \"TerminalId\": \"id\"};",
+              "for (const [scheme, name] of Object.entries(names)) {",
+              "  const definition = schemes[scheme];",
+              "  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&",
+              "    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());",
+              "}",
+              "const keys = Object.keys(names);",
+              "check(\"GET /AccountSummary \" + Object.values(names).join(\" + \"), alternatives.some(group =>",
+              "  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))",
+              "));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Trade Copier · GET /CopiersByApiKey",
+      "request": {
+        "url": "https://mrpc.pro/openapi/copy.json",
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "description": "각 GET 요청은 공개 OpenAPI 명세를 다운로드합니다. 키나 브로커 로그인 정보가 필요 없으며 유료 연결을 열거나 주문을 내지 않습니다.\n\nTrade Copier · GET /CopiersByApiKey\n\n[거래 복사기 랏 계산기](https://mrpc.pro/tools/copier-sizing?lang=ko&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=copy_ko)"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const check = (name, value) => pm.test(name, () => pm.expect(value).to.equal(true));",
+              "check(\"HTTP 200\", pm.response.code === 200);",
+              "const doc = pm.response.json();",
+              "check(\"TradeCopy\", doc.info.title === \"TradeCopy\");",
+              "const operation = doc.paths[\"/CopiersByApiKey\"].get;",
+              "check(\"GET /CopiersByApiKey\", typeof operation === \"object\");",
+              "const schemes = doc.components.securitySchemes;",
+              "const alternatives = operation.security === undefined ? doc.security : operation.security;",
+              "const names = {\"ApiKey\": \"ApiKey\"};",
+              "for (const [scheme, name] of Object.entries(names)) {",
+              "  const definition = schemes[scheme];",
+              "  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&",
+              "    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());",
+              "}",
+              "const keys = Object.keys(names);",
+              "check(\"GET /CopiersByApiKey \" + Object.values(names).join(\" + \"), alternatives.some(group =>",
+              "  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))",
+              "));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "cTrader · GET /AccountSummary",
+      "request": {
+        "url": "https://mrpc.pro/openapi/ct.json",
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "description": "각 GET 요청은 공개 OpenAPI 명세를 다운로드합니다. 키나 브로커 로그인 정보가 필요 없으며 유료 연결을 열거나 주문을 내지 않습니다.\n\ncTrader · GET /AccountSummary\n\n[호스팅 터미널 비용 계산기](https://mrpc.pro/tools/terminal-cost?lang=ko&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=ct_ko)"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const check = (name, value) => pm.test(name, () => pm.expect(value).to.equal(true));",
+              "check(\"HTTP 200\", pm.response.code === 200);",
+              "const doc = pm.response.json();",
+              "check(\"MetaRPC cTrader Client API\", doc.info.title === \"MetaRPC cTrader Client API\");",
+              "const operation = doc.paths[\"/AccountSummary\"].get;",
+              "check(\"GET /AccountSummary\", typeof operation === \"object\");",
+              "const schemes = doc.components.securitySchemes;",
+              "const alternatives = operation.security === undefined ? doc.security : operation.security;",
+              "const names = {\"ApiKey\": \"APIKey\", \"ConnectionId\": \"id\"};",
+              "for (const [scheme, name] of Object.entries(names)) {",
+              "  const definition = schemes[scheme];",
+              "  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&",
+              "    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());",
+              "}",
+              "const keys = Object.keys(names);",
+              "check(\"GET /AccountSummary \" + Object.values(names).join(\" + \"), alternatives.some(group =>",
+              "  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))",
+              "));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TradeLocker · GET /AccountSummary",
+      "request": {
+        "url": "https://mrpc.pro/openapi/tl.json",
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "description": "각 GET 요청은 공개 OpenAPI 명세를 다운로드합니다. 키나 브로커 로그인 정보가 필요 없으며 유료 연결을 열거나 주문을 내지 않습니다.\n\nTradeLocker · GET /AccountSummary\n\n[호스팅 터미널 비용 계산기](https://mrpc.pro/tools/terminal-cost?lang=ko&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=tl_ko)"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const check = (name, value) => pm.test(name, () => pm.expect(value).to.equal(true));",
+              "check(\"HTTP 200\", pm.response.code === 200);",
+              "const doc = pm.response.json();",
+              "check(\"MetaRPC TradeLocker Client API\", doc.info.title === \"MetaRPC TradeLocker Client API\");",
+              "const operation = doc.paths[\"/AccountSummary\"].get;",
+              "check(\"GET /AccountSummary\", typeof operation === \"object\");",
+              "const schemes = doc.components.securitySchemes;",
+              "const alternatives = operation.security === undefined ? doc.security : operation.security;",
+              "const names = {\"ApiKey\": \"APIKey\", \"ConnectionId\": \"id\"};",
+              "for (const [scheme, name] of Object.entries(names)) {",
+              "  const definition = schemes[scheme];",
+              "  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&",
+              "    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());",
+              "}",
+              "const keys = Object.keys(names);",
+              "check(\"GET /AccountSummary \" + Object.values(names).join(\" + \"), alternatives.some(group =>",
+              "  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))",
+              "));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cloud EA · GET /Ea/Accounts",
+      "request": {
+        "url": "https://mrpc.pro/openapi/ea.json",
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "description": "각 GET 요청은 공개 OpenAPI 명세를 다운로드합니다. 키나 브로커 로그인 정보가 필요 없으며 유료 연결을 열거나 주문을 내지 않습니다.\n\nCloud EA · GET /Ea/Accounts\n\n[Cloud EA](https://mrpc.pro/start/ea?lang=ko&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=ea_ko)"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const check = (name, value) => pm.test(name, () => pm.expect(value).to.equal(true));",
+              "check(\"HTTP 200\", pm.response.code === 200);",
+              "const doc = pm.response.json();",
+              "check(\"MetaRPC Cloud EA API\", doc.info.title === \"MetaRPC Cloud EA API\");",
+              "const operation = doc.paths[\"/Ea/Accounts\"].get;",
+              "check(\"GET /Ea/Accounts\", typeof operation === \"object\");",
+              "const schemes = doc.components.securitySchemes;",
+              "const alternatives = operation.security === undefined ? doc.security : operation.security;",
+              "const names = {\"ApiKey\": \"APIKey\"};",
+              "for (const [scheme, name] of Object.entries(names)) {",
+              "  const definition = schemes[scheme];",
+              "  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&",
+              "    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());",
+              "}",
+              "const keys = Object.keys(names);",
+              "check(\"GET /Ea/Accounts \" + Object.values(names).join(\" + \"), alternatives.some(group =>",
+              "  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))",
+              "));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

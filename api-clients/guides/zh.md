@@ -7,6 +7,14 @@
 1. 将 JSON 文件导入 Postman，在 Bruno 中打开 `bruno` 文件夹，或在开发环境中打开 .http 文件。发送这六个请求。
 2. 在 `paths` 对象中查找表中所列路径，确认其中有 `get` 操作。HTTP 200 仅表示可以访问文档。估算费用时，请选择 cTrader / TradeLocker。如果只使用 API，请将复制器数量设为零。
 
+### Postman · Newman · 这个请求使用哪些请求头？
+
+[检查六份 API 定义 · Postman](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/postman/metarpc-zh.postman_collection.json) · [Newman 6.2.3](../postman/README.md) · 34 ✓
+
+```sh
+newman run metarpc-zh.postman_collection.json
+```
+
 ### Hoppscotch · 这个请求使用哪些请求头？
 
 保存 JSON 文件并运行下面的命令。34 项检查会读取六份公开的 API 定义。在 MT4 和 MT5 中，`GET /AccountSummary` 需要同时提供 `APIKey` 和 `id`。Trade Copier 的 `GET /CopiersByApiKey` 支持仅使用 `ApiKey` 请求头的方式。运行本测试时请将凭据留空。

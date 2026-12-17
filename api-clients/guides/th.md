@@ -7,6 +7,14 @@
 1. นำเข้าไฟล์ JSON ใน Postman เปิดโฟลเดอร์ `bruno` ใน Bruno หรือเปิดไฟล์ .http ใน IDE แล้วส่งคำขอทั้งหกรายการ
 2. ค้นหาเส้นทางในตารางภายในออบเจ็กต์ `paths` แล้วตรวจสอบว่ามีการดำเนินการ `get` สถานะ HTTP 200 ยืนยันเพียงว่าเข้าถึงเอกสารได้ หากต้องการประมาณค่าใช้จ่าย ให้เลือก cTrader / TradeLocker และตั้งจำนวนตัวคัดลอกเป็นศูนย์หากใช้เฉพาะ API
 
+### Postman · Newman · คำขอนี้ใช้เฮดเดอร์ใดบ้าง
+
+[ตรวจสอบข้อกำหนด API ทั้ง 6 ชุดด้วย Postman](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/postman/metarpc-th.postman_collection.json) · [Newman 6.2.3](../postman/README.md) · 34 ✓
+
+```sh
+newman run metarpc-th.postman_collection.json
+```
+
 ### Hoppscotch · คำขอนี้ใช้เฮดเดอร์ใดบ้าง
 
 บันทึกไฟล์ JSON แล้วรันคำสั่งด้านล่าง การตรวจสอบ 34 รายการจะอ่านข้อกำหนด API สาธารณะ 6 ชุด สำหรับ MT4 และ MT5 คำขอ `GET /AccountSummary` ใช้ `APIKey` และ `id` ร่วมกัน ส่วน `GET /CopiersByApiKey` ของ Trade Copier มีตัวเลือกให้ใช้เฮดเดอร์ `ApiKey` เพียงอย่างเดียว เว้นช่องข้อมูลเข้าสู่ระบบและคีย์ไว้สำหรับการทดสอบนี้

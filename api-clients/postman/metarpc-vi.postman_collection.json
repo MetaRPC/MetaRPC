@@ -1,0 +1,279 @@
+{
+  "info": {
+    "name": "MetaRPC · Kiểm tra sáu API trước khi kết nối · VI",
+    "description": "Mỗi yêu cầu GET tải xuống một tài liệu OpenAPI công khai. Bạn không cần khóa hay thông tin đăng nhập của nhà môi giới. Các bước này không mở kết nối tính phí và không đặt lệnh.\n\n[Kiểm tra sáu API trước khi kết nối](https://github.com/MetaRPC/MetaRPC/blob/main/api-clients/guides/vi.md)\n\n[C#](https://mrpc.pro/sdks/csharp?lang=vi&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=sdk_csharp_vi) · [C++](https://mrpc.pro/sdks/cpp?lang=vi&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=sdk_cpp_vi) · [Go](https://mrpc.pro/sdks/go?lang=vi&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=sdk_go_vi) · [Java](https://mrpc.pro/sdks/java?lang=vi&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=sdk_java_vi) · [Node.js](https://mrpc.pro/sdks/node?lang=vi&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=sdk_node_vi) · [Python](https://mrpc.pro/sdks/python?lang=vi&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=sdk_python_vi) · [Ruby](https://mrpc.pro/sdks/ruby?lang=vi&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=sdk_ruby_vi) · [Rust](https://mrpc.pro/sdks/rust?lang=vi&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=sdk_rust_vi) · [Trade Copier (cURL)](https://mrpc.pro/sdks/curl?lang=vi&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=sdk_curl_vi#copier)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "MT4 · GET /AccountSummary",
+      "request": {
+        "url": "https://mrpc.pro/openapi/mt4.json",
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "description": "Mỗi yêu cầu GET tải xuống một tài liệu OpenAPI công khai. Bạn không cần khóa hay thông tin đăng nhập của nhà môi giới. Các bước này không mở kết nối tính phí và không đặt lệnh.\n\nMT4 · GET /AccountSummary\n\n[Chọn ngôn ngữ lập trình và API](https://mrpc.pro/api?lang=vi&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=mt4_vi#sdks-mt4)"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const check = (name, value) => pm.test(name, () => pm.expect(value).to.equal(true));",
+              "check(\"HTTP 200\", pm.response.code === 200);",
+              "const doc = pm.response.json();",
+              "check(\"MetaRPC MT4 Client API\", doc.info.title === \"MetaRPC MT4 Client API\");",
+              "const operation = doc.paths[\"/AccountSummary\"].get;",
+              "check(\"GET /AccountSummary\", typeof operation === \"object\");",
+              "const schemes = doc.components.securitySchemes;",
+              "const alternatives = operation.security === undefined ? doc.security : operation.security;",
+              "const names = {\"ApiKey\": \"APIKey\", \"TerminalId\": \"id\"};",
+              "for (const [scheme, name] of Object.entries(names)) {",
+              "  const definition = schemes[scheme];",
+              "  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&",
+              "    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());",
+              "}",
+              "const keys = Object.keys(names);",
+              "check(\"GET /AccountSummary \" + Object.values(names).join(\" + \"), alternatives.some(group =>",
+              "  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))",
+              "));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "MT5 · GET /AccountSummary",
+      "request": {
+        "url": "https://mrpc.pro/openapi/mt5.json",
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "description": "Mỗi yêu cầu GET tải xuống một tài liệu OpenAPI công khai. Bạn không cần khóa hay thông tin đăng nhập của nhà môi giới. Các bước này không mở kết nối tính phí và không đặt lệnh.\n\nMT5 · GET /AccountSummary\n\n[Chọn ngôn ngữ lập trình và API](https://mrpc.pro/api?lang=vi&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=mt5_vi#sdks-mt5)"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const check = (name, value) => pm.test(name, () => pm.expect(value).to.equal(true));",
+              "check(\"HTTP 200\", pm.response.code === 200);",
+              "const doc = pm.response.json();",
+              "check(\"MetaRPC MT5 Client API\", doc.info.title === \"MetaRPC MT5 Client API\");",
+              "const operation = doc.paths[\"/AccountSummary\"].get;",
+              "check(\"GET /AccountSummary\", typeof operation === \"object\");",
+              "const schemes = doc.components.securitySchemes;",
+              "const alternatives = operation.security === undefined ? doc.security : operation.security;",
+              "const names = {\"ApiKey\": \"APIKey\", \"TerminalId\": \"id\"};",
+              "for (const [scheme, name] of Object.entries(names)) {",
+              "  const definition = schemes[scheme];",
+              "  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&",
+              "    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());",
+              "}",
+              "const keys = Object.keys(names);",
+              "check(\"GET /AccountSummary \" + Object.values(names).join(\" + \"), alternatives.some(group =>",
+              "  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))",
+              "));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Trade Copier · GET /CopiersByApiKey",
+      "request": {
+        "url": "https://mrpc.pro/openapi/copy.json",
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "description": "Mỗi yêu cầu GET tải xuống một tài liệu OpenAPI công khai. Bạn không cần khóa hay thông tin đăng nhập của nhà môi giới. Các bước này không mở kết nối tính phí và không đặt lệnh.\n\nTrade Copier · GET /CopiersByApiKey\n\n[Công cụ tính lot cho bộ sao chép giao dịch](https://mrpc.pro/tools/copier-sizing?lang=vi&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=copy_vi)"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const check = (name, value) => pm.test(name, () => pm.expect(value).to.equal(true));",
+              "check(\"HTTP 200\", pm.response.code === 200);",
+              "const doc = pm.response.json();",
+              "check(\"TradeCopy\", doc.info.title === \"TradeCopy\");",
+              "const operation = doc.paths[\"/CopiersByApiKey\"].get;",
+              "check(\"GET /CopiersByApiKey\", typeof operation === \"object\");",
+              "const schemes = doc.components.securitySchemes;",
+              "const alternatives = operation.security === undefined ? doc.security : operation.security;",
+              "const names = {\"ApiKey\": \"ApiKey\"};",
+              "for (const [scheme, name] of Object.entries(names)) {",
+              "  const definition = schemes[scheme];",
+              "  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&",
+              "    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());",
+              "}",
+              "const keys = Object.keys(names);",
+              "check(\"GET /CopiersByApiKey \" + Object.values(names).join(\" + \"), alternatives.some(group =>",
+              "  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))",
+              "));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "cTrader · GET /AccountSummary",
+      "request": {
+        "url": "https://mrpc.pro/openapi/ct.json",
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "description": "Mỗi yêu cầu GET tải xuống một tài liệu OpenAPI công khai. Bạn không cần khóa hay thông tin đăng nhập của nhà môi giới. Các bước này không mở kết nối tính phí và không đặt lệnh.\n\ncTrader · GET /AccountSummary\n\n[Công cụ tính chi phí terminal lưu trữ](https://mrpc.pro/tools/terminal-cost?lang=vi&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=ct_vi)"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const check = (name, value) => pm.test(name, () => pm.expect(value).to.equal(true));",
+              "check(\"HTTP 200\", pm.response.code === 200);",
+              "const doc = pm.response.json();",
+              "check(\"MetaRPC cTrader Client API\", doc.info.title === \"MetaRPC cTrader Client API\");",
+              "const operation = doc.paths[\"/AccountSummary\"].get;",
+              "check(\"GET /AccountSummary\", typeof operation === \"object\");",
+              "const schemes = doc.components.securitySchemes;",
+              "const alternatives = operation.security === undefined ? doc.security : operation.security;",
+              "const names = {\"ApiKey\": \"APIKey\", \"ConnectionId\": \"id\"};",
+              "for (const [scheme, name] of Object.entries(names)) {",
+              "  const definition = schemes[scheme];",
+              "  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&",
+              "    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());",
+              "}",
+              "const keys = Object.keys(names);",
+              "check(\"GET /AccountSummary \" + Object.values(names).join(\" + \"), alternatives.some(group =>",
+              "  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))",
+              "));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TradeLocker · GET /AccountSummary",
+      "request": {
+        "url": "https://mrpc.pro/openapi/tl.json",
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "description": "Mỗi yêu cầu GET tải xuống một tài liệu OpenAPI công khai. Bạn không cần khóa hay thông tin đăng nhập của nhà môi giới. Các bước này không mở kết nối tính phí và không đặt lệnh.\n\nTradeLocker · GET /AccountSummary\n\n[Công cụ tính chi phí terminal lưu trữ](https://mrpc.pro/tools/terminal-cost?lang=vi&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=tl_vi)"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const check = (name, value) => pm.test(name, () => pm.expect(value).to.equal(true));",
+              "check(\"HTTP 200\", pm.response.code === 200);",
+              "const doc = pm.response.json();",
+              "check(\"MetaRPC TradeLocker Client API\", doc.info.title === \"MetaRPC TradeLocker Client API\");",
+              "const operation = doc.paths[\"/AccountSummary\"].get;",
+              "check(\"GET /AccountSummary\", typeof operation === \"object\");",
+              "const schemes = doc.components.securitySchemes;",
+              "const alternatives = operation.security === undefined ? doc.security : operation.security;",
+              "const names = {\"ApiKey\": \"APIKey\", \"ConnectionId\": \"id\"};",
+              "for (const [scheme, name] of Object.entries(names)) {",
+              "  const definition = schemes[scheme];",
+              "  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&",
+              "    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());",
+              "}",
+              "const keys = Object.keys(names);",
+              "check(\"GET /AccountSummary \" + Object.values(names).join(\" + \"), alternatives.some(group =>",
+              "  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))",
+              "));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cloud EA · GET /Ea/Accounts",
+      "request": {
+        "url": "https://mrpc.pro/openapi/ea.json",
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "description": "Mỗi yêu cầu GET tải xuống một tài liệu OpenAPI công khai. Bạn không cần khóa hay thông tin đăng nhập của nhà môi giới. Các bước này không mở kết nối tính phí và không đặt lệnh.\n\nCloud EA · GET /Ea/Accounts\n\n[Cloud EA](https://mrpc.pro/start/ea?lang=vi&utm_source=postman&utm_medium=referral&utm_campaign=public_specs_16&utm_content=ea_vi)"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const check = (name, value) => pm.test(name, () => pm.expect(value).to.equal(true));",
+              "check(\"HTTP 200\", pm.response.code === 200);",
+              "const doc = pm.response.json();",
+              "check(\"MetaRPC Cloud EA API\", doc.info.title === \"MetaRPC Cloud EA API\");",
+              "const operation = doc.paths[\"/Ea/Accounts\"].get;",
+              "check(\"GET /Ea/Accounts\", typeof operation === \"object\");",
+              "const schemes = doc.components.securitySchemes;",
+              "const alternatives = operation.security === undefined ? doc.security : operation.security;",
+              "const names = {\"ApiKey\": \"APIKey\"};",
+              "for (const [scheme, name] of Object.entries(names)) {",
+              "  const definition = schemes[scheme];",
+              "  check(\"header \" + name, !!definition && definition.type === \"apiKey\" &&",
+              "    definition.in === \"header\" && definition.name.toLowerCase() === name.toLowerCase());",
+              "}",
+              "const keys = Object.keys(names);",
+              "check(\"GET /Ea/Accounts \" + Object.values(names).join(\" + \"), alternatives.some(group =>",
+              "  Object.keys(group).length === keys.length && keys.every(key => Array.isArray(group[key]))",
+              "));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

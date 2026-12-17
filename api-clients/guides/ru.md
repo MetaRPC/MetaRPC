@@ -7,6 +7,14 @@
 1. Импортируйте файл JSON в Postman, откройте папку `bruno` в Bruno или файл .http в своей среде разработки. Отправьте шесть запросов.
 2. Найдите указанный путь в объекте `paths` и проверьте наличие операции get. Код HTTP 200 подтверждает только доступ к описанию. Чтобы оценить стоимость, выберите cTrader / TradeLocker и укажите ноль копировщиков, если пользуетесь только API.
 
+### Postman · Newman · Какие заголовки нужны для запроса?
+
+[Проверить шесть спецификаций API в Postman](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/postman/metarpc-ru.postman_collection.json) · [Newman 6.2.3](../postman/README.md) · 34 ✓
+
+```sh
+newman run metarpc-ru.postman_collection.json
+```
+
 ### Hoppscotch · Какие заголовки нужны для запроса?
 
 Сохраните файл JSON и выполните команду ниже. 34 проверки охватывают шесть открытых спецификаций API. В MT4 и MT5 для `GET /AccountSummary` указана пара заголовков `APIKey` и `id`. В Trade Copier один из вариантов для `GET /CopiersByApiKey` — только заголовок `ApiKey`. Для этой проверки оставьте поля авторизации пустыми.

@@ -7,6 +7,14 @@
 1. Postman میں JSON فائل درآمد کریں، Bruno میں `bruno` فولڈر یا اپنے IDE میں .http فائل کھولیں۔ تمام چھ درخواستیں بھیجیں۔
 2. `paths` آبجیکٹ میں جدول میں دیا گیا راستہ تلاش کریں اور `get` آپریشن کی تصدیق کریں۔ HTTP 200 صرف دستاویز تک رسائی کی تصدیق کرتا ہے۔ لاگت کا تخمینہ لگانے کے لیے cTrader / TradeLocker منتخب کریں اور اگر آپ صرف API استعمال کرتے ہیں تو کاپیئرز کی تعداد صفر رکھیں۔
 
+### Postman · Newman · اس درخواست میں کون سے ہیڈر استعمال ہوتے ہیں؟
+
+[چھ API تعریفیں جانچیں · Postman](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/postman/metarpc-ur.postman_collection.json) · [Newman 6.2.3](../postman/README.md) · 34 ✓
+
+```sh
+newman run metarpc-ur.postman_collection.json
+```
+
 ### Hoppscotch · اس درخواست میں کون سے ہیڈر استعمال ہوتے ہیں؟
 
 JSON فائل محفوظ کریں اور نیچے دی گئی کمانڈ چلائیں۔ 34 جانچوں میں چھ عوامی API تعریفیں پڑھی جاتی ہیں۔ MT4 اور MT5 میں `GET /AccountSummary` کے لیے `APIKey` اور `id` ایک ساتھ استعمال ہوتے ہیں۔ Trade Copier میں `GET /CopiersByApiKey` کے لیے صرف `ApiKey` ہیڈر استعمال کرنے کا اختیار بھی ہے۔ اس ٹیسٹ کے دوران لاگ ان اور کلید کے خانے خالی رکھیں۔

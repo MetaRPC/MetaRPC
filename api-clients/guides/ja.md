@@ -7,6 +7,14 @@
 1. Postman に JSON ファイルをインポートするか、Bruno で `bruno` フォルダーを開くか、IDE で .http ファイルを開きます。6つのリクエストを送信します。
 2. `paths` オブジェクトで表のパスを探し、get 操作があることを確認します。HTTP 200 は仕様書を取得できたことだけを示します。料金の見積もりでは cTrader / TradeLocker を選び、API のみを使う場合はコピアの数を 0 にします。
 
+### Postman · Newman · このリクエストで使うヘッダーは？
+
+[6 件の API 定義を確認 · Postman](https://raw.githubusercontent.com/MetaRPC/MetaRPC/main/api-clients/postman/metarpc-ja.postman_collection.json) · [Newman 6.2.3](../postman/README.md) · 34 ✓
+
+```sh
+newman run metarpc-ja.postman_collection.json
+```
+
 ### Hoppscotch · このリクエストで使うヘッダーは？
 
 JSON ファイルを保存し、下のコマンドを実行します。6 件の公開 API 定義を対象に 34 項目を確認します。MT4 と MT5 の `GET /AccountSummary` では `APIKey` と `id` を併用します。Trade Copier の `GET /CopiersByApiKey` では `ApiKey` ヘッダーだけを使う方法も選べます。このテストでは認証情報を空欄にしてください。
