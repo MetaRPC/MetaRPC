@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh" dir="ltr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-t5QAXNW5P0Yf0LdE035eaKoYATojRCuc5JeCHtCoxU4='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>交易复制器手数计算器 · MetaRPC</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--paper:#fff;--line:#c9d6e5;--ink:#122c46;--sub:#415570;--blue:#124fb3;--back:#ecf4ff;--pass:#4ef2c2;--warning:#ffcd83}
+@media(prefers-color-scheme:dark){:root{--ink:#f2f7ff;--line:#374f69;--paper:#101d2c;--sub:#b2c7dc;--back:#182b41;--blue:#95caff}}
+body{margin:0;background:var(--paper);font:1rem/1.45 system-ui,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+main{max-width:38rem;margin:auto;padding:clamp(.9rem,4vw,1.6rem);border:1px solid var(--line);border-radius:1rem}
+header,footer,.mode{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+header{color:var(--blue);font-size:.87rem;font-weight:700;letter-spacing:.03em}
+h1{font-size:clamp(1.3rem,5vw,1.75rem);letter-spacing:-.02em;line-height:1.2;margin:.6rem 0}
+.mode,label{color:var(--sub);font-size:.86rem;font-weight:550}
+.fields{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.8rem;margin:1.1rem 0}
+label{display:flex;flex-direction:column;justify-content:end;grid-column:span 2;gap:.35rem}
+label:nth-child(-n+2){grid-column:span 3}
+input{width:100%;padding:.55rem .65rem;font:600 1.05rem/1.45 ui-monospace,monospace;min-height:44px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:.5rem}
+input[aria-invalid=true]{border:2px solid #e07720}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+output{display:block;color:white;background:#102d4b;padding:1rem;border-radius:.75rem;font-size:.95rem}
+strong{display:block;color:var(--warning);font-size:1.32rem;line-height:1.25;margin-block-end:.45rem}
+output[data-rule="8"] strong{color:var(--pass)}
+#formula{display:block;font:1rem/1.55 ui-monospace,monospace;margin-bottom:.3rem;color:#cbe4ff;text-align:start}
+footer{justify-content:start;gap:.3rem 1rem;margin-top:.7rem;font-size:.9rem}
+a{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-weight:650;text-underline-offset:.2rem}
+a:first-child{border-radius:.55rem;background:var(--back);padding:.6rem .8rem;text-decoration:none}
+@media(max-width:349px){.fields{gap:.55rem}label{font-size:.8rem}input{font-size:1rem;padding:.4rem}}
+</style>
+<main>
+<header dir="ltr"><span>MetaRPC</span><span>MT4 · MT5</span></header>
+<h1>交易复制器手数计算器</h1>
+<div class="mode"><bdi>LotMultiplier</bdi><span>不执行交易</span></div>
+<p class="mode">可输入 0.01 或 0,01，最多保留 8 位小数。请勿使用千位分隔符。</p>
+<div class="fields">
+<label>主账户交易量（手）<input dir="ltr" inputmode="decimal" value="0.10"></label>
+<label>倍数<input dir="ltr" inputmode="decimal" value="0.5"></label>
+<label>跟随账户最小手数<input dir="ltr" inputmode="decimal" value="0.01"></label>
+<label>跟随账户最大手数<input dir="ltr" inputmode="decimal" value="100"></label>
+<label>跟随账户手数步长<input dir="ltr" inputmode="decimal" value="0.01"></label>
+</div>
+<output aria-live="polite" aria-atomic="true"><strong></strong><bdi dir="ltr" id="formula"></bdi><span></span></output>
+<footer><a href="https://mrpc.pro/tools/copier-sizing?lang=zh&amp;utm_source=copier_widget&amp;utm_medium=referral&amp;utm_campaign=lot_multiplier&amp;utm_content=zh_full" target="_blank" rel="noopener noreferrer">完整计算器</a>
+<a href="https://mrpc.pro/tutorials/console/copier-troubleshooting?lang=zh&amp;utm_source=copier_widget&amp;utm_medium=referral&amp;utm_campaign=lot_multiplier&amp;utm_content=zh_lesson" target="_blank" rel="noopener noreferrer">观看真实交易量拒绝问题的诊断 →</a></footer>
+</main>
+<script>'use strict';
+const text = {"5": "请检查经纪商的最小手数、最大手数和手数步长。", "6": "低于跟随账户最小手数。请检查交易量规则；此工具不会自动增加交易量。", "7": "高于跟随账户最大手数。请检查交易量规则；此工具不会自动限制交易量。", "8": "在输入限制内且符合手数步长。使用前请在模拟账户验证。", "9": "不符合跟随账户的手数步长。复制器可能进行取整，请检查请求交易量和经纪商结果。", "lots": "请求交易量：{0} 手", "invalid": "输入计算参数"};
+const inputs = Array.from(document.querySelectorAll('input'));
+const result = document.querySelector('output');
+const unit = 100000000n;
+function number(field) {
+  const clean = field.value.trim().normalize('NFKC')
+    .replace(/[٠-٩۰-۹০-৯०-९๐-๙]/g, c => String(c.codePointAt(0) -
+      [0xE50,0x9E6,0x966,0x6F0,0x660].find(n => c.codePointAt(0) >= n)))
+    .replace(/[٫,]/, '.');
+  if (!/^(?:\d{1,9}(?:\.\d{1,8})?|\.\d{1,8})$/.test(clean)) return 0n;
+  const [whole, fraction=''] = clean.split('.');
+  const value = BigInt(whole + fraction.padEnd(8,'0'));
+  return value <= 100000000n * unit ? value : 0n;
+}
+function display(n, digits=8) {
+  const s = String(n).padStart(digits+1,'0');
+  return (s.slice(0,-digits) + '.' + s.slice(-digits)).replace(/0+$/,'').replace(/\.$/,'');
+}
+function calculate() {
+  const values = inputs.map(number);
+  const [volume, multiplier, min, max, step] = values;
+  const requested = volume * multiplier;
+  const rule = values.includes(0n) || min > max ? 5 :
+    requested < min * unit ? 6 : requested > max * unit ? 7 :
+    requested % (step * unit) ? 9 : 8;
+  inputs.forEach((f,i) => f.setAttribute('aria-invalid', String(!values[i] || ((i===2 || i===3) && min>max))));
+  result.dataset.rule = String(rule);
+  result.querySelector('strong').textContent = rule===5 ? text.invalid :
+    text.lots.replace('{0}', '\u2066' + display(requested,16) + '\u2069');
+  result.querySelector('#formula').textContent = rule===5 ? '' : display(volume) + ' × ' + display(multiplier) + ' = ' + display(requested,16);
+  result.querySelector('span').textContent = text[rule];
+}
+inputs.forEach(field => field.addEventListener('input', calculate));
+calculate();
+</script>
+</html>
