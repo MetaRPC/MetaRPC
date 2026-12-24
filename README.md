@@ -24,6 +24,18 @@ This is the official MetaRPC developer account. We provide APIs, SDKs and softwa
 | **MT4 and MT5 in C#** — distinguish an offline terminal from a missing status flag | [Run ten local checks with both .NET SDKs](https://github.com/MetaRPC/MetaRPC/tree/main/dotnet) |
 | **MT5 account history** — separate deposits from trade results | [Filter a chart in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/history-sql/charts) or [compare C# and SQL totals](https://github.com/MetaRPC/MetaRPC/tree/main/history-sql) |
 
+## Let an AI assistant read or trade your MT4 or MT5 account
+
+Three free [Agent Skills](skills/) for Claude Code, Codex, Cursor and any assistant that reads `SKILL.md`. Each one is a short instruction file plus one Python script (standard library only) that calls the mrpc.pro API with your own API key.
+
+| Skill | What it does |
+| --- | --- |
+| [mrpc-metatrader-readonly](skills/mrpc-metatrader-readonly/) | Balance, equity, open positions, history, quotes, bars and trade statistics. The script has no trading calls; use the broker's investor password. |
+| [mrpc-metatrader-trading](skills/mrpc-metatrader-trading/) | Everything above, plus market and pending orders, SL/TP changes, full or partial closes and cancels. |
+| [mrpc-copy-signals](skills/mrpc-copy-signals/) | Send your strategy's signals to a signal source so every subscribed MT4/MT5 account copies them, and read each subscriber's result. |
+
+Copy a skill folder into your assistant's skills directory (for Claude Code: `~/.claude/skills/`). An API key comes from [mrpc.pro/my](https://mrpc.pro/my?utm_source=github&utm_medium=referral&utm_campaign=agent_skills&utm_content=profile_readme). The [documentation MCP server](docs-mcp/) answers API questions offline and never touches an account.
+
 ## Why is my MT4 or MT5 trade copier idle?
 
 [Open the n8n exercise in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/n8n). Run five synthetic examples to distinguish a paused copier from a failed load or a missing status flag. No credentials or live orders are involved.
@@ -152,3 +164,7 @@ The product setup pages and video tutorials are localized. SDK code and document
 | اردو | [API سے جوڑیں](https://mrpc.pro/start/api?lang=ur&utm_source=github&utm_medium=referral&utm_campaign=profile_sdk_directory&utm_content=ur_api) | [ٹریڈ کاپی کریں](https://mrpc.pro/start/copier?lang=ur&utm_source=github&utm_medium=referral&utm_campaign=profile_sdk_directory&utm_content=ur_copier) | [MetaRPC کا استعمال مرحلہ وار سیکھیں](https://mrpc.pro/tutorials?lang=ur&utm_source=github&utm_medium=referral&utm_campaign=profile_sdk_directory&utm_content=ur_tutorials) · [RSS](https://mrpc.pro/tutorials/feed.xml?lang=ur) |
 
 Links back to MetaRPC use campaign tags to measure visits from this directory. No ad budget is attached to this page.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

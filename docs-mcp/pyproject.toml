@@ -1,0 +1,13 @@
+# Used by `uv run` (the MCPB bundle in the GitHub release, and Glama). No build step: the server is lookup.py.
+[project]
+name = "metarpc-docs-mcp"
+version = "1.0.0"
+description = "Offline MetaRPC MT4, MT5, cTrader, TradeLocker and Trade Copier API reference as a local MCP server"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["mcp==1.30.0"]
+
+[project.urls]
+Homepage = "https://mrpc.pro/api"
+Repository = "https://github.com/MetaRPC/MetaRPC"

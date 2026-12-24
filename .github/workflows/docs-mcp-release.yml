@@ -1,0 +1,112 @@
+# Release the documentation MCP server (docs-mcp) and list it in the official MCP Registry.
+# Run by hand: Actions -> "docs-mcp release" -> Run workflow. It
+#   1. runs the docs-mcp tests,
+#   2. packs docs-mcp into an MCPB bundle (uv runtime: the host installs mcp from pyproject.toml),
+#   3. creates the GitHub release docs-mcp-v<version> with that bundle,
+#   4. writes the bundle's SHA-256 into server.json and publishes it to registry.modelcontextprotocol.io
+#      as io.github.MetaRPC/metarpc-docs (GitHub OIDC login: no stored secret).
+# The version comes from docs-mcp/manifest.json; pyproject.toml and server.json must carry the same one.
+name: docs-mcp release
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_registry:
+        description: "Also publish server.json to the official MCP Registry"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write   # create the release
+  id-token: write   # GitHub OIDC login to the MCP Registry
+
+concurrency:
+  group: docs-mcp-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.42
+    defaults:
+      run:
+        working-directory: docs-mcp
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Versions agree
+        id: ver
+        run: |
+          python -I - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, tomllib
+          m = json.load(open("manifest.json", encoding="utf-8"))["version"]
+          p = tomllib.load(open("pyproject.toml", "rb"))["project"]["version"]
+          s = json.load(open("server.json", encoding="utf-8"))["version"]
+          assert m == p == s, f"manifest {m}, pyproject {p}, server.json {s}"
+          print(f"version={m}")
+          PY
+
+      - name: Tests
+        run: |
+          python -m pip install --quiet -r requirements.txt
+          python -m unittest -v test_lookup
+          python test_stdio.py
+
+      - name: Pack the MCPB bundle
+        id: pack
+        env:
+          VER: ${{ steps.ver.outputs.version }}
+        run: |
+          python -I - <<'PY'
+          import os, zipfile
+          ver = os.environ["VER"]
+          files = ["manifest.json", "pyproject.toml", "README.md", "lookup.py",
+                   "catalog.json", "sdks.json", "languages.json"]
+          with zipfile.ZipFile(f"metarpc-docs-mcp-{ver}.mcpb", "w", zipfile.ZIP_DEFLATED) as z:
+              for f in files:
+                  z.write(f, f)
+              z.write("../LICENSE", "LICENSE")
+          PY
+          echo "file=metarpc-docs-mcp-$VER.mcpb" >> "$GITHUB_OUTPUT"
+          echo "sha=$(sha256sum metarpc-docs-mcp-$VER.mcpb | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VER: ${{ steps.ver.outputs.version }}
+          FILE: ${{ steps.pack.outputs.file }}
+        run: |
+          gh release create "docs-mcp-v$VER" "$FILE" --target "$GITHUB_SHA" \
+            --title "MetaRPC docs MCP server $VER" \
+            --notes "Offline MT4, MT5, cTrader, TradeLocker and Trade Copier API reference as a local stdio MCP server. Open the .mcpb file in a client that supports MCP Bundles, or see docs-mcp/README.md. No API key; the server never touches an account."
+
+      - name: Fill the SHA-256 into server.json
+        if: ${{ inputs.publish_registry }}
+        env:
+          SHA: ${{ steps.pack.outputs.sha }}
+          VER: ${{ steps.ver.outputs.version }}
+        run: |
+          python -I - <<'PY'
+          import json, os
+          d = json.load(open("server.json", encoding="utf-8"))
+          pkg = d["packages"][0]
+          want = f"https://github.com/MetaRPC/MetaRPC/releases/download/docs-mcp-v{os.environ['VER']}/metarpc-docs-mcp-{os.environ['VER']}.mcpb"
+          assert pkg["identifier"] == want, pkg["identifier"]
+          pkg["fileSha256"] = os.environ["SHA"]
+          json.dump(d, open("server.json", "w", encoding="utf-8"), indent=2)
+          PY
+          cat server.json
+
+      - name: Publish to the MCP Registry
+        if: ${{ inputs.publish_registry }}
+        run: |
+          curl -fsSL -o mcp-publisher.tgz \
+            "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz"
+          tar xzf mcp-publisher.tgz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

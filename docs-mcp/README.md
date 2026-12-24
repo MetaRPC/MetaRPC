@@ -37,6 +37,8 @@ For example, the MT4 and MT5 definitions both declare `APIKey` and `id` headers 
 
 ## Connect an MCP client
 
+**One-click install:** download `metarpc-docs-mcp-<version>.mcpb` from the [latest docs-mcp release](https://github.com/MetaRPC/MetaRPC/releases?q=docs-mcp) and open it in a client that supports MCP Bundles (Claude Desktop, for example). The bundle runs `lookup.py` through `uv`, which installs the pinned `mcp` package. The server is also listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.MetaRPC) as `io.github.MetaRPC/metarpc-docs`.
+
 The optional server runs over standard input and output. It exposes two documentation tools. It cannot sign in, fetch balances, place orders or modify an account. **Never send credentials or customer information to these tools.** Your AI client may process prompts and tool results remotely. Opening a guide makes a separate browser request. Guide URLs carry fixed campaign, product and language tags. They exclude search text.
 
 Review the files before running them. Create a dedicated virtual environment and install the [Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk) from the pinned requirements file. Installation requires network access.

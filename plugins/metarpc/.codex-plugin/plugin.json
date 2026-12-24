@@ -7,6 +7,7 @@
   },
   "homepage": "https://mrpc.pro/api",
   "repository": "https://github.com/MetaRPC/MetaRPC",
+  "license": "MIT",
   "skills": "./skills/",
   "interface": {
     "displayName": "MetaRPC",

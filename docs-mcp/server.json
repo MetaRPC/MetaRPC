@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.MetaRPC/metarpc-docs",
+  "title": "MetaRPC API docs",
+  "description": "Offline MT4, MT5 and Trade Copier API reference: headers, paths and SDK links. No account access.",
+  "version": "1.0.0",
+  "websiteUrl": "https://mrpc.pro/api",
+  "repository": {
+    "url": "https://github.com/MetaRPC/MetaRPC",
+    "source": "github",
+    "subfolder": "docs-mcp"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/MetaRPC/MetaRPC/releases/download/docs-mcp-v1.0.0/metarpc-docs-mcp-1.0.0.mcpb",
+      "fileSha256": "FILLED_BY_THE_RELEASE_WORKFLOW",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

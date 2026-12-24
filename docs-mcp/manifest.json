@@ -1,0 +1,30 @@
+{
+  "manifest_version": "0.4",
+  "name": "metarpc-docs",
+  "display_name": "MetaRPC API docs",
+  "version": "1.0.0",
+  "description": "Offline reference for the MetaRPC MT4, MT5, cTrader, TradeLocker and Trade Copier APIs: headers, paths and SDK links.",
+  "long_description": "Two read-only documentation tools over a local index of 337 API operations and 41 SDK repositories. The server never signs in, reads balances or places orders, and needs no API key.",
+  "author": { "name": "MetaRPC", "url": "https://mrpc.pro" },
+  "homepage": "https://mrpc.pro/api",
+  "documentation": "https://github.com/MetaRPC/MetaRPC/tree/main/docs-mcp",
+  "repository": { "type": "git", "url": "https://github.com/MetaRPC/MetaRPC" },
+  "license": "MIT",
+  "keywords": ["metatrader", "mt4", "mt5", "trade copier", "api", "documentation"],
+  "server": {
+    "type": "uv",
+    "entry_point": "lookup.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--directory", "${__dirname}", "lookup.py", "--stdio"]
+    }
+  },
+  "tools": [
+    { "name": "lookup_method", "description": "Find an API method by path or name (AccountSummary, Quote, POST /Connect) with its headers and references." },
+    { "name": "sdk_guide", "description": "Find the SDK repository, docs and setup page for a product and language." }
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": { "python": ">=3.10" }
+  }
+}
